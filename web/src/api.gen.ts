@@ -1245,7 +1245,11 @@ export interface ActionRequest {
 }
 
 export type ActionResult =
-  CloseResult | FieldErrorsResult | MessageResult | RefreshResult | ViewResult;
+  | CloseResult
+  | FieldErrorsResult
+  | MessageResult
+  | RefreshResult
+  | ViewResult;
 
 export interface CloseResult {
   type: "close";
