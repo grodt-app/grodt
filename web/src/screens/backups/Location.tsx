@@ -29,7 +29,7 @@ import type {
 import { type FieldMessage, formError, formErrors } from "../../formErrors";
 import { t } from "../../messages";
 import { navigate } from "../../router";
-import { automaticBackupsTrail } from "../../trails";
+import { underAutomaticBackups } from "../../trails";
 import { backupRow } from "./AllBackups";
 import { BackupSheet } from "./BackupSheet";
 import {
@@ -55,7 +55,7 @@ export function LocationScreen({ id }: { id: string }) {
       <>
         <PageHeader
           title={t("backups.title")}
-          trail={automaticBackupsTrail()}
+          trail={underAutomaticBackups()}
         />
         <Section
           title={t("backups.status")}
@@ -70,7 +70,7 @@ export function LocationScreen({ id }: { id: string }) {
       <>
         <PageHeader
           title={t("backups.notFound.title")}
-          trail={automaticBackupsTrail()}
+          trail={underAutomaticBackups()}
         />
         <Notice>{t("backups.notFound.line")}</Notice>
       </>
@@ -207,7 +207,7 @@ function LocationPage({
     <>
       <PageHeader
         title={location.name}
-        trail={automaticBackupsTrail()}
+        trail={underAutomaticBackups()}
         menu={
           location.removable
             ? [

@@ -10,7 +10,7 @@ import {
   screenQuery,
 } from "../queries";
 import { useSearch } from "../router";
-import { scopeTrail } from "../trails";
+import { underScope } from "../trails";
 import { lotRows, scopeOf } from "./Holding";
 import { NotFound } from "./NotFound";
 import { listState } from "./Sections";
@@ -52,13 +52,13 @@ export function HoldingLotsScreen({ id }: { id: string }) {
         trail={
           d
             ? [
-                ...scopeTrail(scope, lists),
+                ...underScope(scope, lists),
                 {
                   label: d.instrument.name,
                   to: `/holdings/${encodeURIComponent(id)}?${scope}`,
                 },
               ]
-            : scopeTrail(scope, lists)
+            : underScope(scope, lists)
         }
         title={t("holding.lots")}
       />

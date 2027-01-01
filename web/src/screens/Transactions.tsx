@@ -21,7 +21,7 @@ import {
   portfoliosQuery,
 } from "../queries";
 import { navigate, useSearch } from "../router";
-import { scopeTrail } from "../trails";
+import { underScope } from "../trails";
 import { listState, screenTransactionRow } from "./Sections";
 import { TransactionSheet } from "./TransactionForm";
 
@@ -138,14 +138,14 @@ export function TransactionsScreen() {
   const trail = instrumentId
     ? instrument.data
       ? [
-          ...scopeTrail(scope, lists),
+          ...underScope(scope, lists),
           {
             label: instrument.data.name,
             to: `/holdings/${instrumentId}?${scope}`,
           },
         ]
-      : scopeTrail(scope, lists)
-    : scopeTrail(search, lists);
+      : underScope(scope, lists)
+    : underScope(search, lists);
   const chips = (
     keys: readonly string[],
     prefix: "transactions.type" | "transactions.period",

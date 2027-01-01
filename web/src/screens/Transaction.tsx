@@ -20,7 +20,7 @@ import {
   refetchLedger,
 } from "../queries";
 import { navigate } from "../router";
-import { accountTrail } from "../trails";
+import { underAccount } from "../trails";
 import { InstrumentSheet } from "./Instrument";
 import { NotFound } from "./NotFound";
 import { shortfallLine, TransactionSheet } from "./TransactionForm";
@@ -152,7 +152,7 @@ export function TransactionScreen({ id }: { id: string }) {
   return (
     <>
       <PageHeader
-        trail={accountTrail(
+        trail={underAccount(
           accounts.data?.items.find((a) => a.id === s?.account.id),
           brokerages.data?.items,
         )}

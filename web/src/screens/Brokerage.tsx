@@ -30,7 +30,7 @@ import { refetchLists, screenQuery } from "../queries";
 import { ranges } from "../ranges";
 import { navigate } from "../router";
 import { signedFigure } from "../signed";
-import { wealthTrail } from "../trails";
+import { underWealth } from "../trails";
 import { AccountSheet } from "./Account";
 import { NotFound } from "./NotFound";
 import { CashSection, LatestSection, listState } from "./Sections";
@@ -138,7 +138,7 @@ export function BrokerageScreen({ id }: { id: string }) {
   return (
     <>
       <PageHeader
-        trail={wealthTrail()}
+        trail={underWealth()}
         title={b?.name ?? ""}
         menu={[
           { label: t("form.edit"), onSelect: () => setSheet("edit") },

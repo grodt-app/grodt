@@ -42,7 +42,7 @@ import {
 import { ranges } from "../ranges";
 import { navigate } from "../router";
 import { signedFigure } from "../signed";
-import { brokerageTrail } from "../trails";
+import { underBrokerage } from "../trails";
 import { ImportSheet } from "./Import";
 import { NotFound } from "./NotFound";
 import { HoldingsSection, LatestSection } from "./Sections";
@@ -215,7 +215,7 @@ export function AccountScreen({ id }: { id: string }) {
   return (
     <>
       <PageHeader
-        trail={brokerageTrail(d?.brokerage)}
+        trail={underBrokerage(d?.brokerage)}
         title={a?.name ?? ""}
         menu={[
           { label: t("transaction.add"), onSelect: addTransaction },

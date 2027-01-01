@@ -21,7 +21,7 @@ import { timeZones, weekdayNames } from "../../calendar";
 import { formErrors } from "../../formErrors";
 import { t } from "../../messages";
 import { meQuery, screenQuery } from "../../queries";
-import { backupsTrail } from "../../trails";
+import { underBackups } from "../../trails";
 import { AddLocationSheet } from "./AddLocation";
 import {
   backupsKey,
@@ -71,7 +71,7 @@ export function AutomaticScreen() {
       <>
         <PageHeader
           title={t("backups.automatic.title")}
-          trail={backupsTrail()}
+          trail={underBackups()}
         />
         <Section
           title={t("backups.schedule")}
@@ -84,7 +84,7 @@ export function AutomaticScreen() {
   const off = s.locations.filter((l) => !l.on);
   return (
     <>
-      <PageHeader title={t("backups.automatic.title")} trail={backupsTrail()} />
+      <PageHeader title={t("backups.automatic.title")} trail={underBackups()} />
       <ScheduleSection screen={s} />
       <Section title={t("backups.section.storing")} framed={false}>
         <Group>

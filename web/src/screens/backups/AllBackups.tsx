@@ -11,7 +11,7 @@ import { useState } from "react";
 import type { BackupItem, BackupsScreen } from "../../api.gen";
 import { t } from "../../messages";
 import { navigate, useSearch } from "../../router";
-import { automaticBackupsTrail, backupsTrail } from "../../trails";
+import { underAutomaticBackups, underBackups } from "../../trails";
 import { BackupSheet } from "./BackupSheet";
 import { joinNames, kindIcon, locationNames, useBackupsScreen } from "./shared";
 
@@ -84,7 +84,7 @@ export function AllBackupsScreen({ kind }: { kind?: string }) {
         trail={
           location
             ? [
-                ...automaticBackupsTrail(),
+                ...underAutomaticBackups(),
                 ...(here
                   ? [
                       {
@@ -94,7 +94,7 @@ export function AllBackupsScreen({ kind }: { kind?: string }) {
                     ]
                   : []),
               ]
-            : backupsTrail()
+            : underBackups()
         }
       />
       <SegmentedControl

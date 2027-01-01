@@ -32,7 +32,7 @@ import { t } from "../messages";
 import { checkConfirmed } from "../passwords";
 import { meQuery } from "../queries";
 import { navigate } from "../router";
-import { settingsTrail } from "../trails";
+import { underSettings } from "../trails";
 import { PreferenceFields } from "./Onboarding";
 
 // Each form sends only its own fields; null leaves the others as they are.
@@ -194,7 +194,7 @@ export function SettingsAccount() {
   if (!me.data) return null; // see above: never the case
   return (
     <>
-      <PageHeader trail={settingsTrail()} title={t("settings.account")} />
+      <PageHeader trail={underSettings()} title={t("settings.account")} />
       <Section title={t("settings.username")} state="ready" framed={false}>
         <SaveForm
           save={username}
@@ -273,7 +273,7 @@ export function SettingsRegion() {
   if (!me.data) return null; // see above: never the case
   return (
     <>
-      <PageHeader trail={settingsTrail()} title={t("settings.region")} />
+      <PageHeader trail={underSettings()} title={t("settings.region")} />
       <Section
         title={t("settings.region.formats")}
         state="ready"

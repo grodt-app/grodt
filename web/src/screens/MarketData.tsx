@@ -25,7 +25,7 @@ import type {
 } from "../api.gen";
 import { formError, formErrors } from "../formErrors";
 import { t } from "../messages";
-import { settingsTrail } from "../trails";
+import { underSettings } from "../trails";
 
 /**
  * The market-data providers, under "plugins", so that enabling or disabling a plugin reads it again.
@@ -245,7 +245,7 @@ function CodeForm({
 export function MarketDataScreen() {
   return (
     <>
-      <PageHeader trail={settingsTrail()} title={t("marketData.title")} />
+      <PageHeader trail={underSettings()} title={t("marketData.title")} />
       <ProviderOrderSection />
       <ProviderCodesSection />
     </>

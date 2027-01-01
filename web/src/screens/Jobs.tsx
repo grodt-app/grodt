@@ -12,7 +12,7 @@ import type { JobRun, JobsScreen as Screen } from "../api.gen";
 import { formError } from "../formErrors";
 import { type MessageKey, t } from "../messages";
 import { screenQuery } from "../queries";
-import { settingsTrail } from "../trails";
+import { underSettings } from "../trails";
 
 /**
  * Settings → Data and jobs: how fresh the stored data is (the latest exchange rate date, and per kind the oldest last
@@ -39,7 +39,7 @@ export function JobsScreen() {
       : "ready";
   return (
     <>
-      <PageHeader trail={settingsTrail()} title={t("jobs.title")} />
+      <PageHeader trail={underSettings()} title={t("jobs.title")} />
       <Section
         title={t("jobs.data")}
         state={state}

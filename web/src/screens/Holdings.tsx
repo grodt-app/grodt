@@ -22,7 +22,7 @@ import {
   screenQuery,
 } from "../queries";
 import { navigate, useSearch } from "../router";
-import { scopeTrail } from "../trails";
+import { underScope } from "../trails";
 import { scopeOf } from "./Holding";
 import {
   type HoldingSort,
@@ -140,7 +140,7 @@ export function HoldingsScreen() {
     <>
       <PageHeader
         title={t("nav.holdings")}
-        trail={scoped ? scopeTrail(scope, lists) : undefined}
+        trail={scoped ? underScope(scope, lists) : undefined}
         line={scoped ? (data?.scopeName ?? undefined) : undefined}
       />
       {data && data.holdings.length >= 2 && (

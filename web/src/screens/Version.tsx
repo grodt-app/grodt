@@ -17,7 +17,7 @@ import { api } from "../api";
 import type { ServerUpdate } from "../api.gen";
 import { formError } from "../formErrors";
 import { t } from "../messages";
-import { settingsTrail } from "../trails";
+import { underSettings } from "../trails";
 import { versionStatus } from "./versionStatus";
 import { afterPoll } from "./versionWait";
 
@@ -108,7 +108,7 @@ export function VersionScreen() {
   return (
     <>
       <PageHeader
-        trail={settingsTrail()}
+        trail={underSettings()}
         title={t("version.title")}
         line={data?.running}
       />

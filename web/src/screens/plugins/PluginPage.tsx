@@ -19,7 +19,7 @@ import { formError } from "../../formErrors";
 import { type MessageKey, t } from "../../messages";
 import { refetchPlugins } from "../../queries";
 import { navigate } from "../../router";
-import { pluginsTrail } from "../../trails";
+import { underPlugins } from "../../trails";
 import { marketDataProviders } from "../MarketData";
 import { usePluginList } from "./list";
 import {
@@ -76,7 +76,7 @@ export function PluginPage({ id }: { id: string }) {
   if (plugins.isPending || plugins.isError)
     return (
       <>
-        <PageHeader trail={pluginsTrail()} title={t("plugins.title")} />
+        <PageHeader trail={underPlugins()} title={t("plugins.title")} />
         <Section
           title={t("plugins.installed")}
           state={plugins.isPending ? "loading" : "error"}
@@ -88,7 +88,7 @@ export function PluginPage({ id }: { id: string }) {
   if (!p)
     return (
       <>
-        <PageHeader trail={pluginsTrail()} title={t("plugins.title")} />
+        <PageHeader trail={underPlugins()} title={t("plugins.title")} />
         <Text>{t("plugins.page.missing")}</Text>
       </>
     );
@@ -128,7 +128,7 @@ export function PluginPage({ id }: { id: string }) {
   return (
     <>
       <PageHeader
-        trail={pluginsTrail()}
+        trail={underPlugins()}
         avatar={<Tile icon="puzzle" />}
         title={name}
         line={line}

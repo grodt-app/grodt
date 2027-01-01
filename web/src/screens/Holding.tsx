@@ -23,7 +23,7 @@ import {
 import { ranges } from "../ranges";
 import { useSearch } from "../router";
 import { signedFigure } from "../signed";
-import { scopeTrail } from "../trails";
+import { underScope } from "../trails";
 import { InstrumentSheet } from "./Instrument";
 import { NotFound } from "./NotFound";
 import { LatestSection, listState } from "./Sections";
@@ -184,7 +184,7 @@ export function HoldingScreen({ id }: { id: string }) {
   return (
     <>
       <PageHeader
-        trail={scopeTrail(scope, lists)}
+        trail={underScope(scope, lists)}
         title={d?.instrument.name ?? ""}
         menu={
           d

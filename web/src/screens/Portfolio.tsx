@@ -61,7 +61,7 @@ import {
 import { ranges } from "../ranges";
 import { navigate } from "../router";
 import { signedFigure } from "../signed";
-import { wealthTrail } from "../trails";
+import { underWealth } from "../trails";
 import { NotFound } from "./NotFound";
 import { HoldingsSection, LatestSection, listState } from "./Sections";
 import { TransactionSheet } from "./TransactionForm";
@@ -560,7 +560,7 @@ export function PortfolioScreen({ id }: { id: string }) {
   return (
     <>
       <PageHeader
-        trail={wealthTrail()}
+        trail={underWealth()}
         title={p?.name ?? ""}
         avatar={
           p && (
