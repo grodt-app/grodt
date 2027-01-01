@@ -61,22 +61,22 @@ type Config struct {
 // server's request types; the password and the id typed to confirm they hold are the server's, which it checks
 // before it calls.
 type Manager struct {
-	db          *db.DB
-	client      *Client
-	cacheDir    string
-	version     string
-	platform    string
-	times       Times
-	now         func() time.Time
-	found       func() []plugins.Found
-	changed     func() error
-	installing  sync.Mutex // guards the cache's unpacking, which Install, Update, Remove and the sync all do
-	installsMu  sync.Mutex // guards failures and unpacked, which the sync writes
-	failures    map[string]Failure
-	unpacked    map[string]time.Time
-	directoryMu sync.Mutex // guards the plugin directory's cache
-	directory   []api.PluginListing
-	directoryAt time.Time
+	db             *db.DB
+	client         *Client
+	cacheDir       string
+	version        string
+	platform       string
+	times          Times
+	now            func() time.Time
+	found          func() []plugins.Found
+	changed        func() error
+	installing     sync.Mutex // guards the cache's unpacking, which Install, Update, Remove and the sync all do
+	installsMu     sync.Mutex // guards failures and unpacked, which the sync writes
+	failures       map[string]Failure
+	unpacked       map[string]time.Time
+	directoryMu    sync.Mutex // guards the plugin directory's cache
+	directory      []api.PluginListing
+	directoryUntil time.Time
 }
 
 // Failure is why this server could not fill the cache with an installed plugin, and when it tries again: a zero RetryAt
