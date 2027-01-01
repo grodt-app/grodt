@@ -184,30 +184,41 @@ func (c *Client) SearchPlugins(ctx context.Context) ([]FoundRepo, error) {
 	return answer.Items, nil
 }
 
-// Manifest returns the bytes of owner/name's plugin.json from GitHub, without a token. More than 1 MiB is an error.
+// Manifest returns the bytes of owner/name's grodt-plugin.yaml from GitHub, or its manifest.json when that has none,
+// without a token. More than 1 MiB is an error.
 func (c *Client) Manifest(ctx context.Context, owner, name string) ([]byte, error) {
-	u := c.BaseURL + "/repos/" + owner + "/" + name + "/contents/plugin.json"
-	req, err := c.request(ctx, u, "", "application/vnd.github.raw+json")
-	if err != nil {
-		return nil, err
+	base := c.BaseURL + "/repos/" + owner + "/" + name + "/contents/"
+	files := []string{"grodt-plugin.yaml", "manifest.json"}
+	for i, file := range files {
+		req, err := c.request(ctx, base+file, "", "application/vnd.github.raw+json")
+		if err != nil {
+			return nil, err
+		}
+		resp, err := c.HTTP.Do(req)
+		if err != nil {
+			return nil, &Error{Message: errUnreachable.Message, Err: err}
+		}
+		if resp.StatusCode == http.StatusNotFound && i == 0 {
+			resp.Body.Close()
+			continue
+		}
+		if resp.StatusCode != http.StatusOK {
+			err := statusError(resp)
+			resp.Body.Close()
+			return nil, err
+		}
+		const maxManifest = 1 << 20
+		b, err := io.ReadAll(io.LimitReader(resp.Body, maxManifest+1))
+		resp.Body.Close()
+		if err != nil {
+			return nil, &Error{Message: errUnreachable.Message, Err: err}
+		}
+		if len(b) > maxManifest {
+			return nil, &Error{Message: "The plugin's manifest is too large."}
+		}
+		return b, nil
 	}
-	resp, err := c.HTTP.Do(req)
-	if err != nil {
-		return nil, &Error{Message: errUnreachable.Message, Err: err}
-	}
-	defer resp.Body.Close()
-	if resp.StatusCode != http.StatusOK {
-		return nil, statusError(resp)
-	}
-	const maxManifest = 1 << 20
-	b, err := io.ReadAll(io.LimitReader(resp.Body, maxManifest+1))
-	if err != nil {
-		return nil, &Error{Message: errUnreachable.Message, Err: err}
-	}
-	if len(b) > maxManifest {
-		return nil, &Error{Message: "The plugin's manifest is too large."}
-	}
-	return b, nil
+	return nil, &Error{Message: errNotFound.Message}
 }
 
 // Archive returns the release's only asset whose name ends in .tar.gz.

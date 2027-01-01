@@ -30,6 +30,13 @@ func TestListing(t *testing.T) {
 			want:     api.PluginListing{Repo: "acme/tool", ID: "tool", Name: "Tool", Description: "Prices.", Group: "prices"},
 		},
 		{
+			name: "a YAML manifest with marketDataProviders makes it a prices plugin",
+			manifest: "id: yahoo\nname: Yahoo Finance\ndescription: Quotes.\n" +
+				"marketDataProviders:\n  yahoo:\n    name: Yahoo\n",
+			want: api.PluginListing{Repo: "acme/tool", ID: "yahoo", Name: "Yahoo Finance", Description: "Quotes.",
+				Group: "prices"},
+		},
+		{
 			name:     "backupDestinations makes it a backups plugin",
 			manifest: `{"id":"tool","name":"Tool","description":"Backups.","backupDestinations":{"b":{"name":"B"}}}`,
 			want:     api.PluginListing{Repo: "acme/tool", ID: "tool", Name: "Tool", Description: "Backups.", Group: "backups"},
@@ -115,12 +122,13 @@ func (d *directoryServer) serve(w http.ResponseWriter, r *http.Request) {
 		json.NewEncoder(w).Encode(map[string]any{"total_count": len(items), "items": items})
 		return
 	}
-	const suffix = "/contents/plugin.json"
-	if strings.HasPrefix(r.URL.Path, "/repos/") && strings.HasSuffix(r.URL.Path, suffix) {
-		repo := strings.TrimSuffix(strings.TrimPrefix(r.URL.Path, "/repos/"), suffix)
-		if manifest, ok := d.manifests[repo]; ok {
-			io.WriteString(w, manifest)
-			return
+	if strings.HasPrefix(r.URL.Path, "/repos/") {
+		rest := strings.TrimPrefix(r.URL.Path, "/repos/")
+		if repo, file, ok := strings.Cut(rest, "/contents/"); ok {
+			if manifest, ok := d.manifests[repo+"/"+file]; ok {
+				io.WriteString(w, manifest)
+				return
+			}
 		}
 	}
 	http.Error(w, `{"message":"Not Found"}`, http.StatusNotFound)
@@ -130,11 +138,12 @@ func (d *directoryServer) serve(w http.ResponseWriter, r *http.Request) {
 // the hour's cache, and the cached listings returned when GitHub fails.
 func TestDirectory(t *testing.T) {
 	t.Parallel()
-	d := newDirectoryServer(t, []string{"acme/zeta", "acme/gone", "acme/alpha", "acme/archived"},
+	d := newDirectoryServer(t, []string{"acme/zeta", "acme/gone", "acme/alpha", "acme/archived", "acme/legacy"},
 		map[string]bool{"acme/archived": true}, map[string]string{
-			"acme/alpha":    `{"id":"alpha","name":"alpha","description":"Alpha.","marketDataProviders":{"p":{"name":"P"}}}`,
-			"acme/zeta":     `{"id":"zeta","name":"Zeta","description":"Zeta.","backupDestinations":{"b":{"name":"B"}}}`,
-			"acme/archived": `{"id":"archived","name":"Archived","description":"Archived.","marketDataProviders":{"p":{"name":"P"}}}`,
+			"acme/alpha/grodt-plugin.yaml":    `{"id":"alpha","name":"alpha","description":"Alpha.","marketDataProviders":{"p":{"name":"P"}}}`,
+			"acme/zeta/grodt-plugin.yaml":     `{"id":"zeta","name":"Zeta","description":"Zeta.","backupDestinations":{"b":{"name":"B"}}}`,
+			"acme/archived/grodt-plugin.yaml": `{"id":"archived","name":"Archived","description":"Archived.","marketDataProviders":{"p":{"name":"P"}}}`,
+			"acme/legacy/manifest.json":       `{"id":"legacy","name":"Legacy","description":"Legacy.","instrumentKinds":{"k":{"valuation":"plugin"}}}`,
 		})
 	now := time.Date(2027, 1, 1, 12, 0, 0, 0, time.UTC)
 	m := NewManager(Config{DB: dbtest.Seed(t), Client: NewClient(d.srv.URL, "test"), Now: func() time.Time { return now }})
@@ -146,6 +155,7 @@ func TestDirectory(t *testing.T) {
 	want := []api.PluginListing{
 		{Repo: "acme/alpha", ID: "alpha", Name: "alpha", Description: "Alpha.", Group: "prices"},
 		{Repo: "acme/zeta", ID: "zeta", Name: "Zeta", Description: "Zeta.", Group: "backups"},
+		{Repo: "acme/legacy", ID: "legacy", Name: "Legacy", Description: "Legacy.", Group: "accounts"},
 		{Repo: "acme/gone", ID: "", Name: "gone", Description: "", Group: "other"},
 	}
 	if len(got) != len(want) {

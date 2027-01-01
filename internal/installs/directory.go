@@ -2,24 +2,25 @@ package installs
 
 import (
 	"context"
-	"encoding/json"
 	"sort"
 	"strings"
 	"sync"
 	"time"
+
+	"go.yaml.in/yaml/v3"
 
 	"github.com/grodt-app/grodt/internal/api"
 )
 
 // manifestListing is the part of a plugin's manifest the plugin directory reads. Unknown keys are ignored.
 type manifestListing struct {
-	ID                  string                     `json:"id"`
-	Name                string                     `json:"name"`
-	Description         string                     `json:"description"`
-	MarketDataProviders map[string]json.RawMessage `json:"marketDataProviders"`
-	BackupDestinations  map[string]json.RawMessage `json:"backupDestinations"`
-	InstrumentKinds     map[string]json.RawMessage `json:"instrumentKinds"`
-	AccountPanel        *string                    `json:"accountPanel"`
+	ID                  string         `yaml:"id"`
+	Name                string         `yaml:"name"`
+	Description         string         `yaml:"description"`
+	MarketDataProviders map[string]any `yaml:"marketDataProviders"`
+	BackupDestinations  map[string]any `yaml:"backupDestinations"`
+	InstrumentKinds     map[string]any `yaml:"instrumentKinds"`
+	AccountPanel        *string        `yaml:"accountPanel"`
 }
 
 // listing returns the directory's listing of r given its manifest, which may be nil or invalid: then the repository's
@@ -27,7 +28,7 @@ type manifestListing struct {
 func listing(r FoundRepo, manifest []byte) api.PluginListing {
 	var m manifestListing
 	if len(manifest) > 0 {
-		_ = json.Unmarshal(manifest, &m)
+		_ = yaml.Unmarshal(manifest, &m)
 	}
 	out := api.PluginListing{Repo: r.FullName, ID: m.ID, Name: m.Name, Description: m.Description}
 	if out.Name == "" {
