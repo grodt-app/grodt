@@ -1,0 +1,32 @@
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: monthly
+    groups: { all: { patterns: ["*"] } }
+  - package-ecosystem: gomod
+    directory: /sdk
+    schedule:
+      interval: monthly
+    groups: { all: { patterns: ["*"] } }
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: monthly
+    groups: { all: { patterns: ["*"] } }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups: { all: { patterns: ["*"] } }
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: monthly
+    groups: { all: { patterns: ["*"] } }
+  - package-ecosystem: docker
+    directory: /.devcontainer
+    schedule:
+      interval: monthly
+    groups: { all: { patterns: ["*"] } }

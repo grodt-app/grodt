@@ -1,0 +1,10 @@
+/bin/
+/web/dist/
+node_modules/
+.env
+.DS_Store
+/web/test-results/
+/plugins/
+/plugin-cache/
+/backups/
+/compose.override.yaml

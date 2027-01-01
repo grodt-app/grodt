@@ -1,0 +1,7 @@
+{
+  "kind": "fixed-rate",
+  "symbol": "N1",
+  "exchange": "XETRA",
+  "currency": "EUR",
+  "name": "Note"
+}

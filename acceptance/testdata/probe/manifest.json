@@ -1,0 +1,7 @@
+{
+  "id": "probe",
+  "name": "Probe",
+  "version": "1.0.0",
+  "description": "The test plugin of the acceptance tests.",
+  "apiVersion": 2
+}

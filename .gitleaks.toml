@@ -1,0 +1,4 @@
+# gitleaks configuration, read by `make secrets` and the pre-commit hook (`make hooks`).
+# gitleaks's built-in rules, unchanged. Explain every allow-list entry added here in a comment.
+[extend]
+useDefault = true

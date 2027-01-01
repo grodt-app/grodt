@@ -1,0 +1,37 @@
+@layer pb.reset, pb.tokens, pb.components;
+
+@layer pb.components {
+  .field {
+    margin: 0 0 var(--pb-space-base);
+  }
+  .label {
+    display: block;
+    margin-bottom: var(--pb-space-snug);
+    font-weight: var(--pb-type-title-weight);
+  }
+  .input {
+    display: block;
+    width: 100%;
+    min-height: var(--pb-size-control);
+    padding: 0 var(--pb-space-base);
+    border: 1px solid var(--pb-color-field);
+    border-radius: var(--pb-radius-control);
+    background: var(--pb-color-raised);
+    color: var(--pb-color-ink);
+    font: inherit;
+  }
+  .input[aria-invalid="true"] {
+    border-color: var(--pb-color-danger);
+  }
+  .hint,
+  .error {
+    margin: var(--pb-space-snug) 0 0;
+    font-size: var(--pb-type-label-size);
+  }
+  .hint {
+    color: var(--pb-color-muted);
+  }
+  .error {
+    color: var(--pb-color-danger);
+  }
+}

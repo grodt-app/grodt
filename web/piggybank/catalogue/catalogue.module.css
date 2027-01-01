@@ -1,0 +1,34 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .page {
+    max-width: var(--pb-size-column);
+    margin: 0 auto;
+    padding: var(--pb-space-lg) var(--pb-space-base);
+  }
+  .link {
+    color: var(--pb-color-muted);
+    font-family: var(--pb-type-label-family);
+    font-size: var(--pb-type-label-size);
+    text-underline-offset: var(--pb-space-xs);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(100%, var(--pb-size-sheet)), 1fr)
+      );
+    gap: var(--pb-space-base);
+  }
+  /* A contained preview: a fixed bottom bar stays inside the frame, not over the page. */
+  .frame {
+    transform: translateZ(0);
+    max-height: 32rem;
+    overflow: auto;
+  }
+  /* A full-page example (AuthPage) is one viewport tall: its card is at the bottom, out of a
+     short frame, so show the whole page instead. */
+  .frame[data-preview="full"] {
+    height: 100dvh;
+    max-height: none;
+  }
+}

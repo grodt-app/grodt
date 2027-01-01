@@ -1,0 +1,8 @@
+{
+  "id": "unknown-key",
+  "name": "Unknown key",
+  "version": "1.0.0",
+  "description": "Declares a key of a later milestone.",
+  "apiVersion": 2,
+  "hooks": {}
+}

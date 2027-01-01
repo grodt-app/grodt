@@ -1,0 +1,40 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .menu {
+    position: fixed;
+    inset: auto;
+    z-index: var(--pb-z-menu);
+    margin: 0;
+    min-width: var(--pb-size-menu-min);
+    padding: var(--pb-space-snug);
+    border: 1px solid var(--pb-color-hairline);
+    border-radius: var(--pb-radius-card);
+    background: var(--pb-color-raised);
+    color: var(--pb-color-ink);
+    box-shadow: var(--pb-shadow-menu);
+  }
+  .menu button {
+    display: block;
+    width: 100%;
+    min-height: var(--pb-size-touch);
+    padding: 0 var(--pb-space-md);
+    border: 0;
+    border-radius: var(--pb-radius-control);
+    background: none;
+    text-align: left;
+  }
+  .menu button[data-end="true"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pb-space-md);
+  }
+  .title {
+    padding: var(--pb-space-sm) var(--pb-space-md) var(--pb-space-xs);
+    color: var(--pb-color-muted);
+    font-size: var(--pb-type-label-size);
+  }
+  .menu button[data-tone="danger"] {
+    color: var(--pb-color-danger);
+  }
+}

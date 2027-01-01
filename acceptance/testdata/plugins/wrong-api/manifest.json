@@ -1,0 +1,7 @@
+{
+  "id": "wrong-api",
+  "name": "Wrong API",
+  "version": "1.0.0",
+  "description": "Targets a plugin API this core does not speak.",
+  "apiVersion": 3
+}

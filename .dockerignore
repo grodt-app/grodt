@@ -1,0 +1,14 @@
+.git
+bin
+web/node_modules
+web/dist
+web/test-results
+.env
+plugins
+plugin-cache
+backups
+# Nothing the image builds reads these: the Go stage builds ./cmd/grodt, which embeds only install.sh, the migrations and web/dist.
+docs
+acceptance
+.github
+.claude

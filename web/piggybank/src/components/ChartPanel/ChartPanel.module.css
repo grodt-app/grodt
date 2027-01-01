@@ -1,0 +1,10 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    margin-top: 0;
+    transition: opacity var(--pb-motion-duration-base);
+  }
+  .root[data-stale="true"] {
+    opacity: 0.5;
+  }
+}

@@ -1,0 +1,73 @@
+@layer pb.reset, pb.tokens, pb.components;
+
+@layer pb.components {
+  .root {
+    display: flex;
+    flex-wrap: nowrap;
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 0 var(--pb-space-md);
+    padding: 0;
+    gap: var(--pb-space-xs);
+    border: 0;
+    background: none;
+  }
+  /* In a row (Inline, which sets data-justify) the row lays the pills out: no margin under them, so they centre on the row's other items. */
+  [data-justify] > .root {
+    margin: 0;
+  }
+  .root::-webkit-scrollbar {
+    display: none;
+  }
+  .root[data-fill="true"] {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .root[data-fill="true"] .chip {
+    flex: none;
+    padding: 0 var(--pb-space-sm);
+  }
+  .legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pb-space-xs);
+    flex: none;
+    white-space: nowrap;
+    min-height: var(--pb-size-chip);
+    padding: 0 var(--pb-space-md);
+    border: 0;
+    border-radius: var(--pb-radius-pill);
+    background: transparent;
+    color: var(--pb-color-muted);
+    font-size: var(--pb-type-label-size);
+    cursor: pointer;
+  }
+  .chip input {
+    position: absolute;
+    margin: 0;
+    opacity: 0;
+  }
+  .chip:has(:checked) {
+    background: var(--pb-color-track);
+    color: var(--pb-color-ink);
+    font-weight: var(--pb-type-title-weight);
+  }
+  .chip:has(:focus-visible) {
+    outline: 2px solid var(--pb-color-ink);
+    outline-offset: -2px;
+  }
+}

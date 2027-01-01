@@ -1,0 +1,60 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    position: relative;
+    height: 11rem;
+    margin: var(--pb-space-md) 0;
+    touch-action: pan-y;
+    cursor: crosshair;
+    color: var(--pb-color-ink);
+  }
+  .root:focus-visible {
+    outline: 2px solid var(--pb-color-ink);
+    outline-offset: var(--pb-space-xs);
+    border-radius: var(--pb-radius-swatch);
+  }
+  .plot {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .invested {
+    fill: color-mix(in srgb, var(--pb-color-ink) 14%, transparent);
+  }
+  .growth {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--pb-color-ink) 50%, transparent) 0 1px,
+      transparent 1px 5px
+    );
+    pointer-events: none;
+  }
+  .line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linejoin: round;
+  }
+  .cross {
+    stroke: var(--pb-color-muted);
+    stroke-width: 1;
+  }
+  .dot {
+    position: absolute;
+    width: var(--pb-space-cozy);
+    height: var(--pb-space-cozy);
+    margin: calc(-1 * var(--pb-space-cozy) / 2) 0 0
+      calc(-1 * var(--pb-space-cozy) / 2);
+    border: 2px solid var(--pb-color-panel);
+    border-radius: 50%;
+    background: currentColor;
+    pointer-events: none;
+  }
+  .dot[data-kind="invested"] {
+    background: var(--pb-color-muted);
+  }
+}

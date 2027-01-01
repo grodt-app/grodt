@@ -1,0 +1,9 @@
+@layer pb.reset, pb.tokens, pb.components;
+
+@layer pb.components {
+  .root {
+    margin: 0 0 var(--pb-space-base);
+    color: var(--pb-color-danger);
+    font-size: var(--pb-type-label-size);
+  }
+}

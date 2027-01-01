@@ -1,0 +1,24 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    margin-bottom: var(--pb-space-section);
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pb-space-base);
+    min-height: var(--pb-size-touch);
+    margin: 0 0 var(--pb-space-sm) var(--pb-space-xs);
+  }
+  .badge {
+    margin-left: var(--pb-space-xs);
+  }
+  .line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pb-space-base);
+    min-height: var(--pb-size-row);
+  }
+}

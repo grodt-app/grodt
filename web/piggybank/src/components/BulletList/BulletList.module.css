@@ -1,0 +1,10 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    margin: 0 0 var(--pb-space-base);
+    padding-inline-start: var(--pb-space-card);
+  }
+  .item + .item {
+    margin-top: var(--pb-space-xs);
+  }
+}

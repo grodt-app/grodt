@@ -1,0 +1,18 @@
+@layer pb.reset, pb.tokens, pb.components;
+
+@layer pb.components {
+  .root {
+    margin-top: var(--pb-space-section);
+  }
+  /* In a sheet (the only dialog) the submit is its footer: it stays in view at the bottom while the rest scrolls,
+     across the sheet's full width and over its focus-ring room (Sheet.module.css, .body), so nothing shows beside or
+     below it. */
+  :global(dialog) .root {
+    position: sticky;
+    bottom: calc(-1 * var(--pb-space-xs));
+    z-index: 1;
+    margin: 0 calc(-1 * var(--sheet-gutter)) calc(-1 * var(--pb-space-xs));
+    padding: var(--pb-space-section) var(--sheet-gutter) var(--pb-space-xs);
+    background: var(--pb-color-raised);
+  }
+}

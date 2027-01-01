@@ -1,0 +1,24 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--pb-size-touch);
+    height: var(--pb-size-touch);
+    border: 0;
+    border-radius: var(--pb-radius-pill);
+    background: none;
+    color: var(--pb-color-ink);
+    cursor: pointer;
+  }
+  .root[data-tone="muted"] {
+    color: var(--pb-color-muted);
+  }
+  .root:disabled {
+    color: var(--pb-color-muted);
+    opacity: 0.4;
+    cursor: default;
+    background: none;
+  }
+}

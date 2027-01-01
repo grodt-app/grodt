@@ -1,0 +1,27 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--pb-space-sm);
+    margin: 0 0 var(--pb-space-base);
+    padding: var(--pb-space-md);
+    border-radius: var(--pb-radius-control);
+    background: var(--pb-color-brand-tint);
+  }
+  .label {
+    color: var(--pb-color-muted);
+    font-weight: var(--pb-type-body-strong-weight);
+  }
+  .value {
+    font-size: var(--pb-type-sheet-title-size);
+    font-weight: var(--pb-type-sheet-title-weight);
+    font-feature-settings: var(--pb-type-body-feature);
+  }
+  .root:empty {
+    margin: 0;
+    padding: 0;
+    background: none;
+  }
+}

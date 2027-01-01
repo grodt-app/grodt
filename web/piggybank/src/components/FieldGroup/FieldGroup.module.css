@@ -1,0 +1,26 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    min-width: 0;
+    margin: 0 0 var(--pb-space-base);
+    padding: 0;
+    border: 0;
+  }
+  .legend {
+    padding: 0;
+    margin: 0 0 var(--pb-space-sm);
+    color: var(--pb-color-ink);
+    font-size: var(--pb-type-label-size);
+    font-weight: var(--pb-type-title-weight);
+  }
+  .root > p {
+    margin: 0 0 var(--pb-space-sm);
+  }
+  .root > .legend + *,
+  .root > p + * {
+    margin-top: 0;
+  }
+  .root > :last-child {
+    margin-bottom: 0;
+  }
+}

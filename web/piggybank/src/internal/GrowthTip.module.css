@@ -1,0 +1,49 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .tip {
+    position: absolute;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    padding: var(--pb-space-xs) var(--pb-space-sm);
+    border: 1px solid var(--pb-color-hairline);
+    border-radius: var(--pb-radius-control);
+    background: var(--pb-color-raised);
+    box-shadow: var(--pb-shadow-tooltip);
+    color: var(--pb-color-ink);
+    font-size: var(--pb-type-label-size);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .tip[data-side="right"] {
+    margin-left: var(--pb-space-sm);
+  }
+  .tip[data-side="left"] {
+    transform: translateX(calc(-100% - var(--pb-space-sm)));
+  }
+  .muted {
+    color: var(--pb-color-muted);
+  }
+  .row {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pb-space-xs);
+  }
+  .swatch {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 2px;
+  }
+  .invested {
+    background: color-mix(in srgb, var(--pb-color-ink) 14%, transparent);
+  }
+  .growth {
+    background: repeating-linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--pb-color-ink) 50%, transparent) 0 1px,
+      transparent 1px 5px
+    );
+    box-shadow: inset 0 0 0 1px
+      color-mix(in srgb, var(--pb-color-ink) 50%, transparent);
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "instrumentId": "i1",
+  "kind": "fixed-rate",
+  "symbol": "N1",
+  "currency": "EUR",
+  "firstHeld": "2026-11-29",
+  "lastHeld": "2026-11-29"
+}

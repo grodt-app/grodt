@@ -1,0 +1,9 @@
+{
+  "operation": 1,
+  "key": "k1",
+  "code": "invalid",
+  "reason": "r",
+  "fields": {
+    "type": "no such type"
+  }
+}

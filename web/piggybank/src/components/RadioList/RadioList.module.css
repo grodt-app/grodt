@@ -1,0 +1,36 @@
+@layer pb.reset, pb.tokens, pb.components;
+
+@layer pb.components {
+  .root {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .legend {
+    padding: 0;
+    margin: var(--pb-space-xs) 0 var(--pb-space-sm);
+    color: var(--pb-color-ink);
+    font-size: var(--pb-type-label-size);
+    font-weight: var(--pb-type-title-weight);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: var(--pb-space-sm);
+    min-height: var(--pb-size-control);
+    cursor: pointer;
+  }
+  .row input {
+    flex: none;
+    width: var(--pb-size-tick);
+    height: var(--pb-size-tick);
+    margin: 0;
+    accent-color: var(--pb-color-ink);
+  }
+  .error {
+    margin: var(--pb-space-xs) 0 0;
+    color: var(--pb-color-danger);
+    font-size: var(--pb-type-label-size);
+  }
+}

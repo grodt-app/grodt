@@ -1,0 +1,6 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .line {
+    margin: 0 0 var(--pb-space-base);
+  }
+}

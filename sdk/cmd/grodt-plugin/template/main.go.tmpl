@@ -1,0 +1,26 @@
+// Command {{.Binary}} is the Grodt plugin {{.ID}}: say here what it does, as grodt-plugin.yaml's description does.
+package main
+
+import "github.com/grodt-app/grodt/sdk"
+
+// homeView is the view of the plugin's navigation entry, as grodt-plugin.yaml names it.
+const homeView = "home"
+
+// views are the plugin's views, by name. A view is a function of its request alone here, so that a test calls it
+// without the core; one that needs the owner's storage or ledger is given them from the sdk.Call (see the SDK).
+var views = map[string]func(sdk.ViewRequest) (sdk.View, error){
+	homeView: home,
+}
+
+func main() {
+	sdk.Serve(func(p *sdk.Plugin) {
+		for name, view := range views {
+			p.View(name, func(_ *sdk.Call, req sdk.ViewRequest) (sdk.View, error) { return view(req) })
+		}
+	})
+}
+
+// home is the screen of the navigation entry: a heading and a text, which the core draws in the plugin's frame.
+func home(sdk.ViewRequest) (sdk.View, error) {
+	return sdk.View{Nodes: []sdk.Element{sdk.Heading{Level: 2, Children: sdk.W("{{.ID}}")}, sdk.Text{Children: sdk.W("This is the plugin's own screen. Its nodes come from main.go.")}}}, nil
+}

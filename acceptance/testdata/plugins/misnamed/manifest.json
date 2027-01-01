@@ -1,0 +1,7 @@
+{
+  "id": "other-name",
+  "name": "Misnamed",
+  "version": "1.0.0",
+  "description": "Its id differs from its folder's name.",
+  "apiVersion": 2
+}

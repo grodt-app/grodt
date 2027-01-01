@@ -1,0 +1,14 @@
+{
+  "id": "market",
+  "name": "Test Market",
+  "version": "1.0.0",
+  "description": "The test plugin as two market-data providers, with fixed listings and failures switched by files.",
+  "apiVersion": 2,
+  "marketDataProviders": {
+    "first": { "name": "First Market" },
+    "second": { "name": "Second Market" }
+  },
+  "providers": {
+    "first-api": {}
+  }
+}

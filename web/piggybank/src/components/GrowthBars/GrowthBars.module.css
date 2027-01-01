@@ -1,0 +1,57 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    position: relative;
+    touch-action: pan-y;
+    cursor: crosshair;
+    color: var(--pb-color-ink);
+  }
+  .root:focus-visible {
+    outline: 2px solid var(--pb-color-ink);
+    outline-offset: var(--pb-space-xs);
+    border-radius: var(--pb-radius-swatch);
+  }
+  .chart {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: pan-y;
+  }
+  .group[data-dimmed="true"] {
+    opacity: 0.3;
+  }
+  .axis {
+    stroke: var(--pb-color-hairline);
+    stroke-width: 1;
+  }
+  .invested {
+    fill: color-mix(in srgb, var(--pb-color-ink) 14%, transparent);
+  }
+  .growth {
+    stroke: color-mix(in srgb, var(--pb-color-ink) 50%, transparent);
+    stroke-width: 1;
+  }
+  .hatch {
+    stroke: color-mix(in srgb, var(--pb-color-ink) 50%, transparent);
+    stroke-width: 1;
+  }
+  .label {
+    fill: var(--pb-color-muted);
+    font-family: var(--pb-type-label-family);
+    font-size: 11px;
+    text-anchor: middle;
+  }
+  @media (max-width: 47.99rem) {
+    .root[data-dense="true"] .label {
+      font-size: 21px;
+    }
+    .root[data-dense="true"] .labelAlt {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,14 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    container-type: inline-size;
+  }
+  @container (min-width: 52rem) {
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--pb-space-card);
+      align-items: start;
+    }
+  }
+}

@@ -1,0 +1,37 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    appearance: none;
+    flex: none;
+    position: relative;
+    margin: 0 0 0 auto;
+    width: var(--pb-size-switch-width);
+    height: var(--pb-size-switch-height);
+    border: 1px solid var(--pb-color-hairline);
+    border-radius: var(--pb-radius-pill);
+    background: var(--pb-color-track);
+    cursor: pointer;
+    transition: background var(--pb-motion-duration-quick);
+  }
+  .root::after {
+    content: "";
+    position: absolute;
+    top: var(--pb-space-hair);
+    left: var(--pb-space-hair);
+    width: var(--pb-size-switch-knob);
+    height: var(--pb-size-switch-knob);
+    border-radius: 50%;
+    background: var(--pb-color-segment);
+    box-shadow: var(--pb-shadow-knob);
+    transition: transform var(--pb-motion-duration-quick)
+      var(--pb-motion-easing-standard);
+  }
+  .root:checked {
+    border-color: var(--pb-color-ink);
+    background: var(--pb-color-ink);
+  }
+  .root:checked::after {
+    transform: translateX(calc(100% - 2 * var(--pb-space-hair)));
+    background: var(--pb-color-page);
+  }
+}
