@@ -3,6 +3,7 @@ import {
   FormAlert,
   Group,
   GroupRow,
+  List,
   type MenuItem,
   Notice,
   PageHeader,
@@ -55,7 +56,7 @@ type SheetName =
  * each user sets for themselves, what it adds, and its version and source. Each change is its own sheet.
  */
 export function PluginPage({ id }: { id: string }) {
-  const { plugins, items, setAwaiting } = usePluginList();
+  const { plugins, items, setAwaiting, awaiting } = usePluginList();
   const queryClient = useQueryClient();
   const [sheet, setSheet] = useState<SheetName | null>(null);
   const p = items.find((item) => item.id === id) ?? null;
@@ -89,7 +90,11 @@ export function PluginPage({ id }: { id: string }) {
     return (
       <>
         <PageHeader trail={underPlugins()} title={t("plugins.title")} />
-        <Text>{t("plugins.page.missing")}</Text>
+        {awaiting?.kind === "installed" && awaiting.id === id ? (
+          <Section state="loading" />
+        ) : (
+          <Text>{t("plugins.page.missing")}</Text>
+        )}
       </>
     );
 
@@ -160,11 +165,23 @@ export function PluginPage({ id }: { id: string }) {
         <Notice tone="error">{p.source.checkError}</Notice>
       )}
       {p.status === "needs_setup" && (
-        <Notice tone="error">
-          {settings.data && missing.length > 0
-            ? t("plugins.page.needsSetup", { names: missing.join(", ") })
-            : t("plugins.needsSetup")}
-        </Notice>
+        <Section title={t("plugins.page.needsYou")}>
+          <List
+            items={[
+              {
+                id: "setup",
+                title:
+                  settings.data && missing.length > 0
+                    ? t("plugins.page.needsSetup", {
+                        names: missing.join(", "),
+                      })
+                    : t("plugins.needsSetup"),
+                detail: t("plugins.page.needsYou.detail"),
+                onPress: () => setSheet("settings"),
+              },
+            ]}
+          />
+        </Section>
       )}
       {p.added && (
         <Notice>
