@@ -19,7 +19,7 @@ import { useState } from "react";
 import { weekdayNames } from "../calendar";
 import { type MessageKey, t } from "../messages";
 import { meQuery } from "../queries";
-import { underBackups } from "../trails";
+import { underSettings } from "../trails";
 import { BackUpNowSheet } from "./backups/BackUpNow";
 import { GenerateSheet, RevealSheet } from "./backups/Passphrase";
 import { joinNames, usable, useBackupsScreen } from "./backups/shared";
@@ -46,7 +46,7 @@ export function BackupsScreen() {
   if (!s)
     return (
       <>
-        <PageHeader title={t("backups.title")} trail={underBackups()} />
+        <PageHeader title={t("backups.title")} trail={underSettings()} />
         <Section title={t("backups.status")} state={state} onRetry={retry} />
       </>
     );
@@ -149,7 +149,7 @@ export function BackupsScreen() {
   });
   return (
     <>
-      <PageHeader title={t("backups.title")} trail={underBackups()} />
+      <PageHeader title={t("backups.title")} trail={underSettings()} />
       {s.settings.restoredUnencrypted && (
         <Notice>{t("backups.restoredUnencrypted")}</Notice>
       )}

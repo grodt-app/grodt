@@ -31,7 +31,7 @@ import type {
 import { formErrors } from "../formErrors";
 import { type MessageKey, t } from "../messages";
 import { refetchPlugins } from "../queries";
-import { underPlugins } from "../trails";
+import { underSettings } from "../trails";
 import { browserIo, runUpdateCheck } from "./pluginInstalls";
 import { usePluginList } from "./plugins/list";
 import { addedList, installableReleases, ReleaseNotes } from "./plugins/sheets";
@@ -54,7 +54,7 @@ export function PluginsScreen() {
   return (
     <>
       <PageHeader
-        trail={underPlugins()}
+        trail={underSettings()}
         title={t("plugins.title")}
         menu={[
           {
