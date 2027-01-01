@@ -56,17 +56,19 @@ func listing(r FoundRepo, manifest []byte) api.PluginListing {
 var groupRank = map[string]int{"prices": 0, "backups": 1, "accounts": 2, "other": 3}
 
 // Directory returns the plugins Grodt finds on GitHub, in public repositories tagged grodt-plugin, sorted by group
-// and then by name. It caches them for an hour, by the manager's clock. A failed search returns the cached listings if
-// any, however old, and never caches the failure.
+// and then by name. It caches them for an hour, or 5 minutes when a manifest read failed, by the manager's clock. A
+// failed search returns the cached listings if any, however old, and never caches the failure.
 func (m *Manager) Directory(ctx context.Context) ([]api.PluginListing, error) {
 	m.directoryMu.Lock()
 	defer m.directoryMu.Unlock()
-	if !m.directoryAt.IsZero() && m.now().Sub(m.directoryAt) < time.Hour {
+	if m.now().Before(m.directoryUntil) {
 		return m.directory, nil
 	}
+	ctx, cancel := context.WithTimeout(ctx, 20*time.Second)
+	defer cancel()
 	found, err := m.client.SearchPlugins(ctx)
 	if err != nil {
-		if !m.directoryAt.IsZero() {
+		if !m.directoryUntil.IsZero() {
 			return m.directory, nil
 		}
 		return nil, err
@@ -78,6 +80,7 @@ func (m *Manager) Directory(ctx context.Context) ([]api.PluginListing, error) {
 		}
 	}
 	listings := make([]api.PluginListing, len(repos))
+	failed := make([]bool, len(repos))
 	sem := make(chan struct{}, 8)
 	var wg sync.WaitGroup
 	for i, r := range repos {
@@ -89,7 +92,10 @@ func (m *Manager) Directory(ctx context.Context) ([]api.PluginListing, error) {
 			owner, name, err := ParseRepo(r.FullName)
 			var manifest []byte
 			if err == nil {
-				if b, err := m.client.Manifest(ctx, owner, name); err == nil {
+				b, err := m.client.Manifest(ctx, owner, name)
+				if err != nil {
+					failed[i] = true
+				} else {
 					manifest = b
 				}
 			}
@@ -104,7 +110,14 @@ func (m *Manager) Directory(ctx context.Context) ([]api.PluginListing, error) {
 		}
 		return strings.ToLower(a.Name) < strings.ToLower(b.Name)
 	})
+	ttl := time.Hour
+	for _, f := range failed {
+		if f {
+			ttl = 5 * time.Minute
+			break
+		}
+	}
 	m.directory = listings
-	m.directoryAt = m.now()
+	m.directoryUntil = m.now().Add(ttl)
 	return listings, nil
 }

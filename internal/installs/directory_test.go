@@ -96,12 +96,13 @@ func TestListing(t *testing.T) {
 // directoryServer is a fake GitHub for the plugin directory: a sorted list of repositories, their manifests, and the
 // count of searches it answered.
 type directoryServer struct {
-	srv       *httptest.Server
-	repos     []string
-	archived  map[string]bool
-	manifests map[string]string
-	searches  atomic.Int32
-	fail      atomic.Bool
+	srv            *httptest.Server
+	repos          []string
+	archived       map[string]bool
+	manifests      map[string]string
+	manifestStatus map[string]int // by owner/name, the status its manifest answers instead
+	searches       atomic.Int32
+	fail           atomic.Bool
 }
 
 func newDirectoryServer(t *testing.T, repos []string, archived map[string]bool, manifests map[string]string) *directoryServer {
@@ -131,6 +132,10 @@ func (d *directoryServer) serve(w http.ResponseWriter, r *http.Request) {
 	if strings.HasPrefix(r.URL.Path, "/repos/") {
 		rest := strings.TrimPrefix(r.URL.Path, "/repos/")
 		if repo, file, ok := strings.Cut(rest, "/contents/"); ok {
+			if status, ok := d.manifestStatus[repo]; ok {
+				http.Error(w, `{"message":"Internal Server Error"}`, status)
+				return
+			}
 			if manifest, ok := d.manifests[repo+"/"+file]; ok {
 				io.WriteString(w, manifest)
 				return
@@ -141,9 +146,11 @@ func (d *directoryServer) serve(w http.ResponseWriter, r *http.Request) {
 }
 
 // TestDirectory checks the Manager's plugin directory: sorting, skipping archived repositories, a missing manifest,
-// the hour's cache, and the cached listings returned when GitHub fails.
+// the hour's cache or 5 minutes' when a manifest read failed, and the cached listings returned when GitHub fails.
 func TestDirectory(t *testing.T) {
 	t.Parallel()
+
+	// A missing manifest still lists the repository, and shortens the cache to 5 minutes.
 	d := newDirectoryServer(t, []string{"acme/zeta", "acme/gone", "acme/alpha", "acme/archived", "acme/legacy"},
 		map[string]bool{"acme/archived": true}, map[string]string{
 			"acme/alpha/grodt-plugin.yaml":    `{"id":"alpha","name":"alpha","description":"Alpha.","marketDataProviders":{"p":{"name":"P"}}}`,
@@ -176,26 +183,31 @@ func TestDirectory(t *testing.T) {
 		t.Errorf("searches = %d, want 1", n)
 	}
 
-	// Within the hour the cache answers, with no request.
-	now = now.Add(30 * time.Minute)
+	// Within the 5 minutes the cache answers, with no request.
+	now = now.Add(4 * time.Minute)
 	again, err := m.Directory(context.Background())
 	if err != nil {
 		t.Fatalf("Directory cached: %v", err)
 	}
-	if len(again) != len(want) {
-		t.Errorf("cached Directory = %+v, want %+v", again, want)
+	if len(again) != len(got) {
+		t.Fatalf("cached Directory = %+v, want %+v", again, got)
+	}
+	for i := range got {
+		if again[i] != got[i] {
+			t.Errorf("cached Directory[%d] = %+v, want %+v", i, again[i], got[i])
+		}
 	}
 	if n := d.searches.Load(); n != 1 {
 		t.Errorf("searches after a cached call = %d, want 1", n)
 	}
 
-	// After 61 minutes it searches again.
-	now = now.Add(61 * time.Minute)
+	// After 6 minutes it searches again.
+	now = now.Add(6 * time.Minute)
 	if _, err := m.Directory(context.Background()); err != nil {
-		t.Fatalf("Directory after the hour: %v", err)
+		t.Fatalf("Directory after 6 minutes: %v", err)
 	}
 	if n := d.searches.Load(); n != 2 {
-		t.Errorf("searches after the hour = %d, want 2", n)
+		t.Errorf("searches after 6 minutes = %d, want 2", n)
 	}
 
 	// When the search fails, the last listings are returned, however old.
@@ -218,5 +230,55 @@ func TestDirectory(t *testing.T) {
 	fresh := NewManager(Config{DB: dbtest.Seed(t), Client: NewClient(d.srv.URL, "test"), Now: func() time.Time { return now }})
 	if _, err := fresh.Directory(context.Background()); err == nil {
 		t.Error("Directory with no cache and a failing search answered no error")
+	}
+
+	// With all manifests fine, the cache lasts an hour: 6 minutes later no request, after 61 minutes a request.
+	ok := newDirectoryServer(t, []string{"acme/zeta", "acme/alpha"}, nil, map[string]string{
+		"acme/alpha/grodt-plugin.yaml": `{"id":"alpha","name":"alpha","description":"Alpha.","marketDataProviders":{"p":{"name":"P"}}}`,
+		"acme/zeta/grodt-plugin.yaml":  `{"id":"zeta","name":"Zeta","description":"Zeta.","backupDestinations":{"b":{"name":"B"}}}`,
+	})
+	okNow := time.Date(2027, 1, 1, 12, 0, 0, 0, time.UTC)
+	okM := NewManager(Config{DB: dbtest.Seed(t), Client: NewClient(ok.srv.URL, "test"), Now: func() time.Time { return okNow }})
+	if _, err := okM.Directory(context.Background()); err != nil {
+		t.Fatalf("Directory with all manifests fine: %v", err)
+	}
+	if n := ok.searches.Load(); n != 1 {
+		t.Errorf("searches = %d, want 1", n)
+	}
+	okNow = okNow.Add(6 * time.Minute)
+	if _, err := okM.Directory(context.Background()); err != nil {
+		t.Fatalf("Directory with all manifests fine, 6 minutes later: %v", err)
+	}
+	if n := ok.searches.Load(); n != 1 {
+		t.Errorf("searches 6 minutes later with all manifests fine = %d, want 1", n)
+	}
+	okNow = okNow.Add(55 * time.Minute)
+	if _, err := okM.Directory(context.Background()); err != nil {
+		t.Fatalf("Directory with all manifests fine, 61 minutes later: %v", err)
+	}
+	if n := ok.searches.Load(); n != 2 {
+		t.Errorf("searches 61 minutes later = %d, want 2", n)
+	}
+
+	// When one manifest answers 500, the cache lasts 5 minutes: 6 minutes later it searches again.
+	bad := newDirectoryServer(t, []string{"acme/alpha", "acme/zeta"}, nil, map[string]string{
+		"acme/alpha/grodt-plugin.yaml": `{"id":"alpha","name":"alpha","description":"Alpha.","marketDataProviders":{"p":{"name":"P"}}}`,
+		"acme/zeta/grodt-plugin.yaml":  `{"id":"zeta","name":"Zeta","description":"Zeta.","backupDestinations":{"b":{"name":"B"}}}`,
+	})
+	bad.manifestStatus = map[string]int{"acme/zeta": http.StatusInternalServerError}
+	badNow := time.Date(2027, 1, 1, 12, 0, 0, 0, time.UTC)
+	badM := NewManager(Config{DB: dbtest.Seed(t), Client: NewClient(bad.srv.URL, "test"), Now: func() time.Time { return badNow }})
+	if _, err := badM.Directory(context.Background()); err != nil {
+		t.Fatalf("Directory with a failing manifest: %v", err)
+	}
+	if n := bad.searches.Load(); n != 1 {
+		t.Errorf("searches = %d, want 1", n)
+	}
+	badNow = badNow.Add(6 * time.Minute)
+	if _, err := badM.Directory(context.Background()); err != nil {
+		t.Fatalf("Directory with a failing manifest, 6 minutes later: %v", err)
+	}
+	if n := bad.searches.Load(); n != 2 {
+		t.Errorf("searches 6 minutes later with a failing manifest = %d, want 2", n)
 	}
 }
