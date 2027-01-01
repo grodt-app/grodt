@@ -179,14 +179,14 @@ does and what it needs.
 
 Official means published by the grodt-app organisation; any other plugin is someone else's code, which Grodt runs with the same access.
 
-**Install.** As a user, open Settings → Plugins → **Install from GitHub** and type the repository, `owner/repo` or its
-github.com address; for a private repository, also a token
-([A token for a private repository](#a-token-for-a-private-repository)). Press **Find releases** and choose a version;
-pre-releases appear with **Show pre-releases**. **Preview** shows the plugin, what it asks for and its release notes, and
-runs nothing. Type your password and press **Install**. Within a few seconds the plugin is listed as "Not enabled"; tap
-it for its own page.
+**Install.** Open Settings → Plugins → **Browse plugins**. It lists the plugins on GitHub whose repositories are tagged
+`grodt-plugin`, grouped by what they add, with a search. Tap one for its page: what it adds, its version (the newest;
+tap it for another, or a pre-release) and its release notes. Press **Install**: it is installed and enabled at once,
+with no password. A plugin that is not listed is found with **From a GitHub address**: type `owner/repo` or its
+github.com address; for a private repository, a token row appears
+([A token for a private repository](#a-token-for-a-private-repository)).
 
-A new plugin does not run until it is enabled:
+A plugin runs once it is enabled, which installing does for the user who installs it:
 
 - a plugin that serves the whole installation (a market-data provider, a backup destination) is enabled once by a
   user, for everyone;
