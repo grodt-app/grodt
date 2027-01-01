@@ -792,6 +792,17 @@ type PluginRepoRequest struct {
 	Token string `json:"token"`
 }
 
+// PluginListing is one plugin in the plugin directory: the GitHub repository as owner/name, the plugin's ID from its
+// manifest (empty when the manifest could not be read), its Name and Description, and its Group: one of prices, backups,
+// accounts or other.
+type PluginListing struct {
+	Repo        string `json:"repo"`
+	ID          string `json:"id"`
+	Name        string `json:"name"`
+	Description string `json:"description"`
+	Group       string `json:"group"`
+}
+
 // PluginReleases is the answer of POST /plugin-installs/releases: the repository as Repo, normalized, and every
 // release it has, prereleases included, newest first.
 type PluginReleases struct {

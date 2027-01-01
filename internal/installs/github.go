@@ -49,6 +49,14 @@ type Asset struct {
 	Size int64
 }
 
+// FoundRepo is one repository GitHub's plugin search answers: its owner/name and the fields the directory reads.
+type FoundRepo struct {
+	FullName    string `json:"full_name"`
+	Name        string `json:"name"`
+	Description string `json:"description"`
+	Archived    bool   `json:"archived"`
+}
+
 // Release is one release of a repository, with its tag read as a version. Notes is the release's text; Prerelease is
 // GitHub's flag or a prerelease version, whichever says so.
 type Release struct {
@@ -162,6 +170,44 @@ func (c *Client) Release(ctx context.Context, owner, name, tag, token string) (R
 		return Release{}, &Error{Message: errNotFound.Message}
 	}
 	return r.release(version), nil
+}
+
+// SearchPlugins returns the public repositories GitHub finds tagged grodt-plugin, most stars first, without a token.
+func (c *Client) SearchPlugins(ctx context.Context) ([]FoundRepo, error) {
+	var answer struct {
+		Items []FoundRepo `json:"items"`
+	}
+	u := c.BaseURL + "/search/repositories?q=topic:grodt-plugin&sort=stars&order=desc&per_page=100"
+	if err := c.get(ctx, u, "", &answer); err != nil {
+		return nil, err
+	}
+	return answer.Items, nil
+}
+
+// Manifest returns the bytes of owner/name's plugin.json from GitHub, without a token. More than 1 MiB is an error.
+func (c *Client) Manifest(ctx context.Context, owner, name string) ([]byte, error) {
+	u := c.BaseURL + "/repos/" + owner + "/" + name + "/contents/plugin.json"
+	req, err := c.request(ctx, u, "", "application/vnd.github.raw+json")
+	if err != nil {
+		return nil, err
+	}
+	resp, err := c.HTTP.Do(req)
+	if err != nil {
+		return nil, &Error{Message: errUnreachable.Message, Err: err}
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return nil, statusError(resp)
+	}
+	const maxManifest = 1 << 20
+	b, err := io.ReadAll(io.LimitReader(resp.Body, maxManifest+1))
+	if err != nil {
+		return nil, &Error{Message: errUnreachable.Message, Err: err}
+	}
+	if len(b) > maxManifest {
+		return nil, &Error{Message: "The plugin's manifest is too large."}
+	}
+	return b, nil
 }
 
 // Archive returns the release's only asset whose name ends in .tar.gz.
