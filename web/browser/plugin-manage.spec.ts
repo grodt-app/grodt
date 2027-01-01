@@ -18,8 +18,8 @@ const listedAs = (page: Page, id: string, status: string) =>
     )
     .toBe(status);
 
-// Installs v1.0.0 of the fake through the API, as a user whose password confirms it, unless a test before this one
-// left the probe plugin installed; then waits until the server lists it.
+// Installs v1.0.0 of the fake through the API, unless a test before this one left the probe plugin installed; then
+// waits until the server lists it.
 async function installV100(page: Page) {
   const list = await (await page.request.get("/api/v1/plugins")).json();
   if (list.items.some((p: { id: string }) => p.id === "probe")) return;
@@ -34,7 +34,6 @@ async function installV100(page: Page) {
       tag: "v1.0.0",
       token: "",
       sha256: p.sha256,
-      password: tester.password,
     },
   });
   expect(install.status()).toBe(201);
