@@ -485,6 +485,8 @@ Forms follow Apple's Human Interface Guidelines where they fit the web: ask for 
 
 **The Own Page Rule.** A thing with several actions, such as a plugin, is a link row in its list: its name, one state word as the muted line, at most one badge. Its own page's header holds its main action as a button and the others in the "more" menu; each change is its own sheet, which asks for the password once when it needs it.
 
+**The Add Page Rule.** A thing the user can add from a list, such as a plugin from the plugin directory, has a page of the same shape before it is added: its description, then its main action (Install) as a wide solid button in the page, not in the header, then what it adds and its About group. Adding asks for no password.
+
 **The Status Line Rule.** A screen that reports one state (the version and its updates) shows it as one status line: a headline, a muted line or a link under it, and at most one control at its right: the action the state calls for, or a spinner while it works. A check runs when the screen opens, not behind a button; problems go below the line, so the line never moves.
 
 ## Do's and Don'ts

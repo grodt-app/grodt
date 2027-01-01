@@ -1324,8 +1324,10 @@ C (`CGO_ENABLED=0`, `-trimpath`, `-ldflags "-s -w"`). A build that fails on a `g
 says to run `go mod tidy`. The core starts only the binary for its own platform, and refuses one for another platform,
 or one it cannot read and run (`chmod 755`), with a message on the Plugins page.
 
-**Install.** A user installs a release from the app, under Settings → Plugins → **Install from GitHub**, with the
-repository's name and, for a private one, a token; nothing of it runs until it is enabled. For a release to be
+**Install.** A user installs a release from the app, under Settings → Plugins → **Browse plugins**, which lists every
+public repository tagged `grodt-plugin` by the name, description and what it adds from its `grodt-plugin.yaml` (or
+`manifest.json`) at the repository's root; tag yours to be listed. A plugin that is not listed installs from its
+GitHub address, with a token for a private repository; installing enables it for the user. For a release to be
 installable it must hold exactly one `.tar.gz` asset, which unpacks to `<id>/grodt-plugin.yaml` and
 `<id>/bin/<goos>-<goarch>`: directories and regular files only, no links, no file twice, under 256 MB, and 512 MB
 unpacked. It needs a binary for each platform its users run, and its tag must be `v` plus the manifest's `version`, as

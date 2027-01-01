@@ -34,6 +34,8 @@ func TestBrowser(t *testing.T) {
 	g.release("grodt-app/plugin-probe", "v1.1.0-rc.1", true,
 		asset{"probe-v1.1.0-rc.1.tar.gz", probeArchive(t, "1.1.0-rc.1")})
 	g.release("grodt-app/plugin-yahoo", "v1.0.0", false, asset{"probe-v1.0.0.tar.gz", probeArchive(t, "1.0.0")})
+	g.list("grodt-app/plugin-probe", `{"id":"probe","name":"Probe","description":"A test plugin."}`)
+	g.list("grodt-app/plugin-yahoo", `{"id":"yahoo","name":"Yahoo Finance","description":"Equity search and daily prices.","marketDataProviders":{"yahoo":{"name":"Yahoo Finance"}}}`)
 	for _, spec := range specs {
 		t.Run(filepath.Base(spec), func(t *testing.T) {
 			pluginsDir := t.TempDir()

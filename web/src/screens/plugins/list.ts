@@ -43,5 +43,5 @@ export function usePluginList() {
     const timer = setTimeout(() => setAwaiting(null), awaitingFor);
     return () => clearTimeout(timer);
   }, [awaiting, setAwaiting]);
-  return { plugins, items, setAwaiting };
+  return { plugins, items, setAwaiting, awaiting };
 }
