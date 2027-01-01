@@ -1,0 +1,183 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .nav {
+    background: var(--pb-color-panel);
+  }
+  .tabs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: var(--pb-space-xs);
+  }
+  .tab,
+  .collapse {
+    display: flex;
+    align-items: center;
+    gap: var(--pb-space-md);
+    min-height: var(--pb-size-touch);
+    padding: 0 var(--pb-space-base);
+    border: 0;
+    border-radius: var(--pb-radius-control);
+    background: none;
+    color: var(--pb-color-muted);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  /* A plugin's label may be long: it ends in an ellipsis, and the tab's title holds it whole. */
+  .tabs li,
+  .tab {
+    min-width: 0;
+  }
+  .label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tab[aria-current="page"] {
+    background: var(--pb-color-ink);
+    color: var(--pb-color-page);
+    font-weight: var(--pb-type-title-weight);
+  }
+  /* The sidebar's collapse control: an icon row at the bottom, its words in a bubble beside it. */
+  .collapse {
+    width: 100%;
+  }
+  .collapseWrap {
+    position: relative;
+  }
+  .collapseTip {
+    position: absolute;
+    left: calc(100% + var(--pb-space-sm));
+    bottom: var(--pb-space-md);
+    z-index: var(--pb-z-tooltip);
+    padding: var(--pb-space-xs) var(--pb-space-sm);
+    border-radius: var(--pb-radius-control);
+    background: var(--pb-color-ink);
+    color: var(--pb-color-page);
+    font-size: var(--pb-type-small-size);
+    white-space: pre;
+    box-shadow: var(--pb-shadow-tooltip);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--pb-motion-duration-quick) ease;
+  }
+  .collapseWrap:hover .collapseTip,
+  .collapseWrap:has(.collapse:focus-visible) .collapseTip {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .collapseTip {
+      transition: none;
+    }
+  }
+  .main {
+    width: 100%;
+    max-width: var(--pb-size-column);
+    margin: 0 auto;
+    padding: var(--pb-space-section) var(--pb-space-base)
+      calc(
+        var(--pb-space-xl) *
+        2 +
+        var(--pb-space-sm) +
+        env(safe-area-inset-bottom)
+      );
+  }
+  .main[data-wide="true"] {
+    max-width: var(--pb-size-column-wide);
+  }
+  @media (max-width: 47.99rem) {
+    .nav {
+      position: fixed;
+      left: 0.75rem;
+      right: 0.75rem;
+      bottom: calc(var(--pb-space-sm) + env(safe-area-inset-bottom));
+      z-index: var(--pb-z-nav);
+      padding: var(--pb-space-xs);
+      border: 1px solid var(--pb-color-hairline);
+      border-radius: var(--pb-radius-pill);
+      background: color-mix(in oklch, var(--pb-color-panel) 85%, transparent);
+      -webkit-backdrop-filter: blur(20px) saturate(1.6);
+      backdrop-filter: blur(20px) saturate(1.6);
+      box-shadow: var(--pb-shadow-menu);
+    }
+    .tabs {
+      gap: var(--pb-space-hair);
+    }
+    /* The tabs share the capsule's width equally, and a plugin's long label ends in an ellipsis. */
+    .tabs li {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+    }
+    .tab {
+      flex: 1 1 auto;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.125rem;
+      min-height: var(--pb-size-touch);
+      padding: var(--pb-space-hair);
+      border-radius: var(--pb-radius-pill);
+      transition:
+        background-color var(--pb-motion-duration-quick) ease,
+        color var(--pb-motion-duration-quick) ease;
+    }
+    .label {
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-family: var(--pb-type-small-family);
+      font-size: var(--pb-type-small-size);
+      font-weight: var(--pb-type-small-weight);
+    }
+    .tab[aria-current="page"] {
+      background: var(--pb-color-brand-tint);
+      color: var(--pb-color-ink);
+      font-weight: var(--pb-type-small-weight);
+    }
+    .collapseWrap {
+      display: none;
+    }
+  }
+  @media (min-width: 48rem) {
+    .root {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      min-height: 100vh;
+    }
+    .nav {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: var(--pb-size-sidebar);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: var(--pb-space-base) var(--pb-space-md);
+      border-right: 1px solid var(--pb-color-hairline);
+    }
+    .tabs {
+      flex-direction: column;
+    }
+    .root[data-collapsed="true"] .nav {
+      width: var(--pb-size-sidebar-collapsed);
+    }
+    .root[data-collapsed="true"] .label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .root[data-collapsed="true"] .tab,
+    .root[data-collapsed="true"] .collapse {
+      padding: 0 var(--pb-space-md);
+    }
+    .root[data-collapsed="true"] .collapse {
+      justify-content: center;
+    }
+    .main {
+      padding: var(--pb-space-xl) var(--pb-space-lg);
+    }
+  }
+}

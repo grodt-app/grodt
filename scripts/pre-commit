@@ -1,0 +1,7 @@
+#!/bin/sh
+# Installed by `make hooks` into the git hooks directory, which every worktree shares.
+# Refuses the commit when gitleaks finds a secret in the staged changes; config: .gitleaks.toml (found by gitleaks itself).
+# The gitleaks command, its version included, is the Makefile's GITLEAKS.
+command -v go >/dev/null 2>&1 || { echo "pre-commit: gitleaks runs through Go; install Go (version in go.mod) and commit again" >&2; exit 1; }
+[ -f Makefile ] || { echo "pre-commit: run the commit from the repository's root" >&2; exit 1; }
+exec $(sed -n 's/^GITLEAKS = //p' Makefile) git --staged --verbose --redact --no-banner --log-level warn .

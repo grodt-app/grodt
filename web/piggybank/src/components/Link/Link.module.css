@@ -1,0 +1,7 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    color: var(--pb-color-ink);
+    text-underline-offset: var(--pb-space-xs);
+  }
+}

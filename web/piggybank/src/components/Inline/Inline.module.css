@@ -1,0 +1,38 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    display: flex;
+    flex-direction: row;
+  }
+  .root[data-align="start"] {
+    align-items: flex-start;
+  }
+  .root[data-align="center"] {
+    align-items: center;
+  }
+  .root[data-align="end"] {
+    align-items: flex-end;
+  }
+  .root[data-align="baseline"] {
+    align-items: baseline;
+  }
+  .root[data-justify="start"] {
+    justify-content: flex-start;
+  }
+  .root[data-justify="center"] {
+    justify-content: center;
+  }
+  .root[data-justify="end"] {
+    justify-content: flex-end;
+  }
+  .root[data-justify="between"] {
+    justify-content: space-between;
+  }
+  .root[data-wrap="true"] {
+    flex-wrap: wrap;
+  }
+  .root[data-even="true"] > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": ".hidden",
+  "name": "Hidden",
+  "version": "1.0.0",
+  "description": "In a dot folder, so never listed.",
+  "apiVersion": 2
+}

@@ -1,0 +1,7 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    display: block;
+    flex: none;
+  }
+}

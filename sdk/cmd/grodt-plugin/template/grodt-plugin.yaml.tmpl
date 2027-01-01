@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=./grodt-plugin.schema.json
+id: "{{.ID}}"
+name: "{{.ID}}"
+version: "0.1.0"
+description: "What the plugin does, in a sentence: change it, and its name."
+# The plugin API this manifest is for: 2 is every Grodt that supports this SDK's v2.
+apiVersion: 2
+# The tabs it adds, by name: each a label and the view it opens. Leave the key out for none.
+navigation:
+  "{{.ID}}": { label: "{{.ID}}", view: "home" }

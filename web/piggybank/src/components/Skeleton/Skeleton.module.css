@@ -1,0 +1,32 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--pb-space-sm);
+    min-height: var(--pb-size-row);
+  }
+  .root [data-bar] {
+    display: block;
+    height: var(--pb-space-md);
+    width: 60%;
+    border-radius: var(--pb-radius-pill);
+    background: var(--pb-color-hairline);
+    animation: pb-pulse var(--pb-motion-duration-pulse)
+      var(--pb-motion-easing-pulse) infinite alternate;
+  }
+  .root [data-bar] + [data-bar] {
+    width: 35%;
+  }
+  @keyframes pb-pulse {
+    to {
+      opacity: 0.4;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .root [data-bar] {
+      animation: none;
+    }
+  }
+}

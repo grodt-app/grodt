@@ -1,0 +1,12 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    display: block;
+    box-sizing: content-box;
+    /* 13rem: half the sheet's width, where the ring meets the screen's edge. */
+    width: min(100%, calc(var(--pb-size-sheet) / 2));
+    margin: 0 auto;
+    /* A padding, not a margin, so the ring does not leave its card through the top. */
+    padding: var(--pb-space-base) 0;
+  }
+}

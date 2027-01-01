@@ -1,0 +1,26 @@
+{
+  "transactions": [
+    {
+      "id": "t1",
+      "key": "k1",
+      "userModified": true,
+      "type": "buy",
+      "accountId": "a1",
+      "portfolioId": "p1",
+      "date": "2026-11-29",
+      "instrumentId": "i1",
+      "quantity": "12.34",
+      "price": "12.34",
+      "fees": "12.34",
+      "amount": {
+        "amount": "12.34",
+        "currency": "EUR"
+      },
+      "settlement": "cash",
+      "note": "n",
+      "createdAt": "2026-11-29T10:30:00Z",
+      "updatedAt": "2026-11-29T10:30:00Z"
+    }
+  ],
+  "next": "c2"
+}

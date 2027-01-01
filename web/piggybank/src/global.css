@@ -1,0 +1,37 @@
+@layer pb.reset, pb.tokens, pb.components;
+/* The base of every PiggyBank screen: the reset `web/src/styles.css` opens with, on tokens. */
+@layer pb.reset {
+  * {
+    box-sizing: border-box;
+  }
+  /* A modal sheet keeps the page behind it still: a scroll that reaches the sheet's end goes no further. */
+  :root:has(dialog:modal) {
+    overflow: hidden;
+  }
+  body {
+    margin: 0;
+    background: var(--pb-color-page);
+    color: var(--pb-color-ink);
+    font-family: var(--pb-type-body-family);
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+    line-height: var(--pb-type-body-line-height);
+    -webkit-tap-highlight-color: transparent;
+  }
+  a {
+    color: var(--pb-color-ink);
+  }
+  :focus-visible:not([data-pointer]) {
+    outline: 2px solid var(--pb-color-ink);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in oklch, var(--pb-color-ink) 18%, transparent);
+    color: inherit;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+}

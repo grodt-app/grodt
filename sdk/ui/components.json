@@ -1,0 +1,921 @@
+{
+  "icons": [
+    "alert",
+    "archive",
+    "arrow-down",
+    "arrow-up",
+    "buy",
+    "calendar",
+    "chevron-down",
+    "chevron-left",
+    "chevron-right",
+    "chevron-up",
+    "clock",
+    "close",
+    "cloud",
+    "copy",
+    "deposit",
+    "disk",
+    "download",
+    "entry",
+    "eye",
+    "eye-off",
+    "fee",
+    "folder",
+    "globe",
+    "hand",
+    "history",
+    "home",
+    "income",
+    "info",
+    "layers",
+    "list",
+    "lock",
+    "more",
+    "panel",
+    "pause",
+    "pie",
+    "plugin",
+    "plus",
+    "puzzle",
+    "repeat",
+    "search",
+    "sell",
+    "settings",
+    "sort",
+    "target",
+    "tick",
+    "transfer",
+    "unlock",
+    "update",
+    "withdrawal"
+  ],
+  "components": {
+    "AccountField": {
+      "field": "account",
+      "props": {
+        "defaultValue": {
+          "kind": "string"
+        },
+        "label": {
+          "kind": "words",
+          "required": true
+        },
+        "name": {
+          "kind": "string",
+          "required": true
+        },
+        "required": {
+          "kind": "bool"
+        }
+      }
+    },
+    "AmountField": {
+      "field": "decimal",
+      "props": {
+        "defaultValue": {
+          "kind": "string"
+        },
+        "label": {
+          "kind": "words",
+          "required": true
+        },
+        "name": {
+          "kind": "string",
+          "required": true
+        },
+        "required": {
+          "kind": "bool"
+        }
+      }
+    },
+    "Avatar": {
+      "props": {
+        "empty": {
+          "kind": "bool"
+        },
+        "name": {
+          "kind": "words"
+        },
+        "size": {
+          "kind": "enum",
+          "values": [
+            "mini",
+            "default",
+            "medium",
+            "large"
+          ]
+        }
+      }
+    },
+    "Badge": {
+      "props": {
+        "children": {
+          "kind": "words",
+          "required": true
+        },
+        "stale": {
+          "kind": "bool"
+        }
+      }
+    },
+    "Button": {
+      "props": {
+        "children": {
+          "kind": "words",
+          "required": true
+        },
+        "disabled": {
+          "kind": "bool"
+        },
+        "onPress": {
+          "kind": "target"
+        },
+        "variant": {
+          "kind": "enum",
+          "values": [
+            "primary",
+            "action",
+            "secondary",
+            "danger",
+            "text"
+          ]
+        },
+        "wide": {
+          "kind": "bool"
+        }
+      }
+    },
+    "Card": {
+      "props": {
+        "children": {
+          "kind": "nodes"
+        },
+        "padded": {
+          "kind": "bool"
+        }
+      }
+    },
+    "Columns": {
+      "props": {
+        "children": {
+          "kind": "nodes"
+        }
+      }
+    },
+    "DateField": {
+      "field": "date",
+      "props": {
+        "defaultValue": {
+          "kind": "string"
+        },
+        "label": {
+          "kind": "words",
+          "required": true
+        },
+        "max": {
+          "kind": "string"
+        },
+        "name": {
+          "kind": "string",
+          "required": true
+        },
+        "required": {
+          "kind": "bool"
+        }
+      }
+    },
+    "FieldGroup": {
+      "props": {
+        "children": {
+          "kind": "nodes"
+        },
+        "note": {
+          "kind": "words"
+        },
+        "title": {
+          "kind": "words",
+          "required": true
+        }
+      }
+    },
+    "Figure": {
+      "props": {
+        "figure": {
+          "kind": "item",
+          "required": true,
+          "shape": {
+            "direction": {
+              "kind": "enum",
+              "required": true,
+              "values": [
+                "up",
+                "down",
+                "flat"
+              ]
+            },
+            "text": {
+              "kind": "words",
+              "required": true
+            }
+          }
+        },
+        "size": {
+          "kind": "enum",
+          "values": [
+            "default",
+            "small"
+          ]
+        }
+      }
+    },
+    "Form": {
+      "props": {
+        "children": {
+          "kind": "nodes"
+        },
+        "label": {
+          "kind": "words"
+        },
+        "onChange": {
+          "kind": "bool",
+          "doc": "true: a live form; its view is called again as the user types"
+        },
+        "onSubmit": {
+          "kind": "target"
+        }
+      }
+    },
+    "Group": {
+      "props": {
+        "children": {
+          "kind": "nodes"
+        },
+        "note": {
+          "kind": "words"
+        },
+        "title": {
+          "kind": "words"
+        }
+      }
+    },
+    "GroupRow": {
+      "props": {
+        "avatar": {
+          "kind": "node"
+        },
+        "hint": {
+          "kind": "words"
+        },
+        "label": {
+          "kind": "words",
+          "required": true
+        },
+        "onPress": {
+          "kind": "target"
+        },
+        "value": {
+          "kind": "words"
+        }
+      }
+    },
+    "Heading": {
+      "props": {
+        "children": {
+          "kind": "words",
+          "required": true
+        },
+        "level": {
+          "kind": "enum",
+          "required": true,
+          "values": [
+            1,
+            2,
+            3
+          ]
+        },
+        "tone": {
+          "kind": "enum",
+          "values": [
+            "default",
+            "muted"
+          ]
+        },
+        "truncate": {
+          "kind": "bool"
+        },
+        "variant": {
+          "kind": "enum",
+          "values": [
+            "default",
+            "label"
+          ]
+        }
+      }
+    },
+    "Hero": {
+      "props": {
+        "badge": {
+          "kind": "node"
+        },
+        "children": {
+          "kind": "nodes"
+        },
+        "label": {
+          "kind": "words",
+          "required": true
+        },
+        "value": {
+          "kind": "words",
+          "required": true
+        }
+      }
+    },
+    "Icon": {
+      "props": {
+        "label": {
+          "kind": "words"
+        },
+        "name": {
+          "kind": "icon",
+          "required": true
+        },
+        "size": {
+          "kind": "enum",
+          "values": [
+            "icon",
+            "icon-small",
+            "tick"
+          ]
+        }
+      }
+    },
+    "IconButton": {
+      "props": {
+        "icon": {
+          "kind": "icon",
+          "required": true
+        },
+        "label": {
+          "kind": "words",
+          "required": true
+        },
+        "onPress": {
+          "kind": "target"
+        },
+        "tone": {
+          "kind": "enum",
+          "values": [
+            "default",
+            "muted"
+          ]
+        }
+      }
+    },
+    "InfoPopover": {
+      "props": {
+        "children": {
+          "kind": "nodes"
+        },
+        "chip": {
+          "kind": "words"
+        },
+        "icon": {
+          "kind": "icon"
+        },
+        "label": {
+          "kind": "words",
+          "required": true
+        },
+        "title": {
+          "kind": "words",
+          "required": true
+        }
+      }
+    },
+    "Inline": {
+      "props": {
+        "align": {
+          "kind": "enum",
+          "values": [
+            "start",
+            "center",
+            "end",
+            "baseline"
+          ]
+        },
+        "children": {
+          "kind": "nodes"
+        },
+        "even": {
+          "kind": "bool"
+        },
+        "gap": {
+          "kind": "enum",
+          "values": [
+            "hair",
+            "xs",
+            "sm",
+            "snug",
+            "md",
+            "cozy",
+            "base",
+            "card",
+            "section",
+            "lg",
+            "xl"
+          ]
+        },
+        "justify": {
+          "kind": "enum",
+          "values": [
+            "start",
+            "center",
+            "end",
+            "between"
+          ]
+        },
+        "wrap": {
+          "kind": "bool"
+        }
+      }
+    },
+    "List": {
+      "props": {
+        "items": {
+          "kind": "items",
+          "required": true,
+          "shape": {
+            "avatar": {
+              "kind": "node"
+            },
+            "badge": {
+              "kind": "node"
+            },
+            "detail": {
+              "kind": "words"
+            },
+            "label": {
+              "kind": "words"
+            },
+            "muted": {
+              "kind": "bool"
+            },
+            "note": {
+              "kind": "words"
+            },
+            "onPress": {
+              "kind": "target"
+            },
+            "title": {
+              "kind": "words",
+              "required": true
+            },
+            "value": {
+              "kind": "node"
+            },
+            "wrap": {
+              "kind": "bool"
+            }
+          }
+        }
+      }
+    },
+    "Menu": {
+      "props": {
+        "icon": {
+          "kind": "icon"
+        },
+        "items": {
+          "kind": "items",
+          "required": true,
+          "shape": {
+            "checked": {
+              "kind": "bool"
+            },
+            "label": {
+              "kind": "words",
+              "required": true
+            },
+            "onSelect": {
+              "kind": "target",
+              "required": true
+            },
+            "tone": {
+              "kind": "enum",
+              "values": [
+                "default",
+                "danger"
+              ]
+            }
+          }
+        },
+        "label": {
+          "kind": "words"
+        },
+        "title": {
+          "kind": "words"
+        }
+      }
+    },
+    "MoneyField": {
+      "field": "decimal",
+      "props": {
+        "defaultValue": {
+          "kind": "string"
+        },
+        "hint": {
+          "kind": "words"
+        },
+        "label": {
+          "kind": "words",
+          "required": true
+        },
+        "name": {
+          "kind": "string",
+          "required": true
+        },
+        "required": {
+          "kind": "bool"
+        }
+      }
+    },
+    "Notice": {
+      "props": {
+        "children": {
+          "kind": "words",
+          "required": true
+        },
+        "tone": {
+          "kind": "enum",
+          "values": [
+            "default",
+            "error"
+          ]
+        }
+      }
+    },
+    "PageHeader": {
+      "props": {
+        "action": {
+          "kind": "node"
+        },
+        "chip": {
+          "kind": "node"
+        },
+        "line": {
+          "kind": "words"
+        },
+        "menu": {
+          "kind": "items",
+          "shape": {
+            "checked": {
+              "kind": "bool"
+            },
+            "label": {
+              "kind": "words",
+              "required": true
+            },
+            "onSelect": {
+              "kind": "target",
+              "required": true
+            },
+            "tone": {
+              "kind": "enum",
+              "values": [
+                "default",
+                "danger"
+              ]
+            }
+          }
+        },
+        "title": {
+          "kind": "words",
+          "required": true
+        }
+      }
+    },
+    "PortfolioField": {
+      "field": "portfolio",
+      "props": {
+        "defaultValue": {
+          "kind": "string"
+        },
+        "label": {
+          "kind": "words",
+          "required": true
+        },
+        "name": {
+          "kind": "string",
+          "required": true
+        },
+        "required": {
+          "kind": "bool"
+        }
+      }
+    },
+    "RadioList": {
+      "field": "select",
+      "props": {
+        "legend": {
+          "kind": "words",
+          "required": true
+        },
+        "name": {
+          "kind": "string",
+          "required": true
+        },
+        "options": {
+          "kind": "options",
+          "required": true
+        },
+        "required": {
+          "kind": "bool"
+        },
+        "value": {
+          "kind": "string"
+        }
+      }
+    },
+    "Reveal": {
+      "props": {
+        "children": {
+          "kind": "nodes"
+        },
+        "label": {
+          "kind": "words",
+          "required": true
+        }
+      }
+    },
+    "Section": {
+      "props": {
+        "actions": {
+          "kind": "nodes"
+        },
+        "badge": {
+          "kind": "node"
+        },
+        "children": {
+          "kind": "nodes"
+        },
+        "emptyLine": {
+          "kind": "words"
+        },
+        "framed": {
+          "kind": "bool",
+          "default": true
+        },
+        "label": {
+          "kind": "words"
+        },
+        "state": {
+          "kind": "enum",
+          "values": [
+            "loading",
+            "error",
+            "empty",
+            "ready"
+          ]
+        },
+        "title": {
+          "kind": "words"
+        }
+      }
+    },
+    "SegmentedControl": {
+      "field": "select",
+      "props": {
+        "fill": {
+          "kind": "bool"
+        },
+        "legend": {
+          "kind": "words",
+          "required": true
+        },
+        "name": {
+          "kind": "string",
+          "required": true
+        },
+        "options": {
+          "kind": "options",
+          "required": true
+        },
+        "value": {
+          "kind": "string",
+          "required": true
+        }
+      }
+    },
+    "SelectField": {
+      "field": "select",
+      "props": {
+        "defaultValue": {
+          "kind": "string"
+        },
+        "hint": {
+          "kind": "words"
+        },
+        "label": {
+          "kind": "words",
+          "required": true
+        },
+        "name": {
+          "kind": "string",
+          "required": true
+        },
+        "options": {
+          "kind": "options",
+          "required": true
+        },
+        "required": {
+          "kind": "bool"
+        }
+      }
+    },
+    "Stack": {
+      "props": {
+        "align": {
+          "kind": "enum",
+          "values": [
+            "start",
+            "center",
+            "end",
+            "stretch"
+          ]
+        },
+        "children": {
+          "kind": "nodes"
+        },
+        "gap": {
+          "kind": "enum",
+          "values": [
+            "hair",
+            "xs",
+            "sm",
+            "snug",
+            "md",
+            "cozy",
+            "base",
+            "card",
+            "section",
+            "lg",
+            "xl"
+          ]
+        }
+      }
+    },
+    "Submit": {
+      "props": {
+        "children": {
+          "kind": "words",
+          "required": true
+        },
+        "danger": {
+          "kind": "bool"
+        }
+      }
+    },
+    "SumList": {
+      "props": {
+        "note": {
+          "kind": "words"
+        },
+        "result": {
+          "kind": "item",
+          "required": true,
+          "shape": {
+            "label": {
+              "kind": "words",
+              "required": true
+            },
+            "value": {
+              "kind": "node",
+              "required": true
+            }
+          }
+        },
+        "rows": {
+          "kind": "items",
+          "required": true,
+          "shape": {
+            "label": {
+              "kind": "words",
+              "required": true
+            },
+            "value": {
+              "kind": "words",
+              "required": true
+            }
+          }
+        }
+      }
+    },
+    "Switch": {
+      "field": "bool",
+      "props": {
+        "checked": {
+          "kind": "bool"
+        },
+        "label": {
+          "kind": "words",
+          "required": true
+        },
+        "name": {
+          "kind": "string",
+          "required": true
+        }
+      }
+    },
+    "Text": {
+      "props": {
+        "children": {
+          "kind": "words",
+          "required": true
+        },
+        "inline": {
+          "kind": "bool"
+        },
+        "preserveLines": {
+          "kind": "bool"
+        },
+        "tone": {
+          "kind": "enum",
+          "values": [
+            "default",
+            "muted",
+            "danger"
+          ]
+        },
+        "truncate": {
+          "kind": "bool"
+        },
+        "variant": {
+          "kind": "enum",
+          "values": [
+            "display",
+            "headline",
+            "title",
+            "body",
+            "label",
+            "body-strong",
+            "sheet-title",
+            "small",
+            "badge",
+            "amount"
+          ]
+        }
+      }
+    },
+    "TextField": {
+      "field": "text",
+      "props": {
+        "defaultValue": {
+          "kind": "string"
+        },
+        "hint": {
+          "kind": "words"
+        },
+        "label": {
+          "kind": "words",
+          "required": true
+        },
+        "name": {
+          "kind": "string",
+          "required": true
+        },
+        "required": {
+          "kind": "bool"
+        }
+      }
+    },
+    "Tile": {
+      "props": {
+        "icon": {
+          "kind": "icon"
+        },
+        "size": {
+          "kind": "enum",
+          "values": [
+            "small",
+            "default"
+          ]
+        },
+        "text": {
+          "kind": "words"
+        }
+      }
+    },
+    "Total": {
+      "props": {
+        "label": {
+          "kind": "words",
+          "required": true
+        },
+        "value": {
+          "kind": "words"
+        }
+      }
+    }
+  }
+}

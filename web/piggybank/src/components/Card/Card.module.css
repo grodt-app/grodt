@@ -1,0 +1,11 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    background: var(--pb-color-panel);
+    border-radius: var(--pb-radius-card);
+    padding: 0 var(--pb-space-card);
+  }
+  .root[data-padded="true"] {
+    padding: var(--pb-space-card);
+  }
+}

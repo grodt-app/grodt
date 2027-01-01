@@ -1,0 +1,15 @@
+{
+  "transaction": "t1",
+  "key": "k1",
+  "opened": "2026-11-29",
+  "since": "2026-11-29",
+  "quantity": "12.34",
+  "price": "12.34",
+  "cost": "12.34",
+  "closes": [
+    {
+      "date": "2026-11-29",
+      "quantity": "12.34"
+    }
+  ]
+}

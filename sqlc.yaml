@@ -1,0 +1,290 @@
+version: "2"
+overrides:
+  go:
+    overrides:
+      # Column overrides, used by every package that reads the column.
+      - column: "backup_results.run_id"
+        go_type: &uuid
+          import: "github.com/grodt-app/grodt/internal/db"
+          type: "UUID"
+      - column: "quotes.instrument_id"
+        go_type: *uuid
+      - column: "quotes.price"
+        go_type: &decimal
+          import: "github.com/grodt-app/grodt/internal/db"
+          type: "Decimal"
+      - column: "instrument_prices.instrument_id"
+        go_type: *uuid
+      - column: "transactions.owner_id"
+        go_type: *uuid
+      - column: "transactions.instrument_id"
+        go_type: &uuid_pointer
+          import: "github.com/grodt-app/grodt/internal/db"
+          type: "UUID"
+          pointer: true
+      - column: "instruments.id"
+        go_type: *uuid
+      - column: "instrument_additions.owner_id"
+        go_type: *uuid
+      - column: "instrument_additions.instrument_id"
+        go_type: *uuid
+      - column: "job_runs.id"
+        go_type: *uuid
+      - column: "job_runs.owner_id"
+        go_type: *uuid_pointer
+      - column: "job_runs.created_at"
+        go_type: &time
+          import: "github.com/grodt-app/grodt/internal/db"
+          type: "Time"
+      - column: "transactions.portfolio_id"
+        go_type: *uuid_pointer
+      - column: "accounts.id"
+        go_type: *uuid
+      - column: "accounts.owner_id"
+        go_type: *uuid
+      - column: "portfolios.id"
+        go_type: *uuid
+      - column: "portfolios.owner_id"
+        go_type: *uuid
+      - column: "fx_rates.rate"
+        go_type: *decimal
+      - column: "fx_currencies.fetched_from"
+        go_type: *time
+      - column: "fx_currencies.fetched_to"
+        go_type: *time
+      - column: "plugin_batch_operations.owner_id"
+        go_type: *uuid_pointer
+      - column: "plugin_batch_operations.used_at"
+        go_type: *time
+      - column: "backup_settings.enabled"
+        go_type: &bool
+          type: "bool"
+      - column: "backup_settings.restored_unencrypted"
+        go_type: *bool
+      - column: "backup_settings.pending_id"
+        go_type: *uuid_pointer
+      - column: "backup_locations.enabled"
+        go_type: *bool
+      - column: "quotes.fetched_at"
+        go_type: *time
+      - column: "instrument_prices.needs_symbol"
+        go_type: *bool
+      - column: "instrument_prices.checked_at"
+        go_type: &time_pointer
+          import: "github.com/grodt-app/grodt/internal/db"
+          type: "Time"
+          pointer: true
+      - column: "instrument_prices.failed_at"
+        go_type: *time_pointer
+      - column: "provider_codes.instrument_id"
+        go_type: *uuid
+      - column: "jobs.schedule_since"
+        go_type: *time_pointer
+      - column: "job_runs.slot"
+        go_type: *time_pointer
+      - column: "job_runs.run_at"
+        go_type: *time
+      - column: "job_runs.lease_until"
+        go_type: *time_pointer
+      - column: "job_runs.instance"
+        go_type: *uuid_pointer
+      - column: "job_runs.started_at"
+        go_type: *time_pointer
+      - column: "job_runs.finished_at"
+        go_type: *time_pointer
+      - column: "transactions.id"
+        go_type: *uuid
+      - column: "transactions.account_id"
+        go_type: *uuid
+      - column: "transactions.transfer_id"
+        go_type: *uuid_pointer
+      - column: "transactions.quantity"
+        go_type: &decimal_pointer
+          import: "github.com/grodt-app/grodt/internal/db"
+          type: "Decimal"
+          pointer: true
+      - column: "transactions.price"
+        go_type: *decimal_pointer
+      - column: "transactions.amount"
+        go_type: *decimal
+      - column: "instrument_hidden.owner_id"
+        go_type: *uuid
+      - column: "instrument_hidden.instrument_id"
+        go_type: *uuid
+      - column: "owner_deleted_rows.owner_id"
+        go_type: *uuid
+      - column: "users.id"
+        go_type: *uuid
+      - column: "sessions.user_id"
+        go_type: *uuid
+      - column: "sessions.last_used_at"
+        go_type: *time
+      - column: "limit_counters.window_start"
+        go_type: *time
+      - column: "brokerages.id"
+        go_type: *uuid
+      - column: "brokerages.owner_id"
+        go_type: *uuid
+      - column: "brokerages.created_at"
+        go_type: *time
+      - column: "brokerages.updated_at"
+        go_type: *time
+      - column: "accounts.brokerage_id"
+        go_type: *uuid
+      - column: "accounts.created_at"
+        go_type: *time
+      - column: "accounts.updated_at"
+        go_type: *time
+      - column: "portfolios.long_term"
+        go_type: *bool
+      - column: "portfolios.created_at"
+        go_type: *time
+      - column: "portfolios.updated_at"
+        go_type: *time
+      - column: "plugin_enablements.owner_id"
+        go_type: *uuid_pointer
+      - column: "plugin_user_settings.owner_id"
+        go_type: *uuid
+      - column: "plugin_installs.updated_at"
+        go_type: *time
+      - column: "plugin_installs.checked_at"
+        go_type: *time_pointer
+      - column: "plugin_installs.installed_by"
+        go_type: *uuid_pointer
+      - column: "backup_results.at"
+        go_type: *time
+      - column: "backup_settings.passphrase_confirmed_at"
+        go_type: *time_pointer
+      - column: "instrument_splits.id"
+        go_type: *uuid
+      - column: "instrument_splits.instrument_id"
+        go_type: *uuid
+      - column: "instrument_splits.created_at"
+        go_type: *time
+      - column: "instrument_splits.updated_at"
+        go_type: *time
+      - column: "kept_splits.owner_id"
+        go_type: *uuid
+      - column: "kept_splits.split_id"
+        go_type: *uuid
+      - column: "plan_lines.id"
+        go_type: *uuid
+      - column: "plan_lines.owner_id"
+        go_type: *uuid
+      - column: "plan_lines.portfolio_id"
+        go_type: *uuid_pointer
+      - column: "plan_lines.amount"
+        go_type: *decimal
+      - column: "plan_lines.created_at"
+        go_type: *time
+      - column: "plan_lines.updated_at"
+        go_type: *time
+      - column: "import_mappings.account_id"
+        go_type: *uuid
+      - column: "import_mappings.created_at"
+        go_type: *time
+      - column: "import_mappings.updated_at"
+        go_type: *time
+sql:
+  - engine: "sqlite"
+    schema: "internal/db/migrations"
+    queries: "internal/fx/queries.sql"
+    gen:
+      go: &go_options
+        package: "q"
+        out: "internal/fx/q"
+        emit_methods_with_db_argument: true
+        emit_pointers_for_null_types: true
+        emit_empty_slices: true
+        omit_unused_structs: true
+  - engine: "sqlite"
+    schema: "internal/db/migrations"
+    queries: "internal/batch/queries.sql"
+    gen:
+      go:
+        <<: *go_options
+        out: "internal/batch/q"
+  - engine: "sqlite"
+    schema: "internal/db/migrations"
+    queries: "internal/backup/queries.sql"
+    gen:
+      go:
+        <<: *go_options
+        out: "internal/backup/q"
+  - engine: "sqlite"
+    schema: "internal/db/migrations"
+    queries: "internal/prices/queries.sql"
+    gen:
+      go:
+        <<: *go_options
+        out: "internal/prices/q"
+  - engine: "sqlite"
+    schema: "internal/db/migrations"
+    queries: "internal/figures/queries.sql"
+    gen:
+      go:
+        <<: *go_options
+        out: "internal/figures/q"
+  - engine: "sqlite"
+    schema: "internal/db/migrations"
+    queries: "internal/jobs/queries.sql"
+    gen:
+      go:
+        <<: *go_options
+        out: "internal/jobs/q"
+  - engine: "sqlite"
+    schema: "internal/db/migrations"
+    queries: "internal/ledger/queries.sql"
+    gen:
+      go:
+        <<: *go_options
+        out: "internal/ledger/q"
+  - engine: "sqlite"
+    schema: "internal/db/migrations"
+    queries: "internal/places/queries.sql"
+    gen:
+      go:
+        <<: *go_options
+        out: "internal/places/q"
+  - engine: "sqlite"
+    schema: "internal/db/migrations"
+    queries: "internal/imports/queries.sql"
+    gen:
+      go:
+        <<: *go_options
+        out: "internal/imports/q"
+  - engine: "sqlite"
+    schema: "internal/db/migrations"
+    queries: "internal/auth/queries.sql"
+    gen:
+      go:
+        <<: *go_options
+        out: "internal/auth/q"
+  - engine: "sqlite"
+    schema: "internal/db/migrations"
+    queries: "internal/plugins/queries.sql"
+    gen:
+      go:
+        <<: *go_options
+        out: "internal/plugins/q"
+  - engine: "sqlite"
+    schema: "internal/db/migrations"
+    queries: "internal/installs/queries.sql"
+    gen:
+      go:
+        <<: *go_options
+        out: "internal/installs/q"
+  - engine: "sqlite"
+    schema: "internal/db/migrations"
+    queries: "internal/limits/queries.sql"
+    gen:
+      go:
+        <<: *go_options
+        out: "internal/limits/q"
+  - engine: "sqlite"
+    schema: "internal/db/migrations"
+    queries: "internal/splits/queries.sql"
+    gen:
+      go:
+        <<: *go_options
+        out: "internal/splits/q"

@@ -1,0 +1,11 @@
+{
+  "documents": [
+    {
+      "key": "k1",
+      "document": {
+        "k": 1
+      }
+    }
+  ],
+  "next": "c2"
+}

@@ -1,0 +1,18 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    display: block;
+    flex: none;
+    animation: pb-spin var(--pb-motion-duration-pulse) linear infinite;
+  }
+  @keyframes pb-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .root {
+      animation: none;
+    }
+  }
+}

@@ -1,0 +1,19 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    display: flex;
+    flex-direction: column;
+  }
+  .root[data-align="start"] {
+    align-items: flex-start;
+  }
+  .root[data-align="center"] {
+    align-items: center;
+  }
+  .root[data-align="end"] {
+    align-items: flex-end;
+  }
+  .root[data-align="stretch"] {
+    align-items: stretch;
+  }
+}

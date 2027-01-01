@@ -1,0 +1,23 @@
+// The dev container for an editor or the devcontainer CLI: the image `make shell` uses, built by
+// `make dev-image` for this machine's user, run as `make shell` runs it (DEV_RUN in the Makefile; keep them in step).
+// A git worktree whose git folder lies outside it needs that folder mounted too, at its own path; make shell does so.
+{
+  "name": "Grodt",
+  "initializeCommand": "make dev-image",
+  "image": "grodt-app/grodt-dev",
+  "overrideCommand": false,
+  "remoteUser": "dev",
+  "updateRemoteUserUID": false,
+  "runArgs": ["--network=host", "--pid=host"],
+  "workspaceMount": "source=${localWorkspaceFolder},target=${localWorkspaceFolder},type=bind",
+  "workspaceFolder": "${localWorkspaceFolder}",
+  "containerEnv": {
+    "GRODT_CHECKOUT": "${localWorkspaceFolder}"
+  },
+  "mounts": [
+    "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind",
+    "source=/var/tmp,target=/var/tmp,type=bind",
+    "source=grodt-dev-cache,target=/home/dev/.cache,type=volume",
+    "source=grodt-dev-web-${devcontainerId},target=${localWorkspaceFolder}/web/node_modules,type=volume"
+  ]
+}

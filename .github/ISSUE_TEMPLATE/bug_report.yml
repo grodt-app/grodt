@@ -1,0 +1,54 @@
+name: Bug report
+description: Something did not work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Never paste a backup, a token, a passphrase or a password. A security problem goes privately: see SECURITY.md."
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Grodt version
+      description: Settings → Version
+    validations:
+      required: true
+  - type: textarea
+    id: plugins
+    attributes:
+      label: Plugins and their versions
+      description: Settings → Plugins; write none if none
+    validations:
+      required: true
+  - type: input
+    id: machine
+    attributes:
+      label: Machine and Docker version
+      placeholder: e.g. Raspberry Pi 5, Docker 27.3
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: "`docker logs grodt`"
+      render: text
+    validations:
+      required: false

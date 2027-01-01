@@ -1,0 +1,61 @@
+package main
+
+import (
+	"encoding/json"
+	"os"
+	"strings"
+	"testing"
+
+	"github.com/grodt-app/grodt/sdk"
+	"github.com/grodt-app/grodt/sdk/manifest"
+	"github.com/grodt-app/grodt/sdk/ui"
+)
+
+// The manifest reads as the core reads it, and every view it names is the plugin's.
+func TestManifest(t *testing.T) {
+	b, err := os.ReadFile("grodt-plugin.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	m, err := manifest.Read("{{.ID}}", b)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, entry := range m.Navigation {
+		if _, ok := views[entry.View]; !ok {
+			t.Errorf("the navigation entry %s opens the view %s, which is not registered", name, entry.View)
+		}
+	}
+}
+
+// Every view is one the core takes: read with the core's own strict reader, which refuses what the core would.
+func TestViewsReadAsTheCoreReadsThem(t *testing.T) {
+	for name, view := range views {
+		v, err := view(sdk.ViewRequest{})
+		if err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+		b, err := json.Marshal(v)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := ui.ReadView(b); err != nil {
+			t.Errorf("the core refuses the view %s: %v\n%s", name, err, b)
+		}
+	}
+}
+
+// The home view shows its heading first.
+func TestHomeShowsItsHeading(t *testing.T) {
+	v, err := home(sdk.ViewRequest{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	b, err := json.Marshal(v.Nodes[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(b), `"type":"Heading"`) {
+		t.Errorf("the first node is %s", b)
+	}
+}

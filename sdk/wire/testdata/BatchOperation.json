@@ -1,0 +1,26 @@
+{
+  "op": "createTransaction",
+  "key": "k1",
+  "id": "t1",
+  "transaction": {
+    "type": "buy",
+    "accountId": "a1",
+    "portfolioId": "p1",
+    "date": "2026-11-29",
+    "instrumentId": "i1",
+    "quantity": "12.34",
+    "price": "12.34",
+    "fees": "12.34",
+    "amount": {
+      "amount": "12.34",
+      "currency": "EUR"
+    },
+    "settlement": "cash",
+    "note": "n"
+  },
+  "collection": "purchases",
+  "documentKey": "d1",
+  "document": {
+    "k": 1
+  }
+}

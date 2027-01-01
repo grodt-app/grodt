@@ -1,0 +1,10 @@
+{
+  "result": "continue",
+  "summary": "s",
+  "cursor": {
+    "page": 2
+  },
+  "after": 60000000000,
+  "retryAt": "2026-11-29T10:30:00Z",
+  "reason": "r"
+}

@@ -1,0 +1,20 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    display: inline-block;
+    padding: 0 var(--pb-space-sm);
+    border: 1px solid var(--pb-color-hairline);
+    border-radius: var(--pb-radius-pill);
+    color: var(--pb-color-muted);
+    font-family: var(--pb-type-badge-family);
+    font-size: var(--pb-type-badge-size);
+    font-weight: var(--pb-type-badge-weight);
+    line-height: var(--pb-size-icon-small);
+    white-space: nowrap;
+  }
+  /* Dashed means stale, not a colour. */
+  .root[data-stale="true"] {
+    border: 1px dashed var(--pb-color-muted);
+    color: var(--pb-color-ink);
+  }
+}

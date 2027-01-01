@@ -1,0 +1,7 @@
+{
+  "token": "t0ken",
+  "method": "owner",
+  "body": {
+    "k": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "vault",
+  "name": "Probe Vault",
+  "version": "1.0.0",
+  "description": "The test plugin as a backup destination, which serves the whole installation and stores backups in the folder its setting names.",
+  "apiVersion": 2,
+  "settings": {
+    "backupDir": { "label": "Folder", "required": true }
+  },
+  "backupDestinations": {
+    "folder": { "name": "Probe folder" }
+  }
+}

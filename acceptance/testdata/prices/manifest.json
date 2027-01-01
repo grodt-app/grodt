@@ -1,0 +1,10 @@
+{
+  "id": "prices",
+  "name": "Test Prices",
+  "version": "1.0.0",
+  "description": "The test plugin as a market-data provider, which serves the whole installation.",
+  "apiVersion": 2,
+  "marketDataProviders": {
+    "test-prices": { "name": "Test Prices" }
+  }
+}

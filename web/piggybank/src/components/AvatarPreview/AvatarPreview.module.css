@@ -1,0 +1,23 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--pb-space-cozy);
+    margin: 0 0 var(--pb-space-section);
+  }
+  .name {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--pb-type-sheet-title-family);
+    font-size: var(--pb-type-sheet-title-size);
+    font-weight: var(--pb-type-sheet-title-weight);
+  }
+  .name[data-placeholder="true"] {
+    color: var(--pb-color-muted);
+    font-weight: var(--pb-type-body-strong-weight);
+  }
+}

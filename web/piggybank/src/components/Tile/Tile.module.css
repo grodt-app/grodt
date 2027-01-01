@@ -1,0 +1,25 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--pb-size-avatar);
+    height: var(--pb-size-avatar);
+    border-radius: var(--pb-radius-card);
+    background: var(--pb-color-brand-tint);
+    color: var(--pb-color-ink);
+  }
+  .root[data-size="small"] {
+    width: var(--pb-size-avatar-small);
+    height: var(--pb-size-avatar-small);
+    border-radius: var(--pb-radius-card);
+  }
+  .root svg {
+    stroke-width: 2.25;
+  }
+  .text {
+    font-size: var(--pb-type-badge-size);
+    font-weight: var(--pb-type-title-weight);
+  }
+}

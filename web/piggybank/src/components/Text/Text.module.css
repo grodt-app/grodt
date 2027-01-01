@@ -1,0 +1,78 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    margin: 0;
+  }
+  .root[data-variant="display"] {
+    font-family: var(--pb-type-display-family);
+    font-size: var(--pb-type-display-size);
+    font-weight: var(--pb-type-display-weight);
+    letter-spacing: var(--pb-type-display-letter-spacing);
+    font-feature-settings: var(--pb-type-display-feature);
+  }
+  .root[data-variant="headline"] {
+    font-family: var(--pb-type-headline-family);
+    font-size: var(--pb-type-headline-size);
+    font-weight: var(--pb-type-headline-weight);
+    letter-spacing: var(--pb-type-headline-letter-spacing);
+  }
+  .root[data-variant="title"] {
+    font-family: var(--pb-type-title-family);
+    font-size: var(--pb-type-title-size);
+    font-weight: var(--pb-type-title-weight);
+  }
+  .root[data-variant="body"] {
+    font-family: var(--pb-type-body-family);
+    font-size: var(--pb-type-body-size);
+    font-weight: var(--pb-type-body-weight);
+    line-height: var(--pb-type-body-line-height);
+    font-feature-settings: var(--pb-type-body-feature);
+  }
+  .root[data-variant="label"] {
+    font-family: var(--pb-type-label-family);
+    font-size: var(--pb-type-label-size);
+    font-weight: var(--pb-type-label-weight);
+  }
+  .root[data-variant="body-strong"] {
+    font-family: var(--pb-type-body-strong-family);
+    font-size: var(--pb-type-body-strong-size);
+    font-weight: var(--pb-type-body-strong-weight);
+    line-height: var(--pb-type-body-strong-line-height);
+    font-feature-settings: var(--pb-type-body-strong-feature);
+  }
+  .root[data-variant="sheet-title"] {
+    font-family: var(--pb-type-sheet-title-family);
+    font-size: var(--pb-type-sheet-title-size);
+    font-weight: var(--pb-type-sheet-title-weight);
+  }
+  .root[data-variant="small"] {
+    font-family: var(--pb-type-small-family);
+    font-size: var(--pb-type-small-size);
+    font-weight: var(--pb-type-small-weight);
+  }
+  .root[data-variant="badge"] {
+    font-family: var(--pb-type-badge-family);
+    font-size: var(--pb-type-badge-size);
+    font-weight: var(--pb-type-badge-weight);
+  }
+  .root[data-variant="amount"] {
+    font-family: var(--pb-type-amount-family);
+    font-size: var(--pb-type-amount-size);
+    font-weight: var(--pb-type-amount-weight);
+    font-feature-settings: var(--pb-type-amount-feature);
+  }
+  .root[data-tone="muted"] {
+    color: var(--pb-color-muted);
+  }
+  .root[data-tone="danger"] {
+    color: var(--pb-color-danger);
+  }
+  .root[data-truncate="true"] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .root[data-preserve-lines="true"] {
+    white-space: pre-wrap;
+  }
+}

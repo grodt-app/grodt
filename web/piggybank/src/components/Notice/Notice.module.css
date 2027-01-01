@@ -1,0 +1,6 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    margin: calc(-1 * var(--pb-space-base)) 0 var(--pb-space-section);
+  }
+}

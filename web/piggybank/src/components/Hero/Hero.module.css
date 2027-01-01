@@ -1,0 +1,9 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    margin: 0 0 var(--pb-space-lg);
+  }
+  .root .value [data-variant="display"] {
+    font-size: calc(var(--pb-type-display-size) * 1.375);
+  }
+}

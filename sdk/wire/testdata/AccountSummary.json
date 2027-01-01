@@ -1,0 +1,7 @@
+{
+  "id": "a1",
+  "name": "Account",
+  "currency": "EUR",
+  "brokerageId": "b1",
+  "brokerage": "Broker"
+}

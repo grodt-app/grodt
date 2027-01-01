@@ -1,0 +1,4 @@
+Date,Type,Symbol,Quantity,Price,Amount,Fee,Currency
+2025-03-01,Deposit,,,,1000,,EUR
+2025-03-02,Buy,VWCE,2,100,,1,EUR
+2025-03-03,Deposit,,,,500,,EUR

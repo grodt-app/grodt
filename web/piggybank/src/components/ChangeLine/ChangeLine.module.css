@@ -1,0 +1,21 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--pb-space-sm);
+    margin-top: calc(-1 * var(--pb-space-sm));
+  }
+  .return {
+    font-size: var(--pb-type-label-size);
+    font-weight: var(--pb-type-body-strong-weight);
+  }
+  .return[data-flat="true"] {
+    color: var(--pb-color-muted);
+  }
+  .words {
+    color: var(--pb-color-muted);
+    font-size: var(--pb-type-label-size);
+  }
+}

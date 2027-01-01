@@ -1,0 +1,15 @@
+@layer pb.reset, pb.tokens, pb.components;
+
+@layer pb.components {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pb-space-snug);
+    margin: 0 0 var(--pb-space-sm);
+    padding: var(--pb-space-xs) 0;
+    border: 0;
+    background: none;
+    color: var(--pb-color-ink);
+    font-weight: var(--pb-type-title-weight);
+  }
+}

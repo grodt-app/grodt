@@ -1,0 +1,123 @@
+@layer pb.reset, pb.tokens, pb.components;
+@layer pb.components {
+  .root {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--pb-color-ink);
+    /* The dialog's own overflow: auto would scroll the whole sheet, title and all; only .body scrolls. */
+    overflow: visible;
+    /* The browser caps a modal dialog at its viewport less 2em and 6px, below .sheet's own cap. */
+    max-height: none;
+  }
+  .root::backdrop {
+    background: var(--pb-color-backdrop);
+  }
+  .root:focus,
+  .root:focus-visible,
+  .page:focus,
+  .page:focus-visible {
+    outline: none;
+  }
+  .sheet {
+    /* The sheet's side padding. Its head and body each pad by it, so the body scrolls edge to edge and a row's
+       hover or a focus ring has room in it; a form's Submit uses it too (Submit.module.css). */
+    --sheet-gutter: var(--pb-space-card);
+    background: var(--pb-color-raised);
+    border: 1px solid var(--pb-color-hairline);
+    border-radius: var(--pb-radius-card) var(--pb-radius-card) 0 0;
+    padding: var(--pb-space-section) 0
+      calc(var(--pb-space-section) + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - var(--pb-space-lg));
+  }
+  .body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    /* Room above and below for a focus ring, which the scroll box would otherwise clip. */
+    margin: calc(-1 * var(--pb-space-xs)) 0;
+    padding: var(--pb-space-xs) var(--sheet-gutter);
+  }
+  .body::-webkit-scrollbar {
+    display: none;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pb-space-xs);
+    margin: calc(-1 * var(--pb-space-sm)) 0 var(--pb-space-base);
+    padding: 0 calc(var(--sheet-gutter) - var(--pb-space-sm));
+  }
+  .title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-family: var(--pb-type-sheet-title-family);
+    font-size: var(--pb-type-sheet-title-size);
+    font-weight: var(--pb-type-sheet-title-weight);
+  }
+  .sheet p {
+    margin-top: 0;
+  }
+  .page {
+    animation: page-in var(--pb-motion-duration-base)
+      var(--pb-motion-easing-standard);
+  }
+  .page[hidden] {
+    display: none;
+  }
+  .root[open] > .sheet {
+    animation: sheet-in var(--pb-motion-duration-sheet)
+      var(--pb-motion-easing-standard);
+  }
+  .root[open]::backdrop {
+    animation: backdrop-in var(--pb-motion-duration-base)
+      var(--pb-motion-easing-out);
+  }
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--pb-space-section));
+    }
+  }
+  @keyframes backdrop-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateX(var(--pb-space-base));
+    }
+  }
+  @media (min-width: 48rem) {
+    .root {
+      max-width: var(--pb-size-sheet);
+      margin: auto;
+    }
+    .sheet {
+      --sheet-gutter: var(--pb-space-lg);
+      width: 100%;
+      max-width: var(--pb-size-sheet);
+      max-height: calc(100dvh - 2 * var(--pb-space-lg));
+      border-radius: var(--pb-radius-card);
+      padding: var(--pb-space-lg) 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .root[open] > .sheet,
+    .root[open]::backdrop,
+    .page {
+      animation: none;
+    }
+  }
+}

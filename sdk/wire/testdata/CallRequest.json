@@ -1,0 +1,8 @@
+{
+  "token": "t0ken",
+  "core": 1,
+  "handler": "routes/whoami",
+  "body": {
+    "k": 1
+  }
+}

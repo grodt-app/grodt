@@ -1,0 +1,7 @@
+{
+  "collection": "purchases",
+  "key": "k1",
+  "document": {
+    "k": 1
+  }
+}

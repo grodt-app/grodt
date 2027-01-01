@@ -1,0 +1,87 @@
+@layer pb.reset, pb.tokens, pb.components;
+
+@layer pb.components {
+  .root {
+    margin: 0 0 var(--pb-space-base);
+  }
+  .label {
+    display: block;
+    margin-bottom: var(--pb-space-snug);
+    font-weight: var(--pb-type-title-weight);
+  }
+  .control {
+    position: relative;
+  }
+  .select {
+    display: block;
+    width: 100%;
+    min-height: var(--pb-size-control);
+    padding: 0 var(--pb-space-xl) 0 var(--pb-space-base);
+    appearance: none;
+    text-overflow: ellipsis;
+    border: 1px solid var(--pb-color-field);
+    border-radius: var(--pb-radius-control);
+    background: var(--pb-color-raised);
+    color: var(--pb-color-ink);
+    font: inherit;
+  }
+  .chevron {
+    position: absolute;
+    top: 50%;
+    right: var(--pb-space-base);
+    display: grid;
+    color: var(--pb-color-muted);
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+  .select[aria-invalid="true"] {
+    border-color: var(--pb-color-danger);
+  }
+  .select[data-pointer] {
+    outline: none;
+  }
+  .hint,
+  .error {
+    margin: var(--pb-space-snug) 0 0;
+    font-size: var(--pb-type-label-size);
+  }
+  .hint {
+    color: var(--pb-color-muted);
+  }
+  .error {
+    color: var(--pb-color-danger);
+  }
+  .root[data-variant="pill"] {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    margin: 0;
+  }
+  .root[data-variant="pill"] .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .root[data-variant="pill"] .select {
+    width: auto;
+    min-height: var(--pb-size-chip);
+    padding: 0 var(--pb-size-icon) 0 var(--pb-space-md);
+    appearance: none;
+    border: 1px solid var(--pb-color-hairline);
+    border-radius: var(--pb-radius-pill);
+    background: var(--pb-color-brand-tint);
+    color: var(--pb-color-ink);
+    font-size: var(--pb-type-label-size);
+    font-weight: var(--pb-type-title-weight);
+  }
+  .root[data-variant="pill"] .chevron {
+    right: var(--pb-space-sm);
+    color: var(--pb-color-ink);
+  }
+}
