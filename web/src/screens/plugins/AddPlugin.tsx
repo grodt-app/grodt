@@ -112,18 +112,27 @@ export function AddPluginScreen() {
         sections.map((section) => (
           <Section key={section.group} title={t(groupTitle(section.group))}>
             <List
-              items={section.rows.map(({ listing, installedId }) => ({
-                id: listing.repo,
-                avatar: <Tile icon={groupIcon(section.group)} />,
-                title: listing.name,
-                detail: listing.description,
-                value: installedId ? (
-                  <Text tone="muted">{t("plugins.installed")}</Text>
-                ) : undefined,
-                to: installedId
-                  ? `/settings/plugins/${encodeURIComponent(installedId)}`
-                  : listingPath(listing.repo),
-              }))}
+              items={section.rows.map(({ listing, installedId }) => {
+                const owner = listing.repo.split("/")[0];
+                return {
+                  id: listing.repo,
+                  avatar: <Tile icon={groupIcon(section.group)} />,
+                  title: listing.name,
+                  detail:
+                    listing.description === ""
+                      ? owner
+                      : t("plugins.add.rowDetail", {
+                          owner,
+                          description: listing.description,
+                        }),
+                  value: installedId ? (
+                    <Text tone="muted">{t("plugins.installed")}</Text>
+                  ) : undefined,
+                  to: installedId
+                    ? `/settings/plugins/${encodeURIComponent(installedId)}`
+                    : listingPath(listing.repo),
+                };
+              })}
             />
           </Section>
         ))

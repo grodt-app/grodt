@@ -17,6 +17,9 @@ test("a user installs a plugin from the plugin directory", async ({ page }) => {
   ).toContainText("Probe");
   await page.getByLabel("Search plugins").fill("prob");
   await expect(page.getByText("Yahoo Finance")).toBeHidden();
+  await expect(page.getByRole("link", { name: "Probe" })).toContainText(
+    "grodt-app",
+  );
   await page.getByRole("link", { name: "Probe" }).click();
   await expect(
     page.getByRole("heading", { level: 1, name: "Probe" }),

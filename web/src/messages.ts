@@ -573,6 +573,7 @@ Open a backup without Grodt, with age (https://age-encryption.org):
   "plugins.add.group.other": "More plugins",
   "plugins.add.empty": "No plugins are listed on GitHub yet.",
   "plugins.add.noMatch": "Nothing called “{query}” is listed.",
+  "plugins.add.rowDetail": "{owner} · {description}",
   "plugins.add.notListed": "Not listed",
   "plugins.add.address": "From a GitHub address",
   "plugins.add.address.detail": "A plugin you know the repository of",
