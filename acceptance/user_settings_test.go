@@ -135,7 +135,7 @@ func TestABackupWithoutAPassphraseHoldsNoSecretSetting(t *testing.T) {
 	p := apitest.Must[api.PluginPreview](adam, "POST", "/api/v1/plugin-installs/preview",
 		api.PluginPreviewRequest{Repo: "grodt-app/plugin-secret", Tag: "v1.0.0", Token: gitHubToken}, http.StatusOK)
 	apitest.Must[api.PluginInstall](adam, "POST", "/api/v1/plugin-installs", api.PluginInstallRequest{Repo: "grodt-app/plugin-secret", Tag: "v1.0.0",
-		Token: gitHubToken, SHA256: p.SHA256, Password: apitest.Password}, http.StatusCreated)
+		Token: gitHubToken, SHA256: p.SHA256}, http.StatusCreated)
 	conn := openData(t, srv.DataDir)
 	var sourceToken *string
 	if err := conn.QueryRow(context.Background(),

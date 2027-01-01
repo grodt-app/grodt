@@ -31,11 +31,6 @@ import { navigate } from "../router";
 import { browserIo, installAndEnable } from "./pluginInstalls";
 
 /**
- * The password the first step's user typed, for the Prices step's install: kept in memory only, never in storage.
- */
-let setupPassword: string | null = null;
-
-/**
  * Whether the Prices step is open: it is not a screen of its own, and App must keep showing it through a refetch
  * of the user.
  */
@@ -65,7 +60,6 @@ export function Onboarding() {
         username: String(f.get("username")),
         password: String(f.get("password")),
       };
-      setupPassword = body.password;
       return api<Me>("POST", "/api/v1/setup", body);
     },
     onSuccess: (me) => {
@@ -211,7 +205,6 @@ export function OnboardingPreferences() {
     return (
       <OnboardingPrices
         onDone={() => {
-          setupPassword = null;
           pricesStep = false;
           navigate("/");
           queryClient.setQueryData(["me"], me);
@@ -256,9 +249,8 @@ export function OnboardingPreferences() {
 export function OnboardingPrices({ onDone }: { onDone: () => void }) {
   const queryClient = useQueryClient();
   const install = useMutation({
-    mutationFn: async (f: FormData) => {
-      const password = setupPassword ?? String(f.get("password") ?? "");
-      await installAndEnable(browserIo, "grodt-app/plugin-yahoo", "", password);
+    mutationFn: async () => {
+      await installAndEnable(browserIo, "grodt-app/plugin-yahoo", "");
     },
     onSuccess: async () => {
       await refetchPlugins(queryClient);
@@ -266,11 +258,7 @@ export function OnboardingPrices({ onDone }: { onDone: () => void }) {
     },
   });
   const err = install.error;
-  const errors = formErrors(
-    err,
-    setupPassword === null ? { password: "server" } : {},
-    { explain: (e) => e.message },
-  );
+  const errors = formErrors(err, {}, { explain: (e) => e.message });
   return (
     <AuthPage
       appName={t("app.name")}
@@ -285,18 +273,8 @@ export function OnboardingPrices({ onDone }: { onDone: () => void }) {
         <Form
           error={install.error}
           focusFirst
-          onSubmit={(f) => install.mutate(f)}
+          onSubmit={() => install.mutate()}
         >
-          {setupPassword === null && (
-            <TextField
-              name="password"
-              type="password"
-              label={t("onboarding.prices.password")}
-              autoComplete="current-password"
-              required
-              error={errors.field("password")}
-            />
-          )}
           <FormAlert message={errors.alert} />
           <Submit pending={install.isPending}>
             {t(

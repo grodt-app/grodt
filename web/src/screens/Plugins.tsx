@@ -121,7 +121,7 @@ export function PluginsScreen() {
 
 /**
  * A user installs a plugin from a github.com release: the repository and, for a private one, a token, then
- * its version, then a preview of what the plugin is and asks for and its notes, with the user's password. Each stage
+ * its version, then a preview of what the plugin is and asks for and its notes. Each stage
  * stays above the next, and changing a field forgets what was read after it.
  */
 function InstallForm({ onInstalled }: { onInstalled: (id: string) => void }) {
@@ -159,14 +159,13 @@ function InstallForm({ onInstalled }: { onInstalled: (id: string) => void }) {
     onSuccess: setPreview,
   });
   const install = useMutation({
-    mutationFn: (password: string) => {
+    mutationFn: () => {
       if (!preview) throw new Error("nothing is previewed");
       const body: PluginInstallRequest = {
         repo,
         tag,
         token,
         sha256: preview.sha256,
-        password,
       };
       return api<PluginInstall>("POST", "/api/v1/plugin-installs", body);
     },
@@ -197,7 +196,6 @@ function InstallForm({ onInstalled }: { onInstalled: (id: string) => void }) {
     tag: "server",
   });
   const installErrors = formErrors(err, {
-    password: "server",
     tag: "server",
   });
   const listed = installableReleases(releases?.releases ?? [], prereleases);
@@ -205,8 +203,8 @@ function InstallForm({ onInstalled }: { onInstalled: (id: string) => void }) {
     <Form
       error={find.error ?? previewRelease.error ?? install.error}
       focusFirst
-      onSubmit={(data) => {
-        if (preview) install.mutate(String(data.get("password") ?? ""));
+      onSubmit={() => {
+        if (preview) install.mutate();
         else if (releases) previewRelease.mutate();
         else find.mutate();
       }}
@@ -313,15 +311,6 @@ function InstallForm({ onInstalled }: { onInstalled: (id: string) => void }) {
             <Text>{t("plugins.install.asksNothing")}</Text>
           )}
           <ReleaseNotes notes={preview.notes} />
-          <TextField
-            name="password"
-            type="password"
-            label={t("plugins.install.password")}
-            hint={t("plugins.install.password.hint")}
-            autoComplete="current-password"
-            required
-            error={installErrors.field("password")}
-          />
           <FormAlert message={installErrors.alert} />
           <Submit pending={install.isPending}>
             {t("plugins.install.submit")}

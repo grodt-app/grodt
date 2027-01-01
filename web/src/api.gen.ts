@@ -537,6 +537,18 @@ export interface PluginRepoRequest {
   token: string;
 }
 
+export interface PluginDirectory {
+  items: PluginListing[];
+}
+
+export interface PluginListing {
+  repo: string;
+  id: string;
+  name: string;
+  description: string;
+  group: string;
+}
+
 export interface PluginReleases {
   repo: string;
   releases: PluginRelease[];
@@ -574,7 +586,6 @@ export interface PluginInstallRequest {
   tag: string;
   token: string;
   sha256: string;
-  password: string;
 }
 
 export interface PluginInstall {

@@ -14,7 +14,6 @@ export const en = {
     "Grodt needs a market-data provider for equity prices. Install and enable Yahoo Finance? It needs no key.",
   "onboarding.prices.source":
     "From GitHub · grodt-app/plugin-yahoo, its newest release.",
-  "onboarding.prices.password": "Your password",
   "onboarding.prices.install": "Install and enable",
   "onboarding.prices.busy": "Installing…",
   "onboarding.prices.skip": "Not now",

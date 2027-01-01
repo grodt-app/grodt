@@ -18,7 +18,6 @@ import (
 	"time"
 
 	"github.com/grodt-app/grodt/internal/api"
-	"github.com/grodt-app/grodt/internal/apitest"
 )
 
 // The fake GitHub API the install tests ask instead of github.com (GRODT_TEST_GITHUB_URL): a repository's releases, each
@@ -260,7 +259,7 @@ func installFromGitHub(t *testing.T, c *client, g *gitHub, repo, tag string) {
 	if status != http.StatusOK {
 		t.Fatalf("previewing %s %s = %d, want 200", repo, tag, status)
 	}
-	if status, _ := installOf(t, c, api.PluginInstallRequest{Repo: repo, Tag: tag, SHA256: p.SHA256, Password: apitest.Password}); status != http.StatusCreated {
+	if status, _ := installOf(t, c, api.PluginInstallRequest{Repo: repo, Tag: tag, SHA256: p.SHA256}); status != http.StatusCreated {
 		t.Fatalf("installing %s %s = %d, want 201", repo, tag, status)
 	}
 }

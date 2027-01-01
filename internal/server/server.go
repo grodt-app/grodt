@@ -260,6 +260,7 @@ func New(c Config) (*Server, error) {
 	s.handle("PUT /api/v1/plugins/{id}/settings", User, s.putPluginSettings)
 	s.handle("GET /api/v1/plugins/{id}/my-settings", User, s.getPluginUserSettings)
 	s.handle("PUT /api/v1/plugins/{id}/my-settings", User, s.putPluginUserSettings)
+	s.handle("GET /api/v1/plugin-directory", User, s.getPluginDirectory)
 	s.handle("POST /api/v1/plugin-installs/releases", User, s.postPluginInstallsReleases)
 	s.handle("POST /api/v1/plugin-installs/preview", User, s.postPluginPreview)
 	s.handle("POST /api/v1/plugin-installs", User, s.postPluginInstall)
