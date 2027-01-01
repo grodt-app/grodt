@@ -792,6 +792,22 @@ type PluginRepoRequest struct {
 	Token string `json:"token"`
 }
 
+// PluginDirectory is the body of GET /plugin-directory: the plugins the server finds on GitHub.
+type PluginDirectory struct {
+	Items []PluginListing `json:"items"`
+}
+
+// PluginListing is one plugin in the plugin directory: the GitHub repository as owner/name, the plugin's ID from its
+// manifest (empty when the manifest could not be read), its Name and Description, and its Group: one of prices, backups,
+// accounts or other.
+type PluginListing struct {
+	Repo        string `json:"repo"`
+	ID          string `json:"id"`
+	Name        string `json:"name"`
+	Description string `json:"description"`
+	Group       string `json:"group"`
+}
+
 // PluginReleases is the answer of POST /plugin-installs/releases: the repository as Repo, normalized, and every
 // release it has, prereleases included, newest first.
 type PluginReleases struct {
@@ -834,14 +850,14 @@ type PluginPreview struct {
 	Notes        string      `json:"notes"`
 }
 
-// PluginInstallRequest is the body of POST /plugin-installs: the previewed release's Repo, Tag and Token, its SHA256,
-// and the user's own Password, which confirms the install.
+// PluginInstallRequest is the body of POST /plugin-installs: the previewed release's Repo, Tag and Token, and its
+// SHA256. It takes no password: a plugin runs as Grodt's own user, so the password only stopped someone holding a
+// session (decided by the owner 2027-01-01).
 type PluginInstallRequest struct {
-	Repo     string `json:"repo"`
-	Tag      string `json:"tag"`
-	Token    string `json:"token"`
-	SHA256   string `json:"sha256"`
-	Password string `json:"password"`
+	Repo   string `json:"repo"`
+	Tag    string `json:"tag"`
+	Token  string `json:"token"`
+	SHA256 string `json:"sha256"`
 }
 
 // PluginInstall is the answer of POST /plugin-installs: the installed plugin's ID, the release's Repo, Tag and Version,

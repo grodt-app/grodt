@@ -214,7 +214,7 @@ func TestARefusedTokenShowsOnTheItem(t *testing.T) {
 	p := apitest.Must[api.PluginPreview](adam, "POST", "/api/v1/plugin-installs/preview",
 		api.PluginPreviewRequest{Repo: "grodt-app/plugin-probe", Tag: "v1.0.0", Token: good}, http.StatusOK)
 	adam.Want("POST", "/api/v1/plugin-installs", api.PluginInstallRequest{Repo: "grodt-app/plugin-probe", Tag: "v1.0.0",
-		Token: good, SHA256: p.SHA256, Password: apitest.Password}, http.StatusCreated)
+		Token: good, SHA256: p.SHA256}, http.StatusCreated)
 
 	adam.Want("PUT", "/api/v1/plugin-installs/probe/token", api.PluginTokenRequest{Token: "bad",
 		Password: apitest.Password}, http.StatusNoContent)

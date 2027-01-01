@@ -372,6 +372,10 @@ A user's choice of a plugin's release on github.com, recorded in the database wi
 optional token and checksum, from which the server runs the plugin. Also the act of making one.
 _Avoid_: Deployment, download
 
+**Plugin directory**:
+The plugins Grodt finds on github.com, in public repositories tagged grodt-plugin, that a user can install. Anyone can be listed by tagging their repository.
+_Avoid_: Catalogue (MÁK's), store, marketplace
+
 **Plugin cache**:
 The folder where the server unpacks the plugins installed from GitHub and runs them from; refilled from GitHub when
 missing.

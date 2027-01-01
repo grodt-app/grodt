@@ -39,7 +39,6 @@ function fakeIo(api: Io["api"]) {
 
 const repo = "grodt-app/plugin-yahoo";
 const token = "tok";
-const password = "pw";
 
 /** A release of the plugin, stable or not. */
 const release = (prerelease: boolean) => ({
@@ -74,7 +73,7 @@ test("installAndEnable refuses when every release is a prerelease", async () => 
     ],
   });
   const { io } = fakeIo(api);
-  await expect(installAndEnable(io, repo, token, password)).rejects.toThrow(
+  await expect(installAndEnable(io, repo, token)).rejects.toThrow(
     t("onboarding.prices.none"),
   );
   expect(calls).toEqual([
@@ -93,14 +92,14 @@ test("installAndEnable installs the first stable release and enables the plugin 
     "/api/v1/plugins/yahoo/enable": [{ id: "yahoo", status: "running" }],
   });
   const { io, slept } = fakeIo(api);
-  await installAndEnable(io, repo, token, password);
+  await installAndEnable(io, repo, token);
   expect(calls).toEqual([
     ["POST", "/api/v1/plugin-installs/releases", { repo, token }],
     ["POST", "/api/v1/plugin-installs/preview", { repo, tag: "v1.0.0", token }],
     [
       "POST",
       "/api/v1/plugin-installs",
-      { repo, tag: "v1.0.0", token, sha256: "abc", password },
+      { repo, tag: "v1.0.0", token, sha256: "abc" },
     ],
     ["GET", "/api/v1/plugins", undefined],
     ["GET", "/api/v1/plugins", undefined],
@@ -120,7 +119,7 @@ test("installAndEnable gives up when the plugin is never listed", async () => {
     "/api/v1/plugins": [{ items: [] }],
   });
   const { io, slept } = fakeIo(api);
-  await expect(installAndEnable(io, repo, token, password)).rejects.toThrow(
+  await expect(installAndEnable(io, repo, token)).rejects.toThrow(
     t("onboarding.prices.notReady"),
   );
   const lists = calls.filter(

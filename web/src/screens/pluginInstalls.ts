@@ -24,14 +24,13 @@ export const browserIo: Io = {
 };
 
 /**
- * Installs the newest stable release of repo from GitHub, with password, and enables it: the plugin is asked for
+ * Installs the newest stable release of repo from GitHub and enables it: the plugin is asked for
  * every second for up to 30 tries, until it is listed and no longer unavailable.
  */
 export async function installAndEnable(
   io: Io,
   repo: string,
   token: string,
-  password: string,
 ): Promise<void> {
   const found = await io.api<PluginReleases>(
     "POST",
@@ -49,7 +48,7 @@ export async function installAndEnable(
   const installed = await io.api<PluginInstall>(
     "POST",
     "/api/v1/plugin-installs",
-    { repo, tag, token, sha256: preview.sha256, password },
+    { repo, tag, token, sha256: preview.sha256 },
   );
   let item: Plugin | undefined;
   for (let i = 0; i < 30 && !item; i++) {
