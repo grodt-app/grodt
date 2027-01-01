@@ -3,9 +3,7 @@ import { logIn } from "./session";
 
 test.beforeEach(({ page }) => logIn(page.request));
 
-test("a user installs a plugin from the plugin directory", async ({
-  page,
-}) => {
+test("a user installs a plugin from the plugin directory", async ({ page }) => {
   await page.goto("/settings/plugins");
   await page.getByRole("button", { name: "Browse plugins" }).click();
   await expect(
@@ -23,9 +21,7 @@ test("a user installs a plugin from the plugin directory", async ({
   await expect(
     page.getByRole("heading", { level: 1, name: "Probe" }),
   ).toBeVisible();
-  await expect(
-    page.getByText("GitHub · grodt-app/plugin-probe"),
-  ).toBeVisible();
+  await expect(page.getByText("GitHub · grodt-app/plugin-probe")).toBeVisible();
   const version = page.getByRole("button", { name: /Version/ });
   await expect(version).toContainText("v1.1.0 (newest)");
   await version.click();
@@ -49,9 +45,7 @@ test("a user installs a plugin from the plugin directory", async ({
 test("a repository that does not exist says so", async ({ page }) => {
   await page.goto("/settings/plugins");
   await page.getByRole("button", { name: "Browse plugins" }).click();
-  await page
-    .getByRole("button", { name: /From a GitHub address/ })
-    .click();
+  await page.getByRole("button", { name: /From a GitHub address/ }).click();
   const sheet = page.getByRole("dialog", { name: "From a GitHub address" });
   await sheet.getByLabel("Address").fill("nobody/nothing");
   await sheet.getByRole("button", { name: "Find plugin" }).click();
