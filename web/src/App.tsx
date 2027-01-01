@@ -38,7 +38,9 @@ import { Plan } from "./screens/Plan";
 import { PluginScreen } from "./screens/PluginScreen";
 import { PluginsScreen } from "./screens/Plugins";
 import { PortfolioScreen } from "./screens/Portfolio";
+import { AddPluginScreen } from "./screens/plugins/AddPlugin";
 import { PluginPage } from "./screens/plugins/PluginPage";
+import { PluginPreview } from "./screens/plugins/PluginPreview";
 import { Settings, SettingsAccount, SettingsRegion } from "./screens/Settings";
 import { TransactionScreen } from "./screens/Transaction";
 import { TransactionsScreen } from "./screens/Transactions";
@@ -54,6 +56,13 @@ const screens: [string, (params: Record<string, string>) => ReactNode][] = [
   ["/settings/account", () => <SettingsAccount />],
   ["/settings/region", () => <SettingsRegion />],
   ["/settings/plugins", () => <PluginsScreen />],
+  ["/settings/plugins/add", () => <AddPluginScreen />],
+  [
+    "/settings/plugins/add/:owner/:name",
+    ({ owner, name }) => (
+      <PluginPreview key={`${owner}/${name}`} repo={`${owner}/${name}`} />
+    ),
+  ],
   ["/settings/plugins/:id", ({ id }) => <PluginPage key={id} id={id} />],
   ["/settings/market-data", () => <MarketDataScreen />],
   ["/settings/jobs", () => <JobsScreen />],

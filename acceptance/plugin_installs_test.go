@@ -77,13 +77,8 @@ func TestAUserInstallsAPluginFromGitHub(t *testing.T) {
 		t.Errorf("preview = %+v, want the probe plugin at 1.0.0 with a SHA-256", p)
 	}
 
-	// A wrong password downloads nothing and installs nothing.
-	adam.WantInvalid(t, "POST", "/api/v1/plugin-installs", api.PluginInstallRequest{Repo: "grodt-app/plugin-probe", Tag: "v1.0.0",
-		SHA256: p.SHA256, Password: "not-the-password"}, "password", "This is not your password.")
-	wantNothingInstalled(t, adam, cache, "probe")
-
 	installed := apitest.Must[api.PluginInstall](adam, "POST", "/api/v1/plugin-installs", api.PluginInstallRequest{
-		Repo: "grodt-app/plugin-probe", Tag: "v1.0.0", SHA256: p.SHA256, Password: apitest.Password}, http.StatusCreated)
+		Repo: "grodt-app/plugin-probe", Tag: "v1.0.0", SHA256: p.SHA256}, http.StatusCreated)
 	apitest.Equal(t, "the install", installed, api.PluginInstall{ID: "probe", Repo: "grodt-app/plugin-probe", Tag: "v1.0.0", Version: "1.0.0"})
 
 	item := waitForPlugin(t, adam, "probe", 10*time.Second, func(p api.Plugin) bool { return p.Status == "disabled" })
@@ -130,7 +125,7 @@ func TestAPreviewSaysWhatIsWrong(t *testing.T) {
 	p := apitest.Must[api.PluginPreview](adam, "POST", "/api/v1/plugin-installs/preview",
 		api.PluginPreviewRequest{Repo: "grodt-app/plugin-probe", Tag: "v1.0.0"}, http.StatusOK)
 	adam.Want("POST", "/api/v1/plugin-installs", api.PluginInstallRequest{Repo: "grodt-app/plugin-probe", Tag: "v1.0.0",
-		SHA256: p.SHA256, Password: apitest.Password}, http.StatusCreated)
+		SHA256: p.SHA256}, http.StatusCreated)
 	adam.WantInvalid(t, "POST", "/api/v1/plugin-installs/preview", api.PluginPreviewRequest{Repo: "grodt-app/other", Tag: "v1.0.0"},
 		"tag", "A plugin with the id probe is already installed from grodt-app/plugin-probe.")
 }
@@ -169,7 +164,7 @@ func TestAPrivateRepositoryNeedsItsToken(t *testing.T) {
 		api.PluginPreviewRequest{Repo: "grodt-app/plugin-probe", Tag: "v1.0.0", Token: token}, http.StatusOK)
 
 	status, raw, _, err := adam.Send("POST", "/api/v1/plugin-installs", api.PluginInstallRequest{Repo: "grodt-app/plugin-probe",
-		Tag: "v1.0.0", Token: token, SHA256: p.SHA256, Password: apitest.Password})
+		Tag: "v1.0.0", Token: token, SHA256: p.SHA256})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -212,7 +207,7 @@ func TestAnInstallRefusesAChangedFile(t *testing.T) {
 	changed := withExtraFile(t, probeArchive(t, "1.0.0"), "probe/extra.txt", []byte("other bytes"))
 	g.replace("grodt-app/plugin-probe", "v1.0.0", "probe-v1.0.0.tar.gz", changed)
 	status, _, e := apitest.Call[api.ErrorDetail](adam, "POST", "/api/v1/plugin-installs", api.PluginInstallRequest{Repo: "grodt-app/plugin-probe",
-		Tag: "v1.0.0", SHA256: p.SHA256, Password: apitest.Password})
+		Tag: "v1.0.0", SHA256: p.SHA256})
 	if status != http.StatusConflict || e.Fields["sha256"] != "The release's file changed since the preview: look at it again." {
 		t.Errorf("installing the changed file = %d %+v, want 409 on sha256", status, e)
 	}

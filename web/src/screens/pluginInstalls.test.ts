@@ -1,6 +1,12 @@
 import { expect, test } from "vitest";
+import type { PluginPreview } from "../api.gen";
 import { t } from "../messages";
-import { type Io, installAndEnable, runUpdateCheck } from "./pluginInstalls";
+import {
+  type Io,
+  installAndEnable,
+  installPreviewed,
+  runUpdateCheck,
+} from "./pluginInstalls";
 
 /** A call the fake API recorded: its method, its path and its body. */
 type Call = [string, string, unknown];
@@ -17,6 +23,7 @@ function fakeApi(answers: Record<string, unknown[]>) {
     const answer = queue.length > 1 ? queue.shift() : queue[0];
     if (answer === undefined)
       throw new Error(`no answer for ${method} ${path}`);
+    if (answer instanceof Error) throw answer;
     return answer;
   }) as unknown as Io["api"];
   return { api, calls };
@@ -39,7 +46,6 @@ function fakeIo(api: Io["api"]) {
 
 const repo = "grodt-app/plugin-yahoo";
 const token = "tok";
-const password = "pw";
 
 /** A release of the plugin, stable or not. */
 const release = (prerelease: boolean) => ({
@@ -74,7 +80,7 @@ test("installAndEnable refuses when every release is a prerelease", async () => 
     ],
   });
   const { io } = fakeIo(api);
-  await expect(installAndEnable(io, repo, token, password)).rejects.toThrow(
+  await expect(installAndEnable(io, repo, token)).rejects.toThrow(
     t("onboarding.prices.none"),
   );
   expect(calls).toEqual([
@@ -93,14 +99,14 @@ test("installAndEnable installs the first stable release and enables the plugin 
     "/api/v1/plugins/yahoo/enable": [{ id: "yahoo", status: "running" }],
   });
   const { io, slept } = fakeIo(api);
-  await installAndEnable(io, repo, token, password);
+  await installAndEnable(io, repo, token);
   expect(calls).toEqual([
     ["POST", "/api/v1/plugin-installs/releases", { repo, token }],
     ["POST", "/api/v1/plugin-installs/preview", { repo, tag: "v1.0.0", token }],
     [
       "POST",
       "/api/v1/plugin-installs",
-      { repo, tag: "v1.0.0", token, sha256: "abc", password },
+      { repo, tag: "v1.0.0", token, sha256: "abc" },
     ],
     ["GET", "/api/v1/plugins", undefined],
     ["GET", "/api/v1/plugins", undefined],
@@ -120,7 +126,7 @@ test("installAndEnable gives up when the plugin is never listed", async () => {
     "/api/v1/plugins": [{ items: [] }],
   });
   const { io, slept } = fakeIo(api);
-  await expect(installAndEnable(io, repo, token, password)).rejects.toThrow(
+  await expect(installAndEnable(io, repo, token)).rejects.toThrow(
     t("onboarding.prices.notReady"),
   );
   const lists = calls.filter(
@@ -129,6 +135,94 @@ test("installAndEnable gives up when the plugin is never listed", async () => {
   expect(lists).toHaveLength(30);
   expect(slept).toHaveLength(30);
   expect(calls.some(([, path]) => path.endsWith("/enable"))).toBe(false);
+});
+
+/** A preview of the plugin to install. */
+const preview: PluginPreview = {
+  repo,
+  tag: "v1.0.0",
+  version: "1.0.0",
+  sha256: "abc",
+  id: "yahoo",
+  name: "Yahoo Finance",
+  description: "",
+  installation: true,
+  asks: {
+    settings: [],
+    jobs: [],
+    providers: [],
+    marketDataProviders: [],
+    collections: [],
+    instrumentKinds: [],
+    backupDestinations: [],
+    privateNetwork: false,
+  },
+  added: null,
+  notes: "",
+};
+
+test("installPreviewed enables the plugin it lists on the second poll", async () => {
+  const { api, calls } = fakeApi({
+    "/api/v1/plugin-installs": beforePolling["/api/v1/plugin-installs"],
+    "/api/v1/plugins": [
+      { items: [] },
+      { items: [{ id: "yahoo", status: "running", revision: 9 }] },
+    ],
+    "/api/v1/plugins/yahoo/enable": [{ id: "yahoo", status: "running" }],
+  });
+  const { io, slept } = fakeIo(api);
+  await expect(installPreviewed(io, preview, token)).resolves.toEqual({
+    id: "yahoo",
+    enabled: true,
+  });
+  expect(calls).toEqual([
+    [
+      "POST",
+      "/api/v1/plugin-installs",
+      { repo, tag: "v1.0.0", token, sha256: "abc" },
+    ],
+    ["GET", "/api/v1/plugins", undefined],
+    ["GET", "/api/v1/plugins", undefined],
+    [
+      "POST",
+      "/api/v1/plugins/yahoo/enable",
+      { acknowledged: true, revision: 9 },
+    ],
+  ]);
+  expect(slept).toEqual([1000]);
+});
+
+test("installPreviewed returns enabled false when the plugin is never listed", async () => {
+  const { api, calls } = fakeApi({
+    "/api/v1/plugin-installs": beforePolling["/api/v1/plugin-installs"],
+    "/api/v1/plugins": [{ items: [] }],
+  });
+  const { io, slept } = fakeIo(api);
+  await expect(installPreviewed(io, preview, token)).resolves.toEqual({
+    id: "yahoo",
+    enabled: false,
+  });
+  const lists = calls.filter(
+    ([method, path]) => method === "GET" && path === "/api/v1/plugins",
+  );
+  expect(lists).toHaveLength(30);
+  expect(slept).toHaveLength(30);
+  expect(calls.some(([, path]) => path.endsWith("/enable"))).toBe(false);
+});
+
+test("installPreviewed returns enabled false when enable throws", async () => {
+  const { api } = fakeApi({
+    "/api/v1/plugin-installs": beforePolling["/api/v1/plugin-installs"],
+    "/api/v1/plugins": [
+      { items: [{ id: "yahoo", status: "disabled", revision: 3 }] },
+    ],
+    "/api/v1/plugins/yahoo/enable": [new Error("enable failed")],
+  });
+  const { io } = fakeIo(api);
+  await expect(installPreviewed(io, preview, token)).resolves.toEqual({
+    id: "yahoo",
+    enabled: false,
+  });
 });
 
 test("runUpdateCheck reads the plugins again until the run is done", async () => {

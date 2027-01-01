@@ -50,14 +50,24 @@ func (s *Server) postPluginPreview(w http.ResponseWriter, r *http.Request) error
 	return nil
 }
 
+// getPluginDirectory lists the plugins the server finds on GitHub, the plugin directory.
+func (s *Server) getPluginDirectory(w http.ResponseWriter, r *http.Request) error {
+	items, err := s.installs.Directory(r.Context())
+	if err != nil {
+		return installsError(err)
+	}
+	if items == nil {
+		items = []api.PluginListing{}
+	}
+	writeJSON(w, http.StatusOK, api.PluginDirectory{Items: items})
+	return nil
+}
+
 // postPluginInstall downloads the previewed release again, checks that it is the previewed file, unpacks it into the
-// plugin cache and records the install, whose password confirms it.
+// plugin cache and records the install.
 func (s *Server) postPluginInstall(w http.ResponseWriter, r *http.Request) error {
 	var req api.PluginInstallRequest
 	if err := decodeBody(w, r, &req); err != nil {
-		return err
-	}
-	if err := s.confirm(w, r, &req.Password, map[string]string{}); err != nil {
 		return err
 	}
 	installed, err := s.installs.Install(r.Context(), req, currentUser(r).ID)

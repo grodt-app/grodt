@@ -95,6 +95,8 @@ var clientTypes = []reflect.Type{
 	reflect.TypeFor[Plugin](),
 	reflect.TypeFor[PluginEnable](),
 	reflect.TypeFor[PluginRepoRequest](),
+	reflect.TypeFor[PluginDirectory](),
+	reflect.TypeFor[PluginListing](),
 	reflect.TypeFor[PluginReleases](),
 	reflect.TypeFor[PluginRelease](),
 	reflect.TypeFor[PluginPreviewRequest](),

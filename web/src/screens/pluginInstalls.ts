@@ -8,6 +8,7 @@ import type {
   PluginReleases,
 } from "../api.gen";
 import { t } from "../messages";
+import { newestStable } from "./plugins/directory";
 
 /** What the plugin install and the update check need from outside: the API, waiting, and the clock. */
 export type Io = {
@@ -24,32 +25,19 @@ export const browserIo: Io = {
 };
 
 /**
- * Installs the newest stable release of repo from GitHub, with password, and enables it: the plugin is asked for
- * every second for up to 30 tries, until it is listed and no longer unavailable.
+ * Installs a previewed release from GitHub and enables it: the plugin is asked for every second
+ * for up to 30 tries, until it is listed and no longer unavailable. enabled is false when it is
+ * never listed or enabling it fails, and the install still stands.
  */
-export async function installAndEnable(
+export async function installPreviewed(
   io: Io,
-  repo: string,
+  preview: PluginPreview,
   token: string,
-  password: string,
-): Promise<void> {
-  const found = await io.api<PluginReleases>(
-    "POST",
-    "/api/v1/plugin-installs/releases",
-    { repo, token },
-  );
-  const release = found.releases.find((r) => !r.prerelease);
-  if (!release) throw new Error(t("onboarding.prices.none"));
-  const { tag } = release;
-  const preview = await io.api<PluginPreview>(
-    "POST",
-    "/api/v1/plugin-installs/preview",
-    { repo, tag, token },
-  );
+): Promise<{ id: string; enabled: boolean }> {
   const installed = await io.api<PluginInstall>(
     "POST",
     "/api/v1/plugin-installs",
-    { repo, tag, token, sha256: preview.sha256, password },
+    { repo: preview.repo, tag: preview.tag, token, sha256: preview.sha256 },
   );
   let item: Plugin | undefined;
   for (let i = 0; i < 30 && !item; i++) {
@@ -59,11 +47,42 @@ export async function installAndEnable(
     );
     if (!item) await io.sleep(1000);
   }
-  if (!item) throw new Error(t("onboarding.prices.notReady"));
-  await io.api<Plugin>("POST", `/api/v1/plugins/${item.id}/enable`, {
-    acknowledged: true,
-    revision: item.revision,
-  });
+  if (!item) return { id: installed.id, enabled: false };
+  try {
+    await io.api<Plugin>("POST", `/api/v1/plugins/${item.id}/enable`, {
+      acknowledged: true,
+      revision: item.revision,
+    });
+  } catch {
+    return { id: installed.id, enabled: false };
+  }
+  return { id: installed.id, enabled: true };
+}
+
+/**
+ * Installs the newest stable release of repo from GitHub and enables it, throwing when it is not
+ * ready to enable.
+ */
+export async function installAndEnable(
+  io: Io,
+  repo: string,
+  token: string,
+): Promise<void> {
+  const found = await io.api<PluginReleases>(
+    "POST",
+    "/api/v1/plugin-installs/releases",
+    { repo, token },
+  );
+  const release = newestStable(found.releases);
+  if (!release) throw new Error(t("onboarding.prices.none"));
+  const { tag } = release;
+  const preview = await io.api<PluginPreview>(
+    "POST",
+    "/api/v1/plugin-installs/preview",
+    { repo, tag, token },
+  );
+  const { enabled } = await installPreviewed(io, preview, token);
+  if (!enabled) throw new Error(t("onboarding.prices.notReady"));
 }
 
 /**

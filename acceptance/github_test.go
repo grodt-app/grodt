@@ -11,6 +11,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"sort"
 	"strconv"
 	"strings"
 	"sync"
@@ -18,21 +19,23 @@ import (
 	"time"
 
 	"github.com/grodt-app/grodt/internal/api"
-	"github.com/grodt-app/grodt/internal/apitest"
 )
 
 // The fake GitHub API the install tests ask instead of github.com (GRODT_TEST_GITHUB_URL): a repository's releases, each
-// with asset files whose ids the fake gives, and a repository that a token must read.
+// with asset files whose ids the fake gives, a repository that a token must read, and the plugin directory's tagged
+// repositories with their manifests.
 type gitHub struct {
-	mu       sync.Mutex
-	server   *httptest.Server
-	releases map[string][]*gitHubRelease // by owner/name, in the order added
-	ids      map[string]int64            // by owner/name, the repository's GitHub number
-	tokens   map[string]string           // by owner/name, the token it needs
-	assets   map[int64][]byte            // by the id this fake gave the asset
-	nextID   int64
-	offline  bool           // set by down: every request answers 503
-	download map[string]int // by "repo tag", how many times an asset of that release was downloaded
+	mu        sync.Mutex
+	server    *httptest.Server
+	releases  map[string][]*gitHubRelease // by owner/name, in the order added
+	ids       map[string]int64            // by owner/name, the repository's GitHub number
+	tokens    map[string]string           // by owner/name, the token it needs
+	assets    map[int64][]byte            // by the id this fake gave the asset
+	nextID    int64
+	offline   bool              // set by down: every request answers 503
+	download  map[string]int    // by "repo tag", how many times an asset of that release was downloaded
+	tagged    map[string]bool   // by owner/name, the repositories the search lists
+	manifests map[string]string // by owner/name, the repository's grodt-plugin.yaml
 }
 
 // gitHubRelease is one release of the fake: its tag, its name, its notes, whether it is a prerelease and its assets.
@@ -62,7 +65,7 @@ type asset struct {
 func fakeGitHub(t *testing.T) *gitHub {
 	t.Helper()
 	g := &gitHub{releases: map[string][]*gitHubRelease{}, ids: map[string]int64{}, tokens: map[string]string{},
-		assets: map[int64][]byte{}, download: map[string]int{}}
+		assets: map[int64][]byte{}, download: map[string]int{}, tagged: map[string]bool{}, manifests: map[string]string{}}
 	g.server = httptest.NewServer(http.HandlerFunc(g.serve))
 	t.Cleanup(g.server.Close)
 	setEnv(t, "GRODT_TEST_GITHUB_URL", g.server.URL)
@@ -97,6 +100,17 @@ func (g *gitHub) release(repo, tag string, prerelease bool, files ...asset) {
 		release.assets = append(release.assets, g.addAsset(file))
 	}
 	g.releases[repo] = append(g.releases[repo], release)
+}
+
+// list marks repo as tagged grodt-plugin, so that the search lists it, with manifest as its grodt-plugin.yaml when it
+// is not empty.
+func (g *gitHub) list(repo, manifest string) {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	g.tagged[repo] = true
+	if manifest != "" {
+		g.manifests[repo] = manifest
+	}
 }
 
 // private makes repo answer 404 unless a request carries the token.
@@ -174,12 +188,31 @@ func (r *gitHubRelease) json() releaseJSON {
 		PublishedAt: time.Now().UTC().Format(time.RFC3339), Assets: assets}
 }
 
-// serve answers GitHub's REST API: a repository's releases, a release by its tag, and an asset's bytes.
+// serve answers GitHub's REST API: the plugin search, a repository's manifest, its releases, a release by its tag, and
+// an asset's bytes.
 func (g *gitHub) serve(w http.ResponseWriter, r *http.Request) {
 	g.mu.Lock()
 	defer g.mu.Unlock()
 	if g.offline {
 		http.Error(w, `{"message":"Service Unavailable"}`, http.StatusServiceUnavailable)
+		return
+	}
+	if r.URL.Path == "/search/repositories" {
+		repos := make([]string, 0, len(g.tagged))
+		for repo := range g.tagged {
+			repos = append(repos, repo)
+		}
+		sort.Slice(repos, func(i, j int) bool {
+			_, a, _ := strings.Cut(repos[i], "/")
+			_, b, _ := strings.Cut(repos[j], "/")
+			return a < b
+		})
+		items := make([]map[string]any, len(repos))
+		for i, repo := range repos {
+			_, name, _ := strings.Cut(repo, "/")
+			items[i] = map[string]any{"full_name": repo, "name": name, "description": "", "archived": false}
+		}
+		writeFakeJSON(w, map[string]any{"total_count": len(items), "items": items})
 		return
 	}
 	parts := strings.Split(strings.TrimPrefix(r.URL.Path, "/"), "/")
@@ -195,6 +228,15 @@ func (g *gitHub) serve(w http.ResponseWriter, r *http.Request) {
 		} else {
 			http.Error(w, `{"message":"Not Found"}`, http.StatusNotFound)
 		}
+		return
+	}
+	if len(parts) == 5 && parts[3] == "contents" && parts[4] == "grodt-plugin.yaml" {
+		manifest, ok := g.manifests[repo]
+		if !ok {
+			http.Error(w, `{"message":"Not Found"}`, http.StatusNotFound)
+			return
+		}
+		io.WriteString(w, manifest)
 		return
 	}
 	releases, ok := g.releases[repo]
@@ -260,7 +302,7 @@ func installFromGitHub(t *testing.T, c *client, g *gitHub, repo, tag string) {
 	if status != http.StatusOK {
 		t.Fatalf("previewing %s %s = %d, want 200", repo, tag, status)
 	}
-	if status, _ := installOf(t, c, api.PluginInstallRequest{Repo: repo, Tag: tag, SHA256: p.SHA256, Password: apitest.Password}); status != http.StatusCreated {
+	if status, _ := installOf(t, c, api.PluginInstallRequest{Repo: repo, Tag: tag, SHA256: p.SHA256}); status != http.StatusCreated {
 		t.Fatalf("installing %s %s = %d, want 201", repo, tag, status)
 	}
 }

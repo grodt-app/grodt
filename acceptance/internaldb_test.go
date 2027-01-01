@@ -196,7 +196,7 @@ func fillEveryKind(t *testing.T) (*server, *client, string) {
 	preview := apitest.Must[api.PluginPreview](adam, "POST", "/api/v1/plugin-installs/preview",
 		api.PluginPreviewRequest{Repo: "grodt-app/plugin-cache", Tag: "v1.0.0"}, http.StatusOK)
 	adam.Want("POST", "/api/v1/plugin-installs", api.PluginInstallRequest{Repo: "grodt-app/plugin-cache",
-		Tag: "v1.0.0", SHA256: preview.SHA256, Password: apitest.Password}, http.StatusCreated)
+		Tag: "v1.0.0", SHA256: preview.SHA256}, http.StatusCreated)
 	putSettings(t, adam, map[string]any{"settings": map[string]string{"apiKey": fakeKey, "region": "eu"},
 		"limits": map[string]any{"example-api": map[string]any{"perDay": 3}}})
 	putMySettings(t, eve, map[string]any{"settings": map[string]string{"zone": "eu"}})
