@@ -149,7 +149,13 @@ export function AddPluginScreen() {
       >
         <SheetPage>
           <Form focusFirst error={find.error} onSubmit={() => find.mutate()}>
-            <Group note={t("plugins.install.repo.hint")}>
+            <Group
+              note={t(
+                needsToken
+                  ? "plugins.install.token.hint"
+                  : "plugins.install.repo.hint",
+              )}
+            >
               <GroupRow
                 label={t("plugins.add.repo")}
                 error={findErrors.field("repo")}
@@ -170,7 +176,6 @@ export function AddPluginScreen() {
               {needsToken && (
                 <GroupRow
                   label={t("plugins.add.token")}
-                  hint={t("plugins.install.token.hint")}
                   error={findErrors.field("token")}
                   input={{
                     name: "token",

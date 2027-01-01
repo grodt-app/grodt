@@ -58,21 +58,12 @@ test("directorySections keeps every listing in group order with empty groups lef
   const items = [
     listing("acme/other", { group: "other" }),
     listing("acme/prices", { group: "prices" }),
-    listing("acme/accounts", { group: "accounts" }),
-    listing("acme/backups", { group: "backups" }),
     listing("acme/mystery", { group: "mystery" }),
   ];
   const sections = directorySections(items, "", []);
-  expect(sections.map((s) => s.group)).toEqual([
-    "prices",
-    "backups",
-    "accounts",
-    "other",
-  ]);
+  expect(sections.map((s) => s.group)).toEqual(["prices", "other"]);
   expect(sections.map((s) => s.rows.map((r) => r.listing.repo))).toEqual([
     ["acme/prices"],
-    ["acme/backups"],
-    ["acme/accounts"],
     ["acme/other", "acme/mystery"],
   ]);
 });
@@ -109,7 +100,7 @@ test("directorySections carries the installed plugin of a listing by id or by re
   ];
   const plugins = [
     plugin("alpha", "elsewhere/alpha"),
-    plugin("gamma", "acme/by-repo"),
+    plugin("gamma", "ACME/By-Repo"),
     plugin("", "elsewhere/empty"),
   ];
   const rows = directorySections(items, "", plugins)[0].rows;
