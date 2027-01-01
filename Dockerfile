@@ -2,7 +2,7 @@
 # `make image`. The build stages run on the builder's own platform and Go cross-compiles, so building for another
 # platform needs no emulation: the last stage only copies.
 
-FROM --platform=$BUILDPLATFORM node:24.22.3-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS web
+FROM --platform=$BUILDPLATFORM node:26.15.1-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS web
 WORKDIR /src/web
 COPY web/package.json web/package-lock.json ./
 COPY web/piggybank/package.json piggybank/
@@ -22,7 +22,7 @@ RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags 
     && mkdir -p /out/data/plugins /out/data/backups
 
 # static-debian13, nonroot: no shell, no package manager, user 65532.
-FROM gcr.io/distroless/static-debian13:nonroot@sha256:aafe993665bf6200db38a02c11a9351e782a84b6a45e7f33b6695638c88e3931
+FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
 # The source label links the ghcr package to the repository; the version is the tag or commit the image was built from.
 ARG VERSION=dev
 LABEL org.opencontainers.image.source="https://github.com/grodt-app/grodt" \
