@@ -10,8 +10,7 @@ import styles from "./PageHeader.module.css";
 
 /** One screen above this one in its trail. */
 export type Crumb =
-  | { label: string; to: string }
-  | { label: string; onPress: () => void };
+  { label: string; to: string } | { label: string; onPress: () => void };
 
 export type PageHeaderProps = {
   title: string;

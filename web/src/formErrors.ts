@@ -3,9 +3,7 @@ import { type MessageKey, t } from "./messages";
 
 /** How a form shows one field's error: a message, a message with params, or the server's own text. */
 export type FieldMessage =
-  | MessageKey
-  | { key: MessageKey; params: Record<string, string> }
-  | "server";
+  MessageKey | { key: MessageKey; params: Record<string, string> } | "server";
 
 /** The message for a form's error that no field shows: too many attempts, or that it did not work. */
 export function formError(error: Error): string {

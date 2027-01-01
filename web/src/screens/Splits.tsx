@@ -40,13 +40,7 @@ import {
 import { TransactionSheet } from "./TransactionForm";
 
 type SheetKind =
-  | "question"
-  | "check"
-  | "fraction"
-  | "add"
-  | "edit"
-  | "remove"
-  | "sale";
+  "question" | "check" | "fraction" | "add" | "edit" | "remove" | "sale";
 
 type OpenSheet = { kind: SheetKind; splitId: string | null };
 

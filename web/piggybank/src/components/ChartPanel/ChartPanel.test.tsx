@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
-import { type ChartData, type ChartPoint } from "../Chart/Chart";
+import type { ChartData, ChartPoint } from "../Chart/Chart";
 import { ChartPanel, type ChartPanelProps } from "./ChartPanel";
 
 afterEach(cleanup);

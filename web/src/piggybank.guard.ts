@@ -10,11 +10,7 @@
  */
 
 export type ViolationKind =
-  | "element"
-  | "className"
-  | "style"
-  | "css-import"
-  | "piggybank-path";
+  "element" | "className" | "style" | "css-import" | "piggybank-path";
 
 export type Violation = { line: number; kind: ViolationKind; text: string };
 

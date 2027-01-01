@@ -1,11 +1,5 @@
 export type FieldKind =
-  | "text"
-  | "decimal"
-  | "date"
-  | "select"
-  | "account"
-  | "portfolio"
-  | "bool";
+  "text" | "decimal" | "date" | "select" | "account" | "portfolio" | "bool";
 
 export type PropSpec =
   | { kind: "words"; required?: true; doc?: string }

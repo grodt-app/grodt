@@ -10,12 +10,7 @@ import { t } from "../messages";
 
 /** The sheet's pages, from choosing a file to the done page. */
 export type ImportPage =
-  | "file"
-  | "columns"
-  | "types"
-  | "instruments"
-  | "preview"
-  | "done";
+  "file" | "columns" | "types" | "instruments" | "preview" | "done";
 
 /** The Grodt types a raw type value may map to. */
 export const grodtTypes = [
