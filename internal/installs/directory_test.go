@@ -68,6 +68,12 @@ func TestListing(t *testing.T) {
 				Group: "other"},
 		},
 		{
+			name:     "a manifest with a type error is treated as no manifest",
+			manifest: "id: tool\nname: Tool\ndescription: Prices.\nmarketDataProviders: 5\n",
+			want: api.PluginListing{Repo: "acme/tool", ID: "", Name: "tool-repo", Description: "From the repository.",
+				Group: "other"},
+		},
+		{
 			name:     "a nil manifest lists the repository with no id and group other",
 			manifest: "",
 			want: api.PluginListing{Repo: "acme/tool", ID: "", Name: "tool-repo", Description: "From the repository.",
@@ -199,8 +205,13 @@ func TestDirectory(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Directory with a failing search and a cache: %v", err)
 	}
-	if len(stale) != len(want) {
-		t.Errorf("stale Directory = %+v, want %+v", stale, want)
+	if len(stale) != len(got) {
+		t.Fatalf("stale Directory = %+v, want the first call's %+v", stale, got)
+	}
+	for i := range got {
+		if stale[i] != got[i] {
+			t.Errorf("stale Directory[%d] = %+v, want the first call's %+v", i, stale[i], got[i])
+		}
 	}
 
 	// With no cache, a failing search is an error.

@@ -28,7 +28,9 @@ type manifestListing struct {
 func listing(r FoundRepo, manifest []byte) api.PluginListing {
 	var m manifestListing
 	if len(manifest) > 0 {
-		_ = yaml.Unmarshal(manifest, &m)
+		if err := yaml.Unmarshal(manifest, &m); err != nil {
+			m = manifestListing{}
+		}
 	}
 	out := api.PluginListing{Repo: r.FullName, ID: m.ID, Name: m.Name, Description: m.Description}
 	if out.Name == "" {
