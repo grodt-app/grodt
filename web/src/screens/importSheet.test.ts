@@ -81,7 +81,7 @@ test("rowReason names every skip status and none for ready or paired", () => {
   expect(rowReason("no-date")).toBe("No date");
   expect(rowReason("no-type")).toBe("Choose a type");
   expect(rowReason("no-number")).toBe("A number is missing");
-  expect(rowReason("zero")).toBe("Quantity is 0");
+  expect(rowReason("zero")).toBe("Quantity or amount is 0");
   expect(rowReason("unknown-instrument")).toBe("Instrument not found");
   expect(rowReason("wrong-currency")).toBe("Not in the instrument's currency");
   expect(rowReason("unpaired-exchange")).toBe(
@@ -134,13 +134,14 @@ describe("mapping choices", () => {
   });
 });
 
-test("the Grodt types are the six the API accepts", () => {
+test("the Grodt types are the seven the API accepts", () => {
   expect(grodtTypes).toEqual([
     "buy",
     "sell",
     "deposit",
     "withdrawal",
     "exchange",
+    "income",
     "ignore",
   ]);
 });

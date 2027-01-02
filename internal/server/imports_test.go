@@ -164,6 +164,46 @@ func TestImportWritesReadyRowsAndRepeatsAsDuplicates(t *testing.T) {
 	}
 }
 
+func TestImportWritesIncome(t *testing.T) {
+	t.Parallel()
+	s, d := testServer(t)
+	allowVWCE(t, d)
+	file := "Date,Type,Symbol,Quantity,Price,Amount,Fee,Currency\n" +
+		"2026-01-06,Buy,VWCE,2,100,,1,EUR\n" +
+		"2026-01-29,Dividend,VWCE,,,3.5,0.5,EUR\n" +
+		"2026-01-30,Dividend,,,,1.25,,EUR\n"
+	mapping := simpleMapping()
+	mapping.Types["Dividend"] = "income"
+	body := api.ImportRequest{AccountID: dbtest.AdamMain.String(), File: file, Mapping: mapping}
+	rec, e := callImport(t, s, adam(), s.postImport, "/api/v1/imports", body, "income")
+	if e != nil {
+		t.Fatalf("import = %+v, want 201", e)
+	}
+	if answer := decodeAnswer(t, rec); answer != (api.ImportAnswer{Imported: 3}) {
+		t.Errorf("answer = %+v, want 3 imported", answer)
+	}
+	if rows := dbtest.Strings(t, d, "SELECT type || ' ' || settlement FROM transactions ORDER BY date, rowid"); strings.Join(rows, ",") !=
+		"buy external,income external,income external" {
+		t.Errorf("written rows = %v, want buy external, income external and income external", rows)
+	}
+	if rows := dbtest.Strings(t, d, "SELECT coalesce(instrument_id, 'NULL') || ' ' || amount FROM transactions WHERE type = 'income' ORDER BY date, rowid"); strings.Join(rows, ",") !=
+		dbtest.VWCE.String()+" 3,NULL 1.25" {
+		t.Errorf("income rows = %v, want VWCE 3 and no-instrument 1.25", rows)
+	}
+	if rows := dbtest.Strings(t, d, "SELECT count(*) FROM transactions WHERE type = 'fee'"); rows[0] != "0" {
+		t.Errorf("%s fee rows, want none", rows[0])
+	}
+
+	_, e = callImport(t, s, adam(), s.postImport, "/api/v1/imports", body, "income-repeat")
+	if e == nil || e.status != http.StatusUnprocessableEntity || e.detail.Code != "validation_failed" ||
+		e.detail.Fields["file"] != "Nothing in this file is new to import." {
+		t.Errorf("repeat import = %+v, want 422 on file with the all-duplicates message", e)
+	}
+	if rows := dbtest.Strings(t, d, "SELECT count(*) FROM transactions"); rows[0] != "3" {
+		t.Errorf("%s rows after the repeat, want 3", rows[0])
+	}
+}
+
 func TestImportSkipsProblemRows(t *testing.T) {
 	t.Parallel()
 	s, d := testServer(t)

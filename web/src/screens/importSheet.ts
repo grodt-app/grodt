@@ -19,6 +19,7 @@ export const grodtTypes = [
   "deposit",
   "withdrawal",
   "exchange",
+  "income",
   "ignore",
 ] as const;
 
@@ -28,6 +29,7 @@ const typeKeys: Record<string, string> = {
   deposit: "import.type.deposit",
   withdrawal: "import.type.withdrawal",
   exchange: "import.type.exchange",
+  income: "import.type.income",
   ignore: "import.type.ignore",
 } as const;
 

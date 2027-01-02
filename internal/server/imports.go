@@ -275,6 +275,18 @@ func importBatch(req api.ImportRequest, accountID uuid.UUID, plan imports.Planne
 			create := api.TransactionCreate{Type: item.Kind, AccountID: account, PortfolioID: req.PortfolioID,
 				Date: item.Date, Amount: &api.Money{Amount: amount, Currency: item.Currency}}
 			items = append(items, api.BatchItem{Transaction: &create})
+		case "income":
+			amount, err := decimal.NewFromString(item.Amount)
+			if err != nil {
+				return nil, nil, err
+			}
+			create := api.TransactionCreate{Type: "income", AccountID: account, PortfolioID: req.PortfolioID,
+				Date: item.Date, Amount: &api.Money{Amount: amount, Currency: item.Currency},
+				Settlement: new(plan.Settlement)}
+			if item.InstrumentID != "" {
+				create.InstrumentID = new(item.InstrumentID)
+			}
+			items = append(items, api.BatchItem{Transaction: &create})
 		case "exchange":
 			outAmount, err := decimal.NewFromString(item.Amount)
 			if err != nil {

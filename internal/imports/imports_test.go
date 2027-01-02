@@ -235,7 +235,9 @@ func TestGuessTypeAndAliases(t *testing.T) {
 	t.Parallel()
 	for raw, want := range map[string]string{
 		"Kauf": "buy", "buy": "buy", "Verkauf": "sell", "Einzahlung": "deposit", "Auszahlung": "withdrawal",
-		"Wechsel": "exchange", "Ignore": "ignore", "Dividend": "ignore", "sonstiges": "",
+		"Wechsel": "exchange", "Ignore": "ignore", "ignore": "ignore",
+		"Dividend": "income", "dividends": "income", "Dividende": "income", "Ausschüttung": "income",
+		"Income": "income", "Interest": "income", "Zinsen": "income", "sonstiges": "",
 	} {
 		if got := GuessType(raw); got != want {
 			t.Errorf("GuessType(%q) = %q, want %q", raw, got, want)
@@ -308,7 +310,7 @@ func TestCheckMapping(t *testing.T) {
 		{"a column the file lacks", with(func(m *Mapping) { m.Columns.Fee = "Gebühr" }),
 			"mapping.columns.fee", "This file has no column named Gebühr."},
 		{"a type value outside the six", with(func(m *Mapping) { m.Types["Buy"] = "trade" }),
-			"mapping.types", "Choose buy, sell, deposit, withdrawal, exchange or ignore for each type."},
+			"mapping.types", "Choose buy, sell, deposit, withdrawal, exchange, income or ignore for each type."},
 		{"a date order not dmy or mdy", with(func(m *Mapping) { m.DateOrder = "ymd" }),
 			"mapping.dateOrder", "Choose day first or month first."},
 	} {
@@ -323,6 +325,13 @@ func TestCheckMapping(t *testing.T) {
 	t.Run("a valid mapping passes", func(t *testing.T) {
 		t.Parallel()
 		if got := CheckMapping(table, valid); len(got) != 0 {
+			t.Errorf("CheckMapping = %v, want no errors", got)
+		}
+	})
+	t.Run("a mapping with a type mapped to income is valid", func(t *testing.T) {
+		t.Parallel()
+		m := with(func(m *Mapping) { m.Types["Dividend"] = "income" })
+		if got := CheckMapping(table, m); len(got) != 0 {
 			t.Errorf("CheckMapping = %v, want no errors", got)
 		}
 	})

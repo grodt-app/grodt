@@ -347,8 +347,10 @@ func GuessType(raw string) string {
 		return "withdrawal"
 	case "wechsel", "exchange":
 		return "exchange"
-	case "ignore", "dividend":
+	case "ignore":
 		return "ignore"
+	case "dividend", "dividends", "dividende", "ausschuttung", "income", "interest", "zinsen":
+		return "income"
 	default:
 		return ""
 	}
@@ -514,9 +516,9 @@ func CheckMapping(t Table, m Mapping) Invalid {
 	checkColumn("currency", m.Columns.Currency, "Currency", false)
 	for _, typ := range m.Types {
 		switch typ {
-		case "buy", "sell", "deposit", "withdrawal", "exchange", "ignore":
+		case "buy", "sell", "deposit", "withdrawal", "exchange", "income", "ignore":
 		default:
-			fields["mapping.types"] = "Choose buy, sell, deposit, withdrawal, exchange or ignore for each type."
+			fields["mapping.types"] = "Choose buy, sell, deposit, withdrawal, exchange, income or ignore for each type."
 		}
 	}
 	if m.DateOrder != "dmy" && m.DateOrder != "mdy" {
