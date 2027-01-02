@@ -290,6 +290,11 @@ func (j *Job) put(ctx context.Context, p putParams) error {
 	})
 }
 
+// Store stores the quotes of the instrument id from provider as the prices job does, in one transaction: for sample data, which no provider fetches.
+func (j *Job) Store(ctx context.Context, id uuid.UUID, provider string, dates []string, prices []decimal.Decimal) error {
+	return j.put(ctx, putParams{ID: id, Provider: provider, Dates: dates, Prices: prices})
+}
+
 // kept returns the quotes of an answer on or after the day keep ("" for all), dropping earlier days before checkQuotes
 // so that they neither fail it nor replace another provider's price.
 func kept(quotes []wire.Quote, keep string) []wire.Quote {
