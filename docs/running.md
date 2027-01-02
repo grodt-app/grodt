@@ -512,12 +512,14 @@ sync every half second, retry after two seconds and settle a folder for two seco
 Run each in the running container as `docker exec grodt grodt <command> …`: `setup-code`, `create-user`,
 `reset-password` and `create-instrument` run beside a running server. `grodt migrate` and `grodt restore` need it
 stopped, or they refuse; run them in a one-off container instead: `docker stop grodt`,
-`docker run --rm -it -v grodt:/data ghcr.io/grodt-app/grodt <command> …`, then `docker start grodt`. Without Docker,
-run `grodt <command> …` with the [settings](#environment-variables-of-grodt) in the environment.
+`docker run --rm -it -v grodt:/data ghcr.io/grodt-app/grodt <command> …`, then `docker start grodt`. `grodt demo`
+runs on its own new temporary folder, so run it with `docker run` instead of `docker exec`.
+Without Docker, run `grodt <command> …` with the [settings](#environment-variables-of-grodt) in the environment.
 
 | Command | What it does |
 |---|---|
 | `grodt serve` | Runs the server: applies missing migrations, prints a setup code while no user exists, runs the jobs and the enabled plugins, and answers HTTP. It holds the data folder's lock, so a second one fails with `another Grodt is already running on this data (<DATA_DIR>)`. SIGINT or SIGTERM stops it cleanly: it stops accepting requests, waits up to 10 s for the ones running, ends the jobs and the plugin processes, and closes the database. The image's default command. |
+| `grodt demo` | Starts Grodt on a new temporary folder with a made-up household's three years of data, to try it: sign in as demo with the password demo-grodt. Nothing is kept: the folder is removed when it stops. Run it in a one-off container with `docker run --rm -p 8080:8080 ghcr.io/grodt-app/grodt demo`. |
 | `grodt migrate` | Applies missing migrations and exits. `serve` does this by itself; refuses while a server runs. |
 | `grodt health` | Asks the server on `HOST` and `PORT` (`127.0.0.1` for `0.0.0.0`) for `/api/v1/health` and exits non-zero unless it answers 200. The image's health check. |
 | `grodt install` | Prints the install script with the image's version pinned. Needs no data folder. |

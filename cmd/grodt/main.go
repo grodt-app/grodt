@@ -55,6 +55,7 @@ var commands []command
 func init() {
 	commands = []command{
 		{name: "serve", run: func(args []string) error { wantArgs(0, args); return serve() }},
+		{name: "demo", run: func(args []string) error { wantArgs(0, args); return demo() }},
 		{name: "migrate", run: func(args []string) error { wantArgs(0, args); return migrate() }},
 		{name: "routes", run: func(args []string) error { wantArgs(0, args); return routes() }},
 		{name: "health", console: true, run: func(args []string) error { wantArgs(0, args); return health() }},
@@ -188,13 +189,9 @@ func serve() error {
 	// GRODT_TEST_FX_URL and GRODT_TEST_NOW: the address of a fake Frankfurter, and the clock every handler and job
 	// reads (RFC 3339), so that no test asks the real one or depends on the wall clock. Only for tests.
 	fxJob := &fx.Job{DB: d, URL: env("GRODT_TEST_FX_URL", fx.Frankfurter)}
-	var testNow func() time.Time
-	if v := os.Getenv("GRODT_TEST_NOW"); v != "" {
-		now, err := time.Parse(time.RFC3339, v)
-		if err != nil {
-			return fmt.Errorf("GRODT_TEST_NOW: %w", err)
-		}
-		testNow = func() time.Time { return now }
+	testNow, err := nowClock()
+	if err != nil {
+		return err
 	}
 	// GRODT_TEST_JOBS: a folder; adds the acceptance tests' jobs and makes the scheduler fast. Only for tests.
 	// GRODT_TEST_GITHUB_URL: the address of a fake GitHub API, so that no test asks github.com. Only for tests.
@@ -739,6 +736,19 @@ func openForCommand() (*db.DB, error) {
 		return nil, err
 	}
 	return d, nil
+}
+
+// nowClock is the clock serve and demo read: GRODT_TEST_NOW (RFC 3339) when set, else the real clock. Only tests set
+// it.
+func nowClock() (func() time.Time, error) {
+	if v := os.Getenv("GRODT_TEST_NOW"); v != "" {
+		now, err := time.Parse(time.RFC3339, v)
+		if err != nil {
+			return nil, fmt.Errorf("GRODT_TEST_NOW: %w", err)
+		}
+		return func() time.Time { return now }, nil
+	}
+	return time.Now, nil
 }
 
 func env(key, fallback string) string {
