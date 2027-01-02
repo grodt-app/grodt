@@ -29,6 +29,7 @@ for (const { name, path } of screens) {
 
       await page.screenshot({
         path: join(outDir, `${name}-${scheme}.png`),
+        fullPage: name === "home",
         animations: "disabled",
         caret: "hide",
       });
