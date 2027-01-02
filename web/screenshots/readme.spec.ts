@@ -27,9 +27,16 @@ for (const { name, path } of screens) {
       await expect(page.getByRole("main")).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
 
+      if (name === "home") {
+        const height = await page.evaluate(
+          () => document.documentElement.scrollHeight,
+        );
+        await page.setViewportSize({ width: 1280, height });
+        await page.waitForLoadState("networkidle");
+      }
+
       await page.screenshot({
         path: join(outDir, `${name}-${scheme}.png`),
-        fullPage: name === "home",
         animations: "disabled",
         caret: "hide",
       });
