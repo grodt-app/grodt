@@ -12,7 +12,7 @@ func planMapping() Mapping {
 			Price: "Price", Amount: "Amount", Fee: "Fee", Currency: "Currency"},
 		Types: map[string]string{
 			"Buy": "buy", "Sell": "sell", "Deposit": "deposit", "Withdrawal": "withdrawal",
-			"Exchange": "exchange", "Ignore": "ignore", "Dividend": "ignore",
+			"Exchange": "exchange", "Ignore": "ignore", "Dividend": "income",
 		},
 		Instruments: map[string]string{},
 		DateOrder:   "dmy",
@@ -303,6 +303,138 @@ func TestPlanDepositAmountFallbackAndFee(t *testing.T) {
 	})
 }
 
+func TestPlanIncome(t *testing.T) {
+	t.Parallel()
+	income := func(instrumentID, amount, currency string) Item {
+		return Item{Line: 2, Kind: "income", Date: "2024-03-01", InstrumentID: instrumentID, Amount: amount, Currency: currency}
+	}
+	fee := func(amount string) Item {
+		return Item{Line: 2, Kind: "fee", Date: "2024-03-01", Amount: amount, Currency: "EUR"}
+	}
+	for _, tc := range []struct {
+		name             string
+		row              []string
+		existing         []Existing
+		wantStatus       string
+		wantInstrumentID string
+		wantItems        []Item
+	}{
+		{
+			name:             "dividend of the instrument is ready",
+			row:              []string{"2024-03-01", "Dividend", "VWCE", "", "", "12.34", "", "EUR"},
+			wantStatus:       StatusReady,
+			wantInstrumentID: "vwce",
+			wantItems:        []Item{income("vwce", "12.34", "EUR")},
+		},
+		{
+			name:             "negative amount is taken absolute",
+			row:              []string{"2024-03-01", "Dividend", "VWCE", "", "", "-12.34", "", "EUR"},
+			wantStatus:       StatusReady,
+			wantInstrumentID: "vwce",
+			wantItems:        []Item{income("vwce", "12.34", "EUR")},
+		},
+		{
+			name:             "trailing zero is dropped",
+			row:              []string{"2024-03-01", "Dividend", "VWCE", "", "", "12.340", "", "EUR"},
+			wantStatus:       StatusReady,
+			wantInstrumentID: "vwce",
+			wantItems:        []Item{income("vwce", "12.34", "EUR")},
+		},
+		{
+			name:       "empty symbol has no instrument",
+			row:        []string{"2024-03-01", "Dividend", "", "", "", "12.34", "", "EUR"},
+			wantStatus: StatusReady,
+			wantItems:  []Item{income("", "12.34", "EUR")},
+		},
+		{
+			name:       "unknown symbol is unknown instrument",
+			row:        []string{"2024-03-01", "Dividend", "XYZ", "", "", "12.34", "", "EUR"},
+			wantStatus: StatusUnknownInstrument,
+		},
+		{
+			name:       "no amount, price or quantity is no number",
+			row:        []string{"2024-03-01", "Dividend", "VWCE", "", "", "", "", "EUR"},
+			wantStatus: StatusNoNumber,
+		},
+		{
+			name:       "zero amount is zero",
+			row:        []string{"2024-03-01", "Dividend", "VWCE", "", "", "0", "", "EUR"},
+			wantStatus: StatusZero,
+		},
+		{
+			name:             "a fee adds a fee item after the income",
+			row:              []string{"2024-03-01", "Dividend", "VWCE", "", "", "12.34", "1.85", "EUR"},
+			wantStatus:       StatusReady,
+			wantInstrumentID: "vwce",
+			wantItems:        []Item{income("vwce", "12.34", "EUR"), fee("1.85")},
+		},
+		{
+			name:             "a negative fee is taken absolute",
+			row:              []string{"2024-03-01", "Dividend", "VWCE", "", "", "12.34", "-1.85", "EUR"},
+			wantStatus:       StatusReady,
+			wantInstrumentID: "vwce",
+			wantItems:        []Item{income("vwce", "12.34", "EUR"), fee("1.85")},
+		},
+		{
+			name:             "a zero fee adds no fee item",
+			row:              []string{"2024-03-01", "Dividend", "VWCE", "", "", "12.34", "0", "EUR"},
+			wantStatus:       StatusReady,
+			wantInstrumentID: "vwce",
+			wantItems:        []Item{income("vwce", "12.34", "EUR")},
+		},
+		{
+			name:             "foreign currency dividend is ready",
+			row:              []string{"2024-03-01", "Dividend", "VWCE", "", "", "12.34", "", "USD"},
+			wantStatus:       StatusReady,
+			wantInstrumentID: "vwce",
+			wantItems:        []Item{income("vwce", "12.34", "USD")},
+		},
+		{
+			name:             "an existing income is a duplicate",
+			row:              []string{"2024-03-01", "Dividend", "VWCE", "", "", "12.34", "", "EUR"},
+			existing:         []Existing{{Date: "2024-03-01", Type: "income", InstrumentID: "vwce", Amount: "12.34", Currency: "EUR"}},
+			wantStatus:       StatusDuplicate,
+			wantInstrumentID: "vwce",
+		},
+		{
+			name:             "an existing income of no instrument is not a duplicate",
+			row:              []string{"2024-03-01", "Dividend", "VWCE", "", "", "12.34", "", "EUR"},
+			existing:         []Existing{{Date: "2024-03-01", Type: "income", InstrumentID: "", Amount: "12.34", Currency: "EUR"}},
+			wantStatus:       StatusReady,
+			wantInstrumentID: "vwce",
+			wantItems:        []Item{income("vwce", "12.34", "EUR")},
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			ctx := planContext()
+			ctx.Existing = tc.existing
+			plan := Plan(Table{Headers: planHeaders, Rows: [][]string{tc.row}}, planMapping(), ctx)
+			if len(plan.Rows) != 1 {
+				t.Fatalf("rows = %+v, want 1", plan.Rows)
+			}
+			row := plan.Rows[0]
+			if row.Status != tc.wantStatus {
+				t.Fatalf("status = %q, want %q", row.Status, tc.wantStatus)
+			}
+			if row.Type != "income" {
+				t.Errorf("type = %q, want income", row.Type)
+			}
+			if row.InstrumentID != tc.wantInstrumentID {
+				t.Errorf("instrument = %q, want %q", row.InstrumentID, tc.wantInstrumentID)
+			}
+			if len(plan.Items) != len(tc.wantItems) {
+				t.Fatalf("items = %+v, want %+v", plan.Items, tc.wantItems)
+			}
+			for i, want := range tc.wantItems {
+				if plan.Items[i] != want {
+					t.Errorf("item %d = %+v, want %+v", i, plan.Items[i], want)
+				}
+			}
+		})
+	}
+}
+
 func TestPlanExchangePairing(t *testing.T) {
 	t.Parallel()
 	t.Run("neither negative: the first row is out", func(t *testing.T) {
@@ -416,6 +548,11 @@ func TestPlanSettlement(t *testing.T) {
 		{"a withdrawal with a problem still makes trades cash", [][]string{
 			{"2024-01-02", "Buy", "VWCE", "1", "10", "", "", "EUR"},
 			{"", "Withdrawal", "", "", "", "100", "", "EUR"}}, SettlementCash},
+		{"income only is external", [][]string{
+			{"2024-03-01", "Dividend", "VWCE", "", "", "12.34", "", "EUR"}}, SettlementExternal},
+		{"income with a deposit is cash", [][]string{
+			{"2024-03-01", "Dividend", "VWCE", "", "", "12.34", "", "EUR"},
+			{"2024-03-02", "Deposit", "", "", "", "100", "", "EUR"}}, SettlementCash},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()

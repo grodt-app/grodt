@@ -63,7 +63,7 @@ type Row struct {
 // Item is one ledger write a ready row makes.
 type Item struct {
 	Line         int    // the 1-based file line of its first row
-	Kind         string // buy, sell, deposit, withdrawal, fee or exchange
+	Kind         string // buy, sell, deposit, withdrawal, fee, income or exchange
 	Date         string
 	InstrumentID string
 	Quantity     string
@@ -286,6 +286,50 @@ func Plan(t Table, m Mapping, ctx PlanContext) Planned {
 						Amount: fee.String(), Currency: p.currency})
 				}
 			}
+		case "income":
+			if !p.amountOK || feeBad {
+				row.Status = StatusNoNumber
+				plan.Rows = append(plan.Rows, row)
+				continue
+			}
+			amount, _ := decimal.NewFromString(p.amount)
+			amount = amount.Abs()
+			if amount.IsZero() {
+				row.Status = StatusZero
+				plan.Rows = append(plan.Rows, row)
+				continue
+			}
+			row.Amount = amount.String()
+			instrumentID := ""
+			if p.instrumentValue != "" {
+				ins, ok := matchInstrument(m, ctx, p)
+				if !ok {
+					row.Status = StatusUnknownInstrument
+					plan.Rows = append(plan.Rows, row)
+					continue
+				}
+				row.InstrumentID, row.InstrumentSymbol = ins.ID, ins.Symbol
+				instrumentID = ins.ID
+			}
+			if duplicateExisting(ctx.Existing, used, p.date, "income", instrumentID, "", amount.String(), p.currency) {
+				row.Status = StatusDuplicate
+				plan.Rows = append(plan.Rows, row)
+				continue
+			}
+			row.Status = StatusReady
+			plan.Rows = append(plan.Rows, row)
+			plan.Items = append(plan.Items, Item{
+				Line: row.Line, Kind: "income", Date: p.date, InstrumentID: instrumentID, Amount: amount.String(),
+				Currency: p.currency,
+			})
+			if p.feePresent && p.feeOK {
+				fee, _ := decimal.NewFromString(p.fee)
+				fee = fee.Abs()
+				if !fee.IsZero() {
+					plan.Items = append(plan.Items, Item{Line: row.Line, Kind: "fee", Date: p.date,
+						Amount: fee.String(), Currency: p.currency})
+				}
+			}
 		case "exchange":
 			if !p.amountOK || feeBad {
 				row.Status = StatusNoNumber
@@ -434,8 +478,8 @@ func matchInstrument(m Mapping, ctx PlanContext, p prelim) (Instrument, bool) {
 	return Instrument{}, false
 }
 
-// duplicateExisting checks whether an unused existing transaction matches a buy, sell, deposit or withdrawal row, and
-// marks it used when one does.
+// duplicateExisting checks whether an unused existing transaction matches a buy, sell, deposit, withdrawal or income
+// row, and marks it used when one does.
 func duplicateExisting(existing []Existing, used []bool, date, typ, instrument, quantity, amount, currency string) bool {
 	for i, ex := range existing {
 		if used[i] || ex.TransferID != "" {
@@ -449,6 +493,9 @@ func duplicateExisting(existing []Existing, used []bool, date, typ, instrument, 
 				used[i] = true
 				return true
 			}
+			continue
+		}
+		if typ == "income" && ex.InstrumentID != instrument {
 			continue
 		}
 		if strings.EqualFold(ex.Currency, currency) && sameDecimal(ex.Amount, amount) {
