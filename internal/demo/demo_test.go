@@ -132,12 +132,24 @@ func TestSeedPlacesAndPlanLines(t *testing.T) {
 		t.Fatalf("the portfolios = %+v, want Retirement, Pension and House deposit", portfolios)
 	}
 	wantLongTerm := map[string]bool{"Retirement": true, "Pension": true, "House deposit": false}
+	seenPortfolios := map[string]int{}
 	portfolio := map[string]uuid.UUID{}
 	for _, p := range portfolios {
-		if p.Currency != "EUR" || p.Icon != nil || p.LongTerm != wantLongTerm[p.Name] {
-			t.Errorf("the portfolio %s = %+v, want EUR, no icon, long_term %v", p.Name, p, wantLongTerm[p.Name])
+		want, ok := wantLongTerm[p.Name]
+		if !ok {
+			t.Errorf("unexpected portfolio %q = %+v", p.Name, p)
+			continue
+		}
+		seenPortfolios[p.Name]++
+		if p.Currency != "EUR" || p.Icon != nil || p.LongTerm != want {
+			t.Errorf("the portfolio %s = %+v, want EUR, no icon, long_term %v", p.Name, p, want)
 		}
 		portfolio[p.Name] = p.ID
+	}
+	for name := range wantLongTerm {
+		if seenPortfolios[name] != 1 {
+			t.Errorf("the portfolio %s was seen %d times, want 1", name, seenPortfolios[name])
+		}
 	}
 	lines, err := places.PlanLines(ctx, d, owner)
 	if err != nil {
@@ -146,6 +158,7 @@ func TestSeedPlacesAndPlanLines(t *testing.T) {
 	if len(lines) != 2 {
 		t.Fatalf("the plan lines = %+v, want two", lines)
 	}
+	seenLines := map[string]int{}
 	for _, line := range lines {
 		if line.PortfolioID == nil {
 			t.Errorf("the plan line %+v has no portfolio", line)
@@ -153,15 +166,22 @@ func TestSeedPlacesAndPlanLines(t *testing.T) {
 		}
 		switch *line.PortfolioID {
 		case portfolio["Retirement"]:
+			seenLines["Retirement"]++
 			if !line.Amount.Amount.Equal(decimal.RequireFromString("500.00")) || line.Amount.Currency != "EUR" || line.Period != "monthly" {
 				t.Errorf("the Retirement plan line = %+v, want 500.00 EUR monthly", line)
 			}
 		case portfolio["Pension"]:
+			seenLines["Pension"]++
 			if !line.Amount.Amount.Equal(decimal.RequireFromString("900.00")) || line.Amount.Currency != "EUR" || line.Period != "every3Months" {
 				t.Errorf("the Pension plan line = %+v, want 900.00 EUR every3Months", line)
 			}
 		default:
 			t.Errorf("the plan line %+v names no known portfolio", line)
+		}
+	}
+	for _, name := range []string{"Retirement", "Pension"} {
+		if seenLines[name] != 1 {
+			t.Errorf("there are %d plan lines on %s, want 1", seenLines[name], name)
 		}
 	}
 }
