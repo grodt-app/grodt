@@ -310,7 +310,7 @@ func TestCheckMapping(t *testing.T) {
 		{"a column the file lacks", with(func(m *Mapping) { m.Columns.Fee = "Gebühr" }),
 			"mapping.columns.fee", "This file has no column named Gebühr."},
 		{"a type value outside the six", with(func(m *Mapping) { m.Types["Buy"] = "trade" }),
-			"mapping.types", "Choose buy, sell, deposit, withdrawal, exchange or ignore for each type."},
+			"mapping.types", "Choose buy, sell, deposit, withdrawal, exchange, income or ignore for each type."},
 		{"a date order not dmy or mdy", with(func(m *Mapping) { m.DateOrder = "ymd" }),
 			"mapping.dateOrder", "Choose day first or month first."},
 	} {
