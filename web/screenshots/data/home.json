@@ -1,0 +1,6081 @@
+{
+  "total": {
+    "value": "€32,236.56",
+    "partial": false
+  },
+  "incomplete": null,
+  "stale": false,
+  "failedJobs": 0,
+  "noProvider": false,
+  "chart": {
+    "change": {
+      "text": "+€3,076.56",
+      "direction": "up"
+    },
+    "return": {
+      "text": "+10.55%",
+      "direction": "up"
+    },
+    "points": [],
+    "parts": {
+      "start": null,
+      "startValue": null,
+      "paidIn": "€29,160.00",
+      "withdrawn": "€0.00",
+      "endValue": "€32,236.56"
+    }
+  },
+  "growth": [
+    {
+      "date": "31 Dec 2023",
+      "value": {
+        "amount": "0",
+        "text": "€0.00"
+      },
+      "invested": {
+        "amount": "0",
+        "text": "€0.00"
+      },
+      "growth": {
+        "amount": "0",
+        "text": "€0.00"
+      }
+    },
+    {
+      "date": "2 Jan 2024",
+      "value": {
+        "amount": "1410",
+        "text": "€1,410.00"
+      },
+      "invested": {
+        "amount": "1410",
+        "text": "€1,410.00"
+      },
+      "growth": {
+        "amount": "0",
+        "text": "€0.00"
+      }
+    },
+    {
+      "date": "5 Jan 2024",
+      "value": {
+        "amount": "1408",
+        "text": "€1,408.00"
+      },
+      "invested": {
+        "amount": "1410",
+        "text": "€1,410.00"
+      },
+      "growth": {
+        "amount": "-2",
+        "text": "-€2.00"
+      }
+    },
+    {
+      "date": "8 Jan 2024",
+      "value": {
+        "amount": "1414.16",
+        "text": "€1,414.16"
+      },
+      "invested": {
+        "amount": "1410",
+        "text": "€1,410.00"
+      },
+      "growth": {
+        "amount": "4.16",
+        "text": "€4.16"
+      }
+    },
+    {
+      "date": "10 Jan 2024",
+      "value": {
+        "amount": "1415.07",
+        "text": "€1,415.07"
+      },
+      "invested": {
+        "amount": "1410",
+        "text": "€1,410.00"
+      },
+      "growth": {
+        "amount": "5.07",
+        "text": "€5.07"
+      }
+    },
+    {
+      "date": "13 Jan 2024",
+      "value": {
+        "amount": "1413.68",
+        "text": "€1,413.68"
+      },
+      "invested": {
+        "amount": "1410",
+        "text": "€1,410.00"
+      },
+      "growth": {
+        "amount": "3.68",
+        "text": "€3.68"
+      }
+    },
+    {
+      "date": "16 Jan 2024",
+      "value": {
+        "amount": "1408.57",
+        "text": "€1,408.57"
+      },
+      "invested": {
+        "amount": "1410",
+        "text": "€1,410.00"
+      },
+      "growth": {
+        "amount": "-1.43",
+        "text": "-€1.43"
+      }
+    },
+    {
+      "date": "18 Jan 2024",
+      "value": {
+        "amount": "1407.34",
+        "text": "€1,407.34"
+      },
+      "invested": {
+        "amount": "1410",
+        "text": "€1,410.00"
+      },
+      "growth": {
+        "amount": "-2.66",
+        "text": "-€2.66"
+      }
+    },
+    {
+      "date": "21 Jan 2024",
+      "value": {
+        "amount": "1407.26",
+        "text": "€1,407.26"
+      },
+      "invested": {
+        "amount": "1410",
+        "text": "€1,410.00"
+      },
+      "growth": {
+        "amount": "-2.74",
+        "text": "-€2.74"
+      }
+    },
+    {
+      "date": "24 Jan 2024",
+      "value": {
+        "amount": "1413.49",
+        "text": "€1,413.49"
+      },
+      "invested": {
+        "amount": "1410",
+        "text": "€1,410.00"
+      },
+      "growth": {
+        "amount": "3.49",
+        "text": "€3.49"
+      }
+    },
+    {
+      "date": "27 Jan 2024",
+      "value": {
+        "amount": "1417.62",
+        "text": "€1,417.62"
+      },
+      "invested": {
+        "amount": "1410",
+        "text": "€1,410.00"
+      },
+      "growth": {
+        "amount": "7.62",
+        "text": "€7.62"
+      }
+    },
+    {
+      "date": "29 Jan 2024",
+      "value": {
+        "amount": "1422.49",
+        "text": "€1,422.49"
+      },
+      "invested": {
+        "amount": "1410",
+        "text": "€1,410.00"
+      },
+      "growth": {
+        "amount": "12.49",
+        "text": "€12.49"
+      }
+    },
+    {
+      "date": "1 Feb 2024",
+      "value": {
+        "amount": "1933.72",
+        "text": "€1,933.72"
+      },
+      "invested": {
+        "amount": "1920",
+        "text": "€1,920.00"
+      },
+      "growth": {
+        "amount": "13.72",
+        "text": "€13.72"
+      }
+    },
+    {
+      "date": "4 Feb 2024",
+      "value": {
+        "amount": "1933.39",
+        "text": "€1,933.39"
+      },
+      "invested": {
+        "amount": "1920",
+        "text": "€1,920.00"
+      },
+      "growth": {
+        "amount": "13.39",
+        "text": "€13.39"
+      }
+    },
+    {
+      "date": "6 Feb 2024",
+      "value": {
+        "amount": "1924.57",
+        "text": "€1,924.57"
+      },
+      "invested": {
+        "amount": "1920",
+        "text": "€1,920.00"
+      },
+      "growth": {
+        "amount": "4.57",
+        "text": "€4.57"
+      }
+    },
+    {
+      "date": "9 Feb 2024",
+      "value": {
+        "amount": "1914.93",
+        "text": "€1,914.93"
+      },
+      "invested": {
+        "amount": "1920",
+        "text": "€1,920.00"
+      },
+      "growth": {
+        "amount": "-5.07",
+        "text": "-€5.07"
+      }
+    },
+    {
+      "date": "12 Feb 2024",
+      "value": {
+        "amount": "1910.11",
+        "text": "€1,910.11"
+      },
+      "invested": {
+        "amount": "1920",
+        "text": "€1,920.00"
+      },
+      "growth": {
+        "amount": "-9.89",
+        "text": "-€9.89"
+      }
+    },
+    {
+      "date": "15 Feb 2024",
+      "value": {
+        "amount": "1910.59",
+        "text": "€1,910.59"
+      },
+      "invested": {
+        "amount": "1920",
+        "text": "€1,920.00"
+      },
+      "growth": {
+        "amount": "-9.41",
+        "text": "-€9.41"
+      }
+    },
+    {
+      "date": "17 Feb 2024",
+      "value": {
+        "amount": "1911.36",
+        "text": "€1,911.36"
+      },
+      "invested": {
+        "amount": "1920",
+        "text": "€1,920.00"
+      },
+      "growth": {
+        "amount": "-8.64",
+        "text": "-€8.64"
+      }
+    },
+    {
+      "date": "20 Feb 2024",
+      "value": {
+        "amount": "1912.06",
+        "text": "€1,912.06"
+      },
+      "invested": {
+        "amount": "1920",
+        "text": "€1,920.00"
+      },
+      "growth": {
+        "amount": "-7.94",
+        "text": "-€7.94"
+      }
+    },
+    {
+      "date": "23 Feb 2024",
+      "value": {
+        "amount": "1906.32",
+        "text": "€1,906.32"
+      },
+      "invested": {
+        "amount": "1920",
+        "text": "€1,920.00"
+      },
+      "growth": {
+        "amount": "-13.68",
+        "text": "-€13.68"
+      }
+    },
+    {
+      "date": "25 Feb 2024",
+      "value": {
+        "amount": "1906.32",
+        "text": "€1,906.32"
+      },
+      "invested": {
+        "amount": "1920",
+        "text": "€1,920.00"
+      },
+      "growth": {
+        "amount": "-13.68",
+        "text": "-€13.68"
+      }
+    },
+    {
+      "date": "28 Feb 2024",
+      "value": {
+        "amount": "1885.04",
+        "text": "€1,885.04"
+      },
+      "invested": {
+        "amount": "1920",
+        "text": "€1,920.00"
+      },
+      "growth": {
+        "amount": "-34.96",
+        "text": "-€34.96"
+      }
+    },
+    {
+      "date": "2 Mar 2024",
+      "value": {
+        "amount": "2386.43",
+        "text": "€2,386.43"
+      },
+      "invested": {
+        "amount": "2430",
+        "text": "€2,430.00"
+      },
+      "growth": {
+        "amount": "-43.57",
+        "text": "-€43.57"
+      }
+    },
+    {
+      "date": "5 Mar 2024",
+      "value": {
+        "amount": "2375.54",
+        "text": "€2,375.54"
+      },
+      "invested": {
+        "amount": "2430",
+        "text": "€2,430.00"
+      },
+      "growth": {
+        "amount": "-54.46",
+        "text": "-€54.46"
+      }
+    },
+    {
+      "date": "7 Mar 2024",
+      "value": {
+        "amount": "2377.1",
+        "text": "€2,377.10"
+      },
+      "invested": {
+        "amount": "2430",
+        "text": "€2,430.00"
+      },
+      "growth": {
+        "amount": "-52.9",
+        "text": "-€52.90"
+      }
+    },
+    {
+      "date": "10 Mar 2024",
+      "value": {
+        "amount": "2379.35",
+        "text": "€2,379.35"
+      },
+      "invested": {
+        "amount": "2430",
+        "text": "€2,430.00"
+      },
+      "growth": {
+        "amount": "-50.65",
+        "text": "-€50.65"
+      }
+    },
+    {
+      "date": "13 Mar 2024",
+      "value": {
+        "amount": "2394.63",
+        "text": "€2,394.63"
+      },
+      "invested": {
+        "amount": "2430",
+        "text": "€2,430.00"
+      },
+      "growth": {
+        "amount": "-35.37",
+        "text": "-€35.37"
+      }
+    },
+    {
+      "date": "15 Mar 2024",
+      "value": {
+        "amount": "2402.12",
+        "text": "€2,402.12"
+      },
+      "invested": {
+        "amount": "2430",
+        "text": "€2,430.00"
+      },
+      "growth": {
+        "amount": "-27.88",
+        "text": "-€27.88"
+      }
+    },
+    {
+      "date": "18 Mar 2024",
+      "value": {
+        "amount": "2395.5",
+        "text": "€2,395.50"
+      },
+      "invested": {
+        "amount": "2430",
+        "text": "€2,430.00"
+      },
+      "growth": {
+        "amount": "-34.5",
+        "text": "-€34.50"
+      }
+    },
+    {
+      "date": "21 Mar 2024",
+      "value": {
+        "amount": "2382.24",
+        "text": "€2,382.24"
+      },
+      "invested": {
+        "amount": "2430",
+        "text": "€2,430.00"
+      },
+      "growth": {
+        "amount": "-47.76",
+        "text": "-€47.76"
+      }
+    },
+    {
+      "date": "23 Mar 2024",
+      "value": {
+        "amount": "2377.68",
+        "text": "€2,377.68"
+      },
+      "invested": {
+        "amount": "2430",
+        "text": "€2,430.00"
+      },
+      "growth": {
+        "amount": "-52.32",
+        "text": "-€52.32"
+      }
+    },
+    {
+      "date": "26 Mar 2024",
+      "value": {
+        "amount": "2369.86",
+        "text": "€2,369.86"
+      },
+      "invested": {
+        "amount": "2430",
+        "text": "€2,430.00"
+      },
+      "growth": {
+        "amount": "-60.14",
+        "text": "-€60.14"
+      }
+    },
+    {
+      "date": "29 Mar 2024",
+      "value": {
+        "amount": "2380.18",
+        "text": "€2,380.18"
+      },
+      "invested": {
+        "amount": "2430",
+        "text": "€2,430.00"
+      },
+      "growth": {
+        "amount": "-49.82",
+        "text": "-€49.82"
+      }
+    },
+    {
+      "date": "1 Apr 2024",
+      "value": {
+        "amount": "3812.59",
+        "text": "€3,812.59"
+      },
+      "invested": {
+        "amount": "3840",
+        "text": "€3,840.00"
+      },
+      "growth": {
+        "amount": "-27.41",
+        "text": "-€27.41"
+      }
+    },
+    {
+      "date": "3 Apr 2024",
+      "value": {
+        "amount": "3829.18",
+        "text": "€3,829.18"
+      },
+      "invested": {
+        "amount": "3840",
+        "text": "€3,840.00"
+      },
+      "growth": {
+        "amount": "-10.82",
+        "text": "-€10.82"
+      }
+    },
+    {
+      "date": "6 Apr 2024",
+      "value": {
+        "amount": "3841.03",
+        "text": "€3,841.03"
+      },
+      "invested": {
+        "amount": "3840",
+        "text": "€3,840.00"
+      },
+      "growth": {
+        "amount": "1.03",
+        "text": "€1.03"
+      }
+    },
+    {
+      "date": "9 Apr 2024",
+      "value": {
+        "amount": "3851.68",
+        "text": "€3,851.68"
+      },
+      "invested": {
+        "amount": "3840",
+        "text": "€3,840.00"
+      },
+      "growth": {
+        "amount": "11.68",
+        "text": "€11.68"
+      }
+    },
+    {
+      "date": "11 Apr 2024",
+      "value": {
+        "amount": "3844.93",
+        "text": "€3,844.93"
+      },
+      "invested": {
+        "amount": "3840",
+        "text": "€3,840.00"
+      },
+      "growth": {
+        "amount": "4.93",
+        "text": "€4.93"
+      }
+    },
+    {
+      "date": "14 Apr 2024",
+      "value": {
+        "amount": "3839.37",
+        "text": "€3,839.37"
+      },
+      "invested": {
+        "amount": "3840",
+        "text": "€3,840.00"
+      },
+      "growth": {
+        "amount": "-0.63",
+        "text": "-€0.63"
+      }
+    },
+    {
+      "date": "17 Apr 2024",
+      "value": {
+        "amount": "3816.02",
+        "text": "€3,816.02"
+      },
+      "invested": {
+        "amount": "3840",
+        "text": "€3,840.00"
+      },
+      "growth": {
+        "amount": "-23.98",
+        "text": "-€23.98"
+      }
+    },
+    {
+      "date": "20 Apr 2024",
+      "value": {
+        "amount": "3818.47",
+        "text": "€3,818.47"
+      },
+      "invested": {
+        "amount": "3840",
+        "text": "€3,840.00"
+      },
+      "growth": {
+        "amount": "-21.53",
+        "text": "-€21.53"
+      }
+    },
+    {
+      "date": "22 Apr 2024",
+      "value": {
+        "amount": "3840.42",
+        "text": "€3,840.42"
+      },
+      "invested": {
+        "amount": "3840",
+        "text": "€3,840.00"
+      },
+      "growth": {
+        "amount": "0.42",
+        "text": "€0.42"
+      }
+    },
+    {
+      "date": "25 Apr 2024",
+      "value": {
+        "amount": "3877.09",
+        "text": "€3,877.09"
+      },
+      "invested": {
+        "amount": "3840",
+        "text": "€3,840.00"
+      },
+      "growth": {
+        "amount": "37.09",
+        "text": "€37.09"
+      }
+    },
+    {
+      "date": "28 Apr 2024",
+      "value": {
+        "amount": "3889.9",
+        "text": "€3,889.90"
+      },
+      "invested": {
+        "amount": "3840",
+        "text": "€3,840.00"
+      },
+      "growth": {
+        "amount": "49.9",
+        "text": "€49.90"
+      }
+    },
+    {
+      "date": "30 Apr 2024",
+      "value": {
+        "amount": "3926.38",
+        "text": "€3,926.38"
+      },
+      "invested": {
+        "amount": "3840",
+        "text": "€3,840.00"
+      },
+      "growth": {
+        "amount": "86.38",
+        "text": "€86.38"
+      }
+    },
+    {
+      "date": "3 May 2024",
+      "value": {
+        "amount": "4436.75",
+        "text": "€4,436.75"
+      },
+      "invested": {
+        "amount": "4350",
+        "text": "€4,350.00"
+      },
+      "growth": {
+        "amount": "86.75",
+        "text": "€86.75"
+      }
+    },
+    {
+      "date": "6 May 2024",
+      "value": {
+        "amount": "4412.83",
+        "text": "€4,412.83"
+      },
+      "invested": {
+        "amount": "4350",
+        "text": "€4,350.00"
+      },
+      "growth": {
+        "amount": "62.83",
+        "text": "€62.83"
+      }
+    },
+    {
+      "date": "9 May 2024",
+      "value": {
+        "amount": "4375.92",
+        "text": "€4,375.92"
+      },
+      "invested": {
+        "amount": "4350",
+        "text": "€4,350.00"
+      },
+      "growth": {
+        "amount": "25.92",
+        "text": "€25.92"
+      }
+    },
+    {
+      "date": "11 May 2024",
+      "value": {
+        "amount": "4364.87",
+        "text": "€4,364.87"
+      },
+      "invested": {
+        "amount": "4350",
+        "text": "€4,350.00"
+      },
+      "growth": {
+        "amount": "14.87",
+        "text": "€14.87"
+      }
+    },
+    {
+      "date": "14 May 2024",
+      "value": {
+        "amount": "4342.64",
+        "text": "€4,342.64"
+      },
+      "invested": {
+        "amount": "4350",
+        "text": "€4,350.00"
+      },
+      "growth": {
+        "amount": "-7.36",
+        "text": "-€7.36"
+      }
+    },
+    {
+      "date": "17 May 2024",
+      "value": {
+        "amount": "4352.83",
+        "text": "€4,352.83"
+      },
+      "invested": {
+        "amount": "4350",
+        "text": "€4,350.00"
+      },
+      "growth": {
+        "amount": "2.83",
+        "text": "€2.83"
+      }
+    },
+    {
+      "date": "19 May 2024",
+      "value": {
+        "amount": "4352.83",
+        "text": "€4,352.83"
+      },
+      "invested": {
+        "amount": "4350",
+        "text": "€4,350.00"
+      },
+      "growth": {
+        "amount": "2.83",
+        "text": "€2.83"
+      }
+    },
+    {
+      "date": "22 May 2024",
+      "value": {
+        "amount": "4386.74",
+        "text": "€4,386.74"
+      },
+      "invested": {
+        "amount": "4350",
+        "text": "€4,350.00"
+      },
+      "growth": {
+        "amount": "36.74",
+        "text": "€36.74"
+      }
+    },
+    {
+      "date": "25 May 2024",
+      "value": {
+        "amount": "4392.17",
+        "text": "€4,392.17"
+      },
+      "invested": {
+        "amount": "4350",
+        "text": "€4,350.00"
+      },
+      "growth": {
+        "amount": "42.17",
+        "text": "€42.17"
+      }
+    },
+    {
+      "date": "28 May 2024",
+      "value": {
+        "amount": "4375.89",
+        "text": "€4,375.89"
+      },
+      "invested": {
+        "amount": "4350",
+        "text": "€4,350.00"
+      },
+      "growth": {
+        "amount": "25.89",
+        "text": "€25.89"
+      }
+    },
+    {
+      "date": "30 May 2024",
+      "value": {
+        "amount": "4357.98",
+        "text": "€4,357.98"
+      },
+      "invested": {
+        "amount": "4350",
+        "text": "€4,350.00"
+      },
+      "growth": {
+        "amount": "7.98",
+        "text": "€7.98"
+      }
+    },
+    {
+      "date": "2 Jun 2024",
+      "value": {
+        "amount": "4348.48",
+        "text": "€4,348.48"
+      },
+      "invested": {
+        "amount": "4350",
+        "text": "€4,350.00"
+      },
+      "growth": {
+        "amount": "-1.52",
+        "text": "-€1.52"
+      }
+    },
+    {
+      "date": "5 Jun 2024",
+      "value": {
+        "amount": "4823.95",
+        "text": "€4,823.95"
+      },
+      "invested": {
+        "amount": "4860",
+        "text": "€4,860.00"
+      },
+      "growth": {
+        "amount": "-36.05",
+        "text": "-€36.05"
+      }
+    },
+    {
+      "date": "7 Jun 2024",
+      "value": {
+        "amount": "4823.31",
+        "text": "€4,823.31"
+      },
+      "invested": {
+        "amount": "4860",
+        "text": "€4,860.00"
+      },
+      "growth": {
+        "amount": "-36.69",
+        "text": "-€36.69"
+      }
+    },
+    {
+      "date": "10 Jun 2024",
+      "value": {
+        "amount": "4836.39",
+        "text": "€4,836.39"
+      },
+      "invested": {
+        "amount": "4860",
+        "text": "€4,860.00"
+      },
+      "growth": {
+        "amount": "-23.61",
+        "text": "-€23.61"
+      }
+    },
+    {
+      "date": "13 Jun 2024",
+      "value": {
+        "amount": "4852.41",
+        "text": "€4,852.41"
+      },
+      "invested": {
+        "amount": "4860",
+        "text": "€4,860.00"
+      },
+      "growth": {
+        "amount": "-7.59",
+        "text": "-€7.59"
+      }
+    },
+    {
+      "date": "15 Jun 2024",
+      "value": {
+        "amount": "4855.31",
+        "text": "€4,855.31"
+      },
+      "invested": {
+        "amount": "4860",
+        "text": "€4,860.00"
+      },
+      "growth": {
+        "amount": "-4.69",
+        "text": "-€4.69"
+      }
+    },
+    {
+      "date": "18 Jun 2024",
+      "value": {
+        "amount": "4859.71",
+        "text": "€4,859.71"
+      },
+      "invested": {
+        "amount": "4860",
+        "text": "€4,860.00"
+      },
+      "growth": {
+        "amount": "-0.29",
+        "text": "-€0.29"
+      }
+    },
+    {
+      "date": "21 Jun 2024",
+      "value": {
+        "amount": "4838.47",
+        "text": "€4,838.47"
+      },
+      "invested": {
+        "amount": "4860",
+        "text": "€4,860.00"
+      },
+      "growth": {
+        "amount": "-21.53",
+        "text": "-€21.53"
+      }
+    },
+    {
+      "date": "24 Jun 2024",
+      "value": {
+        "amount": "4819.97",
+        "text": "€4,819.97"
+      },
+      "invested": {
+        "amount": "4860",
+        "text": "€4,860.00"
+      },
+      "growth": {
+        "amount": "-40.03",
+        "text": "-€40.03"
+      }
+    },
+    {
+      "date": "26 Jun 2024",
+      "value": {
+        "amount": "4817.87",
+        "text": "€4,817.87"
+      },
+      "invested": {
+        "amount": "4860",
+        "text": "€4,860.00"
+      },
+      "growth": {
+        "amount": "-42.13",
+        "text": "-€42.13"
+      }
+    },
+    {
+      "date": "29 Jun 2024",
+      "value": {
+        "amount": "4827.89",
+        "text": "€4,827.89"
+      },
+      "invested": {
+        "amount": "4860",
+        "text": "€4,860.00"
+      },
+      "growth": {
+        "amount": "-32.11",
+        "text": "-€32.11"
+      }
+    },
+    {
+      "date": "2 Jul 2024",
+      "value": {
+        "amount": "6287.55",
+        "text": "€6,287.55"
+      },
+      "invested": {
+        "amount": "6270",
+        "text": "€6,270.00"
+      },
+      "growth": {
+        "amount": "17.55",
+        "text": "€17.55"
+      }
+    },
+    {
+      "date": "4 Jul 2024",
+      "value": {
+        "amount": "6317.23",
+        "text": "€6,317.23"
+      },
+      "invested": {
+        "amount": "6270",
+        "text": "€6,270.00"
+      },
+      "growth": {
+        "amount": "47.23",
+        "text": "€47.23"
+      }
+    },
+    {
+      "date": "7 Jul 2024",
+      "value": {
+        "amount": "6328.99",
+        "text": "€6,328.99"
+      },
+      "invested": {
+        "amount": "6270",
+        "text": "€6,270.00"
+      },
+      "growth": {
+        "amount": "58.99",
+        "text": "€58.99"
+      }
+    },
+    {
+      "date": "10 Jul 2024",
+      "value": {
+        "amount": "6365.98",
+        "text": "€6,365.98"
+      },
+      "invested": {
+        "amount": "6270",
+        "text": "€6,270.00"
+      },
+      "growth": {
+        "amount": "95.98",
+        "text": "€95.98"
+      }
+    },
+    {
+      "date": "13 Jul 2024",
+      "value": {
+        "amount": "6358.3",
+        "text": "€6,358.30"
+      },
+      "invested": {
+        "amount": "6270",
+        "text": "€6,270.00"
+      },
+      "growth": {
+        "amount": "88.3",
+        "text": "€88.30"
+      }
+    },
+    {
+      "date": "15 Jul 2024",
+      "value": {
+        "amount": "6334.84",
+        "text": "€6,334.84"
+      },
+      "invested": {
+        "amount": "6270",
+        "text": "€6,270.00"
+      },
+      "growth": {
+        "amount": "64.84",
+        "text": "€64.84"
+      }
+    },
+    {
+      "date": "18 Jul 2024",
+      "value": {
+        "amount": "6320.2",
+        "text": "€6,320.20"
+      },
+      "invested": {
+        "amount": "6270",
+        "text": "€6,270.00"
+      },
+      "growth": {
+        "amount": "50.2",
+        "text": "€50.20"
+      }
+    },
+    {
+      "date": "21 Jul 2024",
+      "value": {
+        "amount": "6321.25",
+        "text": "€6,321.25"
+      },
+      "invested": {
+        "amount": "6270",
+        "text": "€6,270.00"
+      },
+      "growth": {
+        "amount": "51.25",
+        "text": "€51.25"
+      }
+    },
+    {
+      "date": "23 Jul 2024",
+      "value": {
+        "amount": "6361.72",
+        "text": "€6,361.72"
+      },
+      "invested": {
+        "amount": "6270",
+        "text": "€6,270.00"
+      },
+      "growth": {
+        "amount": "91.72",
+        "text": "€91.72"
+      }
+    },
+    {
+      "date": "26 Jul 2024",
+      "value": {
+        "amount": "6417.04",
+        "text": "€6,417.04"
+      },
+      "invested": {
+        "amount": "6270",
+        "text": "€6,270.00"
+      },
+      "growth": {
+        "amount": "147.04",
+        "text": "€147.04"
+      }
+    },
+    {
+      "date": "29 Jul 2024",
+      "value": {
+        "amount": "6464.92",
+        "text": "€6,464.92"
+      },
+      "invested": {
+        "amount": "6270",
+        "text": "€6,270.00"
+      },
+      "growth": {
+        "amount": "194.92",
+        "text": "€194.92"
+      }
+    },
+    {
+      "date": "1 Aug 2024",
+      "value": {
+        "amount": "6991.18",
+        "text": "€6,991.18"
+      },
+      "invested": {
+        "amount": "6780",
+        "text": "€6,780.00"
+      },
+      "growth": {
+        "amount": "211.18",
+        "text": "€211.18"
+      }
+    },
+    {
+      "date": "3 Aug 2024",
+      "value": {
+        "amount": "6988.12",
+        "text": "€6,988.12"
+      },
+      "invested": {
+        "amount": "6780",
+        "text": "€6,780.00"
+      },
+      "growth": {
+        "amount": "208.12",
+        "text": "€208.12"
+      }
+    },
+    {
+      "date": "6 Aug 2024",
+      "value": {
+        "amount": "6934.49",
+        "text": "€6,934.49"
+      },
+      "invested": {
+        "amount": "6780",
+        "text": "€6,780.00"
+      },
+      "growth": {
+        "amount": "154.49",
+        "text": "€154.49"
+      }
+    },
+    {
+      "date": "9 Aug 2024",
+      "value": {
+        "amount": "6881.49",
+        "text": "€6,881.49"
+      },
+      "invested": {
+        "amount": "6780",
+        "text": "€6,780.00"
+      },
+      "growth": {
+        "amount": "101.49",
+        "text": "€101.49"
+      }
+    },
+    {
+      "date": "11 Aug 2024",
+      "value": {
+        "amount": "6881.49",
+        "text": "€6,881.49"
+      },
+      "invested": {
+        "amount": "6780",
+        "text": "€6,780.00"
+      },
+      "growth": {
+        "amount": "101.49",
+        "text": "€101.49"
+      }
+    },
+    {
+      "date": "14 Aug 2024",
+      "value": {
+        "amount": "6857.89",
+        "text": "€6,857.89"
+      },
+      "invested": {
+        "amount": "6780",
+        "text": "€6,780.00"
+      },
+      "growth": {
+        "amount": "77.89",
+        "text": "€77.89"
+      }
+    },
+    {
+      "date": "17 Aug 2024",
+      "value": {
+        "amount": "6879.04",
+        "text": "€6,879.04"
+      },
+      "invested": {
+        "amount": "6780",
+        "text": "€6,780.00"
+      },
+      "growth": {
+        "amount": "99.04",
+        "text": "€99.04"
+      }
+    },
+    {
+      "date": "19 Aug 2024",
+      "value": {
+        "amount": "6924.67",
+        "text": "€6,924.67"
+      },
+      "invested": {
+        "amount": "6780",
+        "text": "€6,780.00"
+      },
+      "growth": {
+        "amount": "144.67",
+        "text": "€144.67"
+      }
+    },
+    {
+      "date": "22 Aug 2024",
+      "value": {
+        "amount": "6958.39",
+        "text": "€6,958.39"
+      },
+      "invested": {
+        "amount": "6780",
+        "text": "€6,780.00"
+      },
+      "growth": {
+        "amount": "178.39",
+        "text": "€178.39"
+      }
+    },
+    {
+      "date": "25 Aug 2024",
+      "value": {
+        "amount": "6961.49",
+        "text": "€6,961.49"
+      },
+      "invested": {
+        "amount": "6780",
+        "text": "€6,780.00"
+      },
+      "growth": {
+        "amount": "181.49",
+        "text": "€181.49"
+      }
+    },
+    {
+      "date": "28 Aug 2024",
+      "value": {
+        "amount": "6900.74",
+        "text": "€6,900.74"
+      },
+      "invested": {
+        "amount": "6780",
+        "text": "€6,780.00"
+      },
+      "growth": {
+        "amount": "120.74",
+        "text": "€120.74"
+      }
+    },
+    {
+      "date": "30 Aug 2024",
+      "value": {
+        "amount": "6851.6",
+        "text": "€6,851.60"
+      },
+      "invested": {
+        "amount": "6780",
+        "text": "€6,780.00"
+      },
+      "growth": {
+        "amount": "71.6",
+        "text": "€71.60"
+      }
+    },
+    {
+      "date": "2 Sept 2024",
+      "value": {
+        "amount": "7289.87",
+        "text": "€7,289.87"
+      },
+      "invested": {
+        "amount": "7290",
+        "text": "€7,290.00"
+      },
+      "growth": {
+        "amount": "-0.13",
+        "text": "-€0.13"
+      }
+    },
+    {
+      "date": "5 Sept 2024",
+      "value": {
+        "amount": "7245.43",
+        "text": "€7,245.43"
+      },
+      "invested": {
+        "amount": "7290",
+        "text": "€7,290.00"
+      },
+      "growth": {
+        "amount": "-44.57",
+        "text": "-€44.57"
+      }
+    },
+    {
+      "date": "7 Sept 2024",
+      "value": {
+        "amount": "7240.81",
+        "text": "€7,240.81"
+      },
+      "invested": {
+        "amount": "7290",
+        "text": "€7,290.00"
+      },
+      "growth": {
+        "amount": "-49.19",
+        "text": "-€49.19"
+      }
+    },
+    {
+      "date": "10 Sept 2024",
+      "value": {
+        "amount": "7267.33",
+        "text": "€7,267.33"
+      },
+      "invested": {
+        "amount": "7290",
+        "text": "€7,290.00"
+      },
+      "growth": {
+        "amount": "-22.67",
+        "text": "-€22.67"
+      }
+    },
+    {
+      "date": "13 Sept 2024",
+      "value": {
+        "amount": "7309.87",
+        "text": "€7,309.87"
+      },
+      "invested": {
+        "amount": "7290",
+        "text": "€7,290.00"
+      },
+      "growth": {
+        "amount": "19.87",
+        "text": "€19.87"
+      }
+    },
+    {
+      "date": "16 Sept 2024",
+      "value": {
+        "amount": "7354.51",
+        "text": "€7,354.51"
+      },
+      "invested": {
+        "amount": "7290",
+        "text": "€7,290.00"
+      },
+      "growth": {
+        "amount": "64.51",
+        "text": "€64.51"
+      }
+    },
+    {
+      "date": "18 Sept 2024",
+      "value": {
+        "amount": "7354.84",
+        "text": "€7,354.84"
+      },
+      "invested": {
+        "amount": "7290",
+        "text": "€7,290.00"
+      },
+      "growth": {
+        "amount": "64.84",
+        "text": "€64.84"
+      }
+    },
+    {
+      "date": "21 Sept 2024",
+      "value": {
+        "amount": "7341.25",
+        "text": "€7,341.25"
+      },
+      "invested": {
+        "amount": "7290",
+        "text": "€7,290.00"
+      },
+      "growth": {
+        "amount": "51.25",
+        "text": "€51.25"
+      }
+    },
+    {
+      "date": "24 Sept 2024",
+      "value": {
+        "amount": "7298.77",
+        "text": "€7,298.77"
+      },
+      "invested": {
+        "amount": "7290",
+        "text": "€7,290.00"
+      },
+      "growth": {
+        "amount": "8.77",
+        "text": "€8.77"
+      }
+    },
+    {
+      "date": "26 Sept 2024",
+      "value": {
+        "amount": "7285.16",
+        "text": "€7,285.16"
+      },
+      "invested": {
+        "amount": "7290",
+        "text": "€7,290.00"
+      },
+      "growth": {
+        "amount": "-4.84",
+        "text": "-€4.84"
+      }
+    },
+    {
+      "date": "29 Sept 2024",
+      "value": {
+        "amount": "7283.7",
+        "text": "€7,283.70"
+      },
+      "invested": {
+        "amount": "7290",
+        "text": "€7,290.00"
+      },
+      "growth": {
+        "amount": "-6.3",
+        "text": "-€6.30"
+      }
+    },
+    {
+      "date": "2 Oct 2024",
+      "value": {
+        "amount": "8738.89",
+        "text": "€8,738.89"
+      },
+      "invested": {
+        "amount": "8700",
+        "text": "€8,700.00"
+      },
+      "growth": {
+        "amount": "38.89",
+        "text": "€38.89"
+      }
+    },
+    {
+      "date": "5 Oct 2024",
+      "value": {
+        "amount": "8772.39",
+        "text": "€8,772.39"
+      },
+      "invested": {
+        "amount": "8700",
+        "text": "€8,700.00"
+      },
+      "growth": {
+        "amount": "72.39",
+        "text": "€72.39"
+      }
+    },
+    {
+      "date": "7 Oct 2024",
+      "value": {
+        "amount": "8813.97",
+        "text": "€8,813.97"
+      },
+      "invested": {
+        "amount": "8700",
+        "text": "€8,700.00"
+      },
+      "growth": {
+        "amount": "113.97",
+        "text": "€113.97"
+      }
+    },
+    {
+      "date": "10 Oct 2024",
+      "value": {
+        "amount": "8834.25",
+        "text": "€8,834.25"
+      },
+      "invested": {
+        "amount": "8700",
+        "text": "€8,700.00"
+      },
+      "growth": {
+        "amount": "134.25",
+        "text": "€134.25"
+      }
+    },
+    {
+      "date": "13 Oct 2024",
+      "value": {
+        "amount": "8834.61",
+        "text": "€8,834.61"
+      },
+      "invested": {
+        "amount": "8700",
+        "text": "€8,700.00"
+      },
+      "growth": {
+        "amount": "134.61",
+        "text": "€134.61"
+      }
+    },
+    {
+      "date": "15 Oct 2024",
+      "value": {
+        "amount": "8819.71",
+        "text": "€8,819.71"
+      },
+      "invested": {
+        "amount": "8700",
+        "text": "€8,700.00"
+      },
+      "growth": {
+        "amount": "119.71",
+        "text": "€119.71"
+      }
+    },
+    {
+      "date": "18 Oct 2024",
+      "value": {
+        "amount": "8821.59",
+        "text": "€8,821.59"
+      },
+      "invested": {
+        "amount": "8700",
+        "text": "€8,700.00"
+      },
+      "growth": {
+        "amount": "121.59",
+        "text": "€121.59"
+      }
+    },
+    {
+      "date": "21 Oct 2024",
+      "value": {
+        "amount": "8860.11",
+        "text": "€8,860.11"
+      },
+      "invested": {
+        "amount": "8700",
+        "text": "€8,700.00"
+      },
+      "growth": {
+        "amount": "160.11",
+        "text": "€160.11"
+      }
+    },
+    {
+      "date": "24 Oct 2024",
+      "value": {
+        "amount": "8932.37",
+        "text": "€8,932.37"
+      },
+      "invested": {
+        "amount": "8700",
+        "text": "€8,700.00"
+      },
+      "growth": {
+        "amount": "232.37",
+        "text": "€232.37"
+      }
+    },
+    {
+      "date": "26 Oct 2024",
+      "value": {
+        "amount": "8960.69",
+        "text": "€8,960.69"
+      },
+      "invested": {
+        "amount": "8700",
+        "text": "€8,700.00"
+      },
+      "growth": {
+        "amount": "260.69",
+        "text": "€260.69"
+      }
+    },
+    {
+      "date": "29 Oct 2024",
+      "value": {
+        "amount": "9054.69",
+        "text": "€9,054.69"
+      },
+      "invested": {
+        "amount": "8700",
+        "text": "€8,700.00"
+      },
+      "growth": {
+        "amount": "354.69",
+        "text": "€354.69"
+      }
+    },
+    {
+      "date": "1 Nov 2024",
+      "value": {
+        "amount": "9584.57",
+        "text": "€9,584.57"
+      },
+      "invested": {
+        "amount": "9210",
+        "text": "€9,210.00"
+      },
+      "growth": {
+        "amount": "374.57",
+        "text": "€374.57"
+      }
+    },
+    {
+      "date": "3 Nov 2024",
+      "value": {
+        "amount": "9584.57",
+        "text": "€9,584.57"
+      },
+      "invested": {
+        "amount": "9210",
+        "text": "€9,210.00"
+      },
+      "growth": {
+        "amount": "374.57",
+        "text": "€374.57"
+      }
+    },
+    {
+      "date": "6 Nov 2024",
+      "value": {
+        "amount": "9508.1",
+        "text": "€9,508.10"
+      },
+      "invested": {
+        "amount": "9210",
+        "text": "€9,210.00"
+      },
+      "growth": {
+        "amount": "298.1",
+        "text": "€298.10"
+      }
+    },
+    {
+      "date": "9 Nov 2024",
+      "value": {
+        "amount": "9463.47",
+        "text": "€9,463.47"
+      },
+      "invested": {
+        "amount": "9210",
+        "text": "€9,210.00"
+      },
+      "growth": {
+        "amount": "253.47",
+        "text": "€253.47"
+      }
+    },
+    {
+      "date": "11 Nov 2024",
+      "value": {
+        "amount": "9419.41",
+        "text": "€9,419.41"
+      },
+      "invested": {
+        "amount": "9210",
+        "text": "€9,210.00"
+      },
+      "growth": {
+        "amount": "209.41",
+        "text": "€209.41"
+      }
+    },
+    {
+      "date": "14 Nov 2024",
+      "value": {
+        "amount": "9425.75",
+        "text": "€9,425.75"
+      },
+      "invested": {
+        "amount": "9210",
+        "text": "€9,210.00"
+      },
+      "growth": {
+        "amount": "215.75",
+        "text": "€215.75"
+      }
+    },
+    {
+      "date": "17 Nov 2024",
+      "value": {
+        "amount": "9438.25",
+        "text": "€9,438.25"
+      },
+      "invested": {
+        "amount": "9210",
+        "text": "€9,210.00"
+      },
+      "growth": {
+        "amount": "228.25",
+        "text": "€228.25"
+      }
+    },
+    {
+      "date": "20 Nov 2024",
+      "value": {
+        "amount": "9527.54",
+        "text": "€9,527.54"
+      },
+      "invested": {
+        "amount": "9210",
+        "text": "€9,210.00"
+      },
+      "growth": {
+        "amount": "317.54",
+        "text": "€317.54"
+      }
+    },
+    {
+      "date": "22 Nov 2024",
+      "value": {
+        "amount": "9544.09",
+        "text": "€9,544.09"
+      },
+      "invested": {
+        "amount": "9210",
+        "text": "€9,210.00"
+      },
+      "growth": {
+        "amount": "334.09",
+        "text": "€334.09"
+      }
+    },
+    {
+      "date": "25 Nov 2024",
+      "value": {
+        "amount": "9517.88",
+        "text": "€9,517.88"
+      },
+      "invested": {
+        "amount": "9210",
+        "text": "€9,210.00"
+      },
+      "growth": {
+        "amount": "307.88",
+        "text": "€307.88"
+      }
+    },
+    {
+      "date": "28 Nov 2024",
+      "value": {
+        "amount": "9431.43",
+        "text": "€9,431.43"
+      },
+      "invested": {
+        "amount": "9210",
+        "text": "€9,210.00"
+      },
+      "growth": {
+        "amount": "221.43",
+        "text": "€221.43"
+      }
+    },
+    {
+      "date": "30 Nov 2024",
+      "value": {
+        "amount": "9395.03",
+        "text": "€9,395.03"
+      },
+      "invested": {
+        "amount": "9210",
+        "text": "€9,210.00"
+      },
+      "growth": {
+        "amount": "185.03",
+        "text": "€185.03"
+      }
+    },
+    {
+      "date": "3 Dec 2024",
+      "value": {
+        "amount": "9763.4",
+        "text": "€9,763.40"
+      },
+      "invested": {
+        "amount": "9720",
+        "text": "€9,720.00"
+      },
+      "growth": {
+        "amount": "43.4",
+        "text": "€43.40"
+      }
+    },
+    {
+      "date": "6 Dec 2024",
+      "value": {
+        "amount": "9702.55",
+        "text": "€9,702.55"
+      },
+      "invested": {
+        "amount": "9720",
+        "text": "€9,720.00"
+      },
+      "growth": {
+        "amount": "-17.45",
+        "text": "-€17.45"
+      }
+    },
+    {
+      "date": "9 Dec 2024",
+      "value": {
+        "amount": "9701.79",
+        "text": "€9,701.79"
+      },
+      "invested": {
+        "amount": "9720",
+        "text": "€9,720.00"
+      },
+      "growth": {
+        "amount": "-18.21",
+        "text": "-€18.21"
+      }
+    },
+    {
+      "date": "11 Dec 2024",
+      "value": {
+        "amount": "9724.85",
+        "text": "€9,724.85"
+      },
+      "invested": {
+        "amount": "9720",
+        "text": "€9,720.00"
+      },
+      "growth": {
+        "amount": "4.85",
+        "text": "€4.85"
+      }
+    },
+    {
+      "date": "14 Dec 2024",
+      "value": {
+        "amount": "9750.83",
+        "text": "€9,750.83"
+      },
+      "invested": {
+        "amount": "9720",
+        "text": "€9,720.00"
+      },
+      "growth": {
+        "amount": "30.83",
+        "text": "€30.83"
+      }
+    },
+    {
+      "date": "17 Dec 2024",
+      "value": {
+        "amount": "9780.71",
+        "text": "€9,780.71"
+      },
+      "invested": {
+        "amount": "9720",
+        "text": "€9,720.00"
+      },
+      "growth": {
+        "amount": "60.71",
+        "text": "€60.71"
+      }
+    },
+    {
+      "date": "19 Dec 2024",
+      "value": {
+        "amount": "9745.63",
+        "text": "€9,745.63"
+      },
+      "invested": {
+        "amount": "9720",
+        "text": "€9,720.00"
+      },
+      "growth": {
+        "amount": "25.63",
+        "text": "€25.63"
+      }
+    },
+    {
+      "date": "22 Dec 2024",
+      "value": {
+        "amount": "9718.45",
+        "text": "€9,718.45"
+      },
+      "invested": {
+        "amount": "9720",
+        "text": "€9,720.00"
+      },
+      "growth": {
+        "amount": "-1.55",
+        "text": "-€1.55"
+      }
+    },
+    {
+      "date": "25 Dec 2024",
+      "value": {
+        "amount": "9540.63",
+        "text": "€9,540.63"
+      },
+      "invested": {
+        "amount": "9720",
+        "text": "€9,720.00"
+      },
+      "growth": {
+        "amount": "-179.37",
+        "text": "-€179.37"
+      }
+    },
+    {
+      "date": "28 Dec 2024",
+      "value": {
+        "amount": "9483.93",
+        "text": "€9,483.93"
+      },
+      "invested": {
+        "amount": "9720",
+        "text": "€9,720.00"
+      },
+      "growth": {
+        "amount": "-236.07",
+        "text": "-€236.07"
+      }
+    },
+    {
+      "date": "30 Dec 2024",
+      "value": {
+        "amount": "9446.33",
+        "text": "€9,446.33"
+      },
+      "invested": {
+        "amount": "9720",
+        "text": "€9,720.00"
+      },
+      "growth": {
+        "amount": "-273.67",
+        "text": "-€273.67"
+      }
+    },
+    {
+      "date": "2 Jan 2025",
+      "value": {
+        "amount": "10878.99",
+        "text": "€10,878.99"
+      },
+      "invested": {
+        "amount": "11130",
+        "text": "€11,130.00"
+      },
+      "growth": {
+        "amount": "-251.01",
+        "text": "-€251.01"
+      }
+    },
+    {
+      "date": "5 Jan 2025",
+      "value": {
+        "amount": "10896.53",
+        "text": "€10,896.53"
+      },
+      "invested": {
+        "amount": "11130",
+        "text": "€11,130.00"
+      },
+      "growth": {
+        "amount": "-233.47",
+        "text": "-€233.47"
+      }
+    },
+    {
+      "date": "7 Jan 2025",
+      "value": {
+        "amount": "10968.66",
+        "text": "€10,968.66"
+      },
+      "invested": {
+        "amount": "11130",
+        "text": "€11,130.00"
+      },
+      "growth": {
+        "amount": "-161.34",
+        "text": "-€161.34"
+      }
+    },
+    {
+      "date": "10 Jan 2025",
+      "value": {
+        "amount": "10992.2",
+        "text": "€10,992.20"
+      },
+      "invested": {
+        "amount": "11130",
+        "text": "€11,130.00"
+      },
+      "growth": {
+        "amount": "-137.8",
+        "text": "-€137.80"
+      }
+    },
+    {
+      "date": "13 Jan 2025",
+      "value": {
+        "amount": "10966.44",
+        "text": "€10,966.44"
+      },
+      "invested": {
+        "amount": "11130",
+        "text": "€11,130.00"
+      },
+      "growth": {
+        "amount": "-163.56",
+        "text": "-€163.56"
+      }
+    },
+    {
+      "date": "16 Jan 2025",
+      "value": {
+        "amount": "10913.03",
+        "text": "€10,913.03"
+      },
+      "invested": {
+        "amount": "11130",
+        "text": "€11,130.00"
+      },
+      "growth": {
+        "amount": "-216.97",
+        "text": "-€216.97"
+      }
+    },
+    {
+      "date": "18 Jan 2025",
+      "value": {
+        "amount": "10896.18",
+        "text": "€10,896.18"
+      },
+      "invested": {
+        "amount": "11130",
+        "text": "€11,130.00"
+      },
+      "growth": {
+        "amount": "-233.82",
+        "text": "-€233.82"
+      }
+    },
+    {
+      "date": "21 Jan 2025",
+      "value": {
+        "amount": "10861.46",
+        "text": "€10,861.46"
+      },
+      "invested": {
+        "amount": "11130",
+        "text": "€11,130.00"
+      },
+      "growth": {
+        "amount": "-268.54",
+        "text": "-€268.54"
+      }
+    },
+    {
+      "date": "24 Jan 2025",
+      "value": {
+        "amount": "10884.11",
+        "text": "€10,884.11"
+      },
+      "invested": {
+        "amount": "11130",
+        "text": "€11,130.00"
+      },
+      "growth": {
+        "amount": "-245.89",
+        "text": "-€245.89"
+      }
+    },
+    {
+      "date": "26 Jan 2025",
+      "value": {
+        "amount": "10884.11",
+        "text": "€10,884.11"
+      },
+      "invested": {
+        "amount": "11130",
+        "text": "€11,130.00"
+      },
+      "growth": {
+        "amount": "-245.89",
+        "text": "-€245.89"
+      }
+    },
+    {
+      "date": "29 Jan 2025",
+      "value": {
+        "amount": "10955.81",
+        "text": "€10,955.81"
+      },
+      "invested": {
+        "amount": "11130",
+        "text": "€11,130.00"
+      },
+      "growth": {
+        "amount": "-174.19",
+        "text": "-€174.19"
+      }
+    },
+    {
+      "date": "1 Feb 2025",
+      "value": {
+        "amount": "10966.33",
+        "text": "€10,966.33"
+      },
+      "invested": {
+        "amount": "11130",
+        "text": "€11,130.00"
+      },
+      "growth": {
+        "amount": "-163.67",
+        "text": "-€163.67"
+      }
+    },
+    {
+      "date": "3 Feb 2025",
+      "value": {
+        "amount": "11456.22",
+        "text": "€11,456.22"
+      },
+      "invested": {
+        "amount": "11640",
+        "text": "€11,640.00"
+      },
+      "growth": {
+        "amount": "-183.78",
+        "text": "-€183.78"
+      }
+    },
+    {
+      "date": "6 Feb 2025",
+      "value": {
+        "amount": "11400.8",
+        "text": "€11,400.80"
+      },
+      "invested": {
+        "amount": "11640",
+        "text": "€11,640.00"
+      },
+      "growth": {
+        "amount": "-239.2",
+        "text": "-€239.20"
+      }
+    },
+    {
+      "date": "9 Feb 2025",
+      "value": {
+        "amount": "11380.57",
+        "text": "€11,380.57"
+      },
+      "invested": {
+        "amount": "11640",
+        "text": "€11,640.00"
+      },
+      "growth": {
+        "amount": "-259.43",
+        "text": "-€259.43"
+      }
+    },
+    {
+      "date": "12 Feb 2025",
+      "value": {
+        "amount": "11339.33",
+        "text": "€11,339.33"
+      },
+      "invested": {
+        "amount": "11640",
+        "text": "€11,640.00"
+      },
+      "growth": {
+        "amount": "-300.67",
+        "text": "-€300.67"
+      }
+    },
+    {
+      "date": "14 Feb 2025",
+      "value": {
+        "amount": "11364.36",
+        "text": "€11,364.36"
+      },
+      "invested": {
+        "amount": "11640",
+        "text": "€11,640.00"
+      },
+      "growth": {
+        "amount": "-275.64",
+        "text": "-€275.64"
+      }
+    },
+    {
+      "date": "17 Feb 2025",
+      "value": {
+        "amount": "11433.49",
+        "text": "€11,433.49"
+      },
+      "invested": {
+        "amount": "11640",
+        "text": "€11,640.00"
+      },
+      "growth": {
+        "amount": "-206.51",
+        "text": "-€206.51"
+      }
+    },
+    {
+      "date": "20 Feb 2025",
+      "value": {
+        "amount": "11497.91",
+        "text": "€11,497.91"
+      },
+      "invested": {
+        "amount": "11640",
+        "text": "€11,640.00"
+      },
+      "growth": {
+        "amount": "-142.09",
+        "text": "-€142.09"
+      }
+    },
+    {
+      "date": "22 Feb 2025",
+      "value": {
+        "amount": "11509.81",
+        "text": "€11,509.81"
+      },
+      "invested": {
+        "amount": "11640",
+        "text": "€11,640.00"
+      },
+      "growth": {
+        "amount": "-130.19",
+        "text": "-€130.19"
+      }
+    },
+    {
+      "date": "25 Feb 2025",
+      "value": {
+        "amount": "11475.54",
+        "text": "€11,475.54"
+      },
+      "invested": {
+        "amount": "11640",
+        "text": "€11,640.00"
+      },
+      "growth": {
+        "amount": "-164.46",
+        "text": "-€164.46"
+      }
+    },
+    {
+      "date": "28 Feb 2025",
+      "value": {
+        "amount": "11374.47",
+        "text": "€11,374.47"
+      },
+      "invested": {
+        "amount": "11640",
+        "text": "€11,640.00"
+      },
+      "growth": {
+        "amount": "-265.53",
+        "text": "-€265.53"
+      }
+    },
+    {
+      "date": "3 Mar 2025",
+      "value": {
+        "amount": "11768.94",
+        "text": "€11,768.94"
+      },
+      "invested": {
+        "amount": "12150",
+        "text": "€12,150.00"
+      },
+      "growth": {
+        "amount": "-381.06",
+        "text": "-€381.06"
+      }
+    },
+    {
+      "date": "5 Mar 2025",
+      "value": {
+        "amount": "11712.14",
+        "text": "€11,712.14"
+      },
+      "invested": {
+        "amount": "12150",
+        "text": "€12,150.00"
+      },
+      "growth": {
+        "amount": "-437.86",
+        "text": "-€437.86"
+      }
+    },
+    {
+      "date": "8 Mar 2025",
+      "value": {
+        "amount": "11689.81",
+        "text": "€11,689.81"
+      },
+      "invested": {
+        "amount": "12150",
+        "text": "€12,150.00"
+      },
+      "growth": {
+        "amount": "-460.19",
+        "text": "-€460.19"
+      }
+    },
+    {
+      "date": "11 Mar 2025",
+      "value": {
+        "amount": "11752.25",
+        "text": "€11,752.25"
+      },
+      "invested": {
+        "amount": "12150",
+        "text": "€12,150.00"
+      },
+      "growth": {
+        "amount": "-397.75",
+        "text": "-€397.75"
+      }
+    },
+    {
+      "date": "13 Mar 2025",
+      "value": {
+        "amount": "11818.09",
+        "text": "€11,818.09"
+      },
+      "invested": {
+        "amount": "12150",
+        "text": "€12,150.00"
+      },
+      "growth": {
+        "amount": "-331.91",
+        "text": "-€331.91"
+      }
+    },
+    {
+      "date": "16 Mar 2025",
+      "value": {
+        "amount": "11852.45",
+        "text": "€11,852.45"
+      },
+      "invested": {
+        "amount": "12150",
+        "text": "€12,150.00"
+      },
+      "growth": {
+        "amount": "-297.55",
+        "text": "-€297.55"
+      }
+    },
+    {
+      "date": "19 Mar 2025",
+      "value": {
+        "amount": "11983.33",
+        "text": "€11,983.33"
+      },
+      "invested": {
+        "amount": "12150",
+        "text": "€12,150.00"
+      },
+      "growth": {
+        "amount": "-166.67",
+        "text": "-€166.67"
+      }
+    },
+    {
+      "date": "22 Mar 2025",
+      "value": {
+        "amount": "11967.36",
+        "text": "€11,967.36"
+      },
+      "invested": {
+        "amount": "12150",
+        "text": "€12,150.00"
+      },
+      "growth": {
+        "amount": "-182.64",
+        "text": "-€182.64"
+      }
+    },
+    {
+      "date": "24 Mar 2025",
+      "value": {
+        "amount": "11894.55",
+        "text": "€11,894.55"
+      },
+      "invested": {
+        "amount": "12150",
+        "text": "€12,150.00"
+      },
+      "growth": {
+        "amount": "-255.45",
+        "text": "-€255.45"
+      }
+    },
+    {
+      "date": "27 Mar 2025",
+      "value": {
+        "amount": "11809.93",
+        "text": "€11,809.93"
+      },
+      "invested": {
+        "amount": "12150",
+        "text": "€12,150.00"
+      },
+      "growth": {
+        "amount": "-340.07",
+        "text": "-€340.07"
+      }
+    },
+    {
+      "date": "30 Mar 2025",
+      "value": {
+        "amount": "11790.57",
+        "text": "€11,790.57"
+      },
+      "invested": {
+        "amount": "12150",
+        "text": "€12,150.00"
+      },
+      "growth": {
+        "amount": "-359.43",
+        "text": "-€359.43"
+      }
+    },
+    {
+      "date": "1 Apr 2025",
+      "value": {
+        "amount": "13204.7",
+        "text": "€13,204.70"
+      },
+      "invested": {
+        "amount": "13560",
+        "text": "€13,560.00"
+      },
+      "growth": {
+        "amount": "-355.3",
+        "text": "-€355.30"
+      }
+    },
+    {
+      "date": "4 Apr 2025",
+      "value": {
+        "amount": "13298.16",
+        "text": "€13,298.16"
+      },
+      "invested": {
+        "amount": "13560",
+        "text": "€13,560.00"
+      },
+      "growth": {
+        "amount": "-261.84",
+        "text": "-€261.84"
+      }
+    },
+    {
+      "date": "7 Apr 2025",
+      "value": {
+        "amount": "13425.54",
+        "text": "€13,425.54"
+      },
+      "invested": {
+        "amount": "13560",
+        "text": "€13,560.00"
+      },
+      "growth": {
+        "amount": "-134.46",
+        "text": "-€134.46"
+      }
+    },
+    {
+      "date": "9 Apr 2025",
+      "value": {
+        "amount": "13508.48",
+        "text": "€13,508.48"
+      },
+      "invested": {
+        "amount": "13560",
+        "text": "€13,560.00"
+      },
+      "growth": {
+        "amount": "-51.52",
+        "text": "-€51.52"
+      }
+    },
+    {
+      "date": "12 Apr 2025",
+      "value": {
+        "amount": "13565.56",
+        "text": "€13,565.56"
+      },
+      "invested": {
+        "amount": "13560",
+        "text": "€13,560.00"
+      },
+      "growth": {
+        "amount": "5.56",
+        "text": "€5.56"
+      }
+    },
+    {
+      "date": "15 Apr 2025",
+      "value": {
+        "amount": "13587.74",
+        "text": "€13,587.74"
+      },
+      "invested": {
+        "amount": "13560",
+        "text": "€13,560.00"
+      },
+      "growth": {
+        "amount": "27.74",
+        "text": "€27.74"
+      }
+    },
+    {
+      "date": "18 Apr 2025",
+      "value": {
+        "amount": "13558.06",
+        "text": "€13,558.06"
+      },
+      "invested": {
+        "amount": "13560",
+        "text": "€13,560.00"
+      },
+      "growth": {
+        "amount": "-1.94",
+        "text": "-€1.94"
+      }
+    },
+    {
+      "date": "20 Apr 2025",
+      "value": {
+        "amount": "13558.06",
+        "text": "€13,558.06"
+      },
+      "invested": {
+        "amount": "13560",
+        "text": "€13,560.00"
+      },
+      "growth": {
+        "amount": "-1.94",
+        "text": "-€1.94"
+      }
+    },
+    {
+      "date": "23 Apr 2025",
+      "value": {
+        "amount": "13577.67",
+        "text": "€13,577.67"
+      },
+      "invested": {
+        "amount": "13560",
+        "text": "€13,560.00"
+      },
+      "growth": {
+        "amount": "17.67",
+        "text": "€17.67"
+      }
+    },
+    {
+      "date": "26 Apr 2025",
+      "value": {
+        "amount": "13638.06",
+        "text": "€13,638.06"
+      },
+      "invested": {
+        "amount": "13560",
+        "text": "€13,560.00"
+      },
+      "growth": {
+        "amount": "78.06",
+        "text": "€78.06"
+      }
+    },
+    {
+      "date": "28 Apr 2025",
+      "value": {
+        "amount": "13777.91",
+        "text": "€13,777.91"
+      },
+      "invested": {
+        "amount": "13560",
+        "text": "€13,560.00"
+      },
+      "growth": {
+        "amount": "217.91",
+        "text": "€217.91"
+      }
+    },
+    {
+      "date": "1 May 2025",
+      "value": {
+        "amount": "14439.29",
+        "text": "€14,439.29"
+      },
+      "invested": {
+        "amount": "14070",
+        "text": "€14,070.00"
+      },
+      "growth": {
+        "amount": "369.29",
+        "text": "€369.29"
+      }
+    },
+    {
+      "date": "4 May 2025",
+      "value": {
+        "amount": "14481.86",
+        "text": "€14,481.86"
+      },
+      "invested": {
+        "amount": "14070",
+        "text": "€14,070.00"
+      },
+      "growth": {
+        "amount": "411.86",
+        "text": "€411.86"
+      }
+    },
+    {
+      "date": "7 May 2025",
+      "value": {
+        "amount": "14595.83",
+        "text": "€14,595.83"
+      },
+      "invested": {
+        "amount": "14070",
+        "text": "€14,070.00"
+      },
+      "growth": {
+        "amount": "525.83",
+        "text": "€525.83"
+      }
+    },
+    {
+      "date": "9 May 2025",
+      "value": {
+        "amount": "14595.49",
+        "text": "€14,595.49"
+      },
+      "invested": {
+        "amount": "14070",
+        "text": "€14,070.00"
+      },
+      "growth": {
+        "amount": "525.49",
+        "text": "€525.49"
+      }
+    },
+    {
+      "date": "12 May 2025",
+      "value": {
+        "amount": "14581.15",
+        "text": "€14,581.15"
+      },
+      "invested": {
+        "amount": "14070",
+        "text": "€14,070.00"
+      },
+      "growth": {
+        "amount": "511.15",
+        "text": "€511.15"
+      }
+    },
+    {
+      "date": "15 May 2025",
+      "value": {
+        "amount": "14590.23",
+        "text": "€14,590.23"
+      },
+      "invested": {
+        "amount": "14070",
+        "text": "€14,070.00"
+      },
+      "growth": {
+        "amount": "520.23",
+        "text": "€520.23"
+      }
+    },
+    {
+      "date": "17 May 2025",
+      "value": {
+        "amount": "14604.33",
+        "text": "€14,604.33"
+      },
+      "invested": {
+        "amount": "14070",
+        "text": "€14,070.00"
+      },
+      "growth": {
+        "amount": "534.33",
+        "text": "€534.33"
+      }
+    },
+    {
+      "date": "20 May 2025",
+      "value": {
+        "amount": "14711.51",
+        "text": "€14,711.51"
+      },
+      "invested": {
+        "amount": "14070",
+        "text": "€14,070.00"
+      },
+      "growth": {
+        "amount": "641.51",
+        "text": "€641.51"
+      }
+    },
+    {
+      "date": "23 May 2025",
+      "value": {
+        "amount": "14804.53",
+        "text": "€14,804.53"
+      },
+      "invested": {
+        "amount": "14070",
+        "text": "€14,070.00"
+      },
+      "growth": {
+        "amount": "734.53",
+        "text": "€734.53"
+      }
+    },
+    {
+      "date": "26 May 2025",
+      "value": {
+        "amount": "14857.05",
+        "text": "€14,857.05"
+      },
+      "invested": {
+        "amount": "14070",
+        "text": "€14,070.00"
+      },
+      "growth": {
+        "amount": "787.05",
+        "text": "€787.05"
+      }
+    },
+    {
+      "date": "28 May 2025",
+      "value": {
+        "amount": "14856.49",
+        "text": "€14,856.49"
+      },
+      "invested": {
+        "amount": "14070",
+        "text": "€14,070.00"
+      },
+      "growth": {
+        "amount": "786.49",
+        "text": "€786.49"
+      }
+    },
+    {
+      "date": "31 May 2025",
+      "value": {
+        "amount": "14828.05",
+        "text": "€14,828.05"
+      },
+      "invested": {
+        "amount": "14070",
+        "text": "€14,070.00"
+      },
+      "growth": {
+        "amount": "758.05",
+        "text": "€758.05"
+      }
+    },
+    {
+      "date": "3 Jun 2025",
+      "value": {
+        "amount": "15250.51",
+        "text": "€15,250.51"
+      },
+      "invested": {
+        "amount": "14580",
+        "text": "€14,580.00"
+      },
+      "growth": {
+        "amount": "670.51",
+        "text": "€670.51"
+      }
+    },
+    {
+      "date": "5 Jun 2025",
+      "value": {
+        "amount": "15219.91",
+        "text": "€15,219.91"
+      },
+      "invested": {
+        "amount": "14580",
+        "text": "€14,580.00"
+      },
+      "growth": {
+        "amount": "639.91",
+        "text": "€639.91"
+      }
+    },
+    {
+      "date": "8 Jun 2025",
+      "value": {
+        "amount": "15213.88",
+        "text": "€15,213.88"
+      },
+      "invested": {
+        "amount": "14580",
+        "text": "€14,580.00"
+      },
+      "growth": {
+        "amount": "633.88",
+        "text": "€633.88"
+      }
+    },
+    {
+      "date": "11 Jun 2025",
+      "value": {
+        "amount": "15293.59",
+        "text": "€15,293.59"
+      },
+      "invested": {
+        "amount": "14580",
+        "text": "€14,580.00"
+      },
+      "growth": {
+        "amount": "713.59",
+        "text": "€713.59"
+      }
+    },
+    {
+      "date": "14 Jun 2025",
+      "value": {
+        "amount": "15350.62",
+        "text": "€15,350.62"
+      },
+      "invested": {
+        "amount": "14580",
+        "text": "€14,580.00"
+      },
+      "growth": {
+        "amount": "770.62",
+        "text": "€770.62"
+      }
+    },
+    {
+      "date": "16 Jun 2025",
+      "value": {
+        "amount": "15440.68",
+        "text": "€15,440.68"
+      },
+      "invested": {
+        "amount": "14580",
+        "text": "€14,580.00"
+      },
+      "growth": {
+        "amount": "860.68",
+        "text": "€860.68"
+      }
+    },
+    {
+      "date": "19 Jun 2025",
+      "value": {
+        "amount": "15416.11",
+        "text": "€15,416.11"
+      },
+      "invested": {
+        "amount": "14580",
+        "text": "€14,580.00"
+      },
+      "growth": {
+        "amount": "836.11",
+        "text": "€836.11"
+      }
+    },
+    {
+      "date": "22 Jun 2025",
+      "value": {
+        "amount": "15386.65",
+        "text": "€15,386.65"
+      },
+      "invested": {
+        "amount": "14580",
+        "text": "€14,580.00"
+      },
+      "growth": {
+        "amount": "806.65",
+        "text": "€806.65"
+      }
+    },
+    {
+      "date": "24 Jun 2025",
+      "value": {
+        "amount": "15197.53",
+        "text": "€15,197.53"
+      },
+      "invested": {
+        "amount": "14580",
+        "text": "€14,580.00"
+      },
+      "growth": {
+        "amount": "617.53",
+        "text": "€617.53"
+      }
+    },
+    {
+      "date": "27 Jun 2025",
+      "value": {
+        "amount": "15055.63",
+        "text": "€15,055.63"
+      },
+      "invested": {
+        "amount": "14580",
+        "text": "€14,580.00"
+      },
+      "growth": {
+        "amount": "475.63",
+        "text": "€475.63"
+      }
+    },
+    {
+      "date": "30 Jun 2025",
+      "value": {
+        "amount": "14992.84",
+        "text": "€14,992.84"
+      },
+      "invested": {
+        "amount": "14580",
+        "text": "€14,580.00"
+      },
+      "growth": {
+        "amount": "412.84",
+        "text": "€412.84"
+      }
+    },
+    {
+      "date": "2 Jul 2025",
+      "value": {
+        "amount": "16422.28",
+        "text": "€16,422.28"
+      },
+      "invested": {
+        "amount": "15990",
+        "text": "€15,990.00"
+      },
+      "growth": {
+        "amount": "432.28",
+        "text": "€432.28"
+      }
+    },
+    {
+      "date": "5 Jul 2025",
+      "value": {
+        "amount": "16484.56",
+        "text": "€16,484.56"
+      },
+      "invested": {
+        "amount": "15990",
+        "text": "€15,990.00"
+      },
+      "growth": {
+        "amount": "494.56",
+        "text": "€494.56"
+      }
+    },
+    {
+      "date": "8 Jul 2025",
+      "value": {
+        "amount": "16664.71",
+        "text": "€16,664.71"
+      },
+      "invested": {
+        "amount": "15990",
+        "text": "€15,990.00"
+      },
+      "growth": {
+        "amount": "674.71",
+        "text": "€674.71"
+      }
+    },
+    {
+      "date": "11 Jul 2025",
+      "value": {
+        "amount": "16762.41",
+        "text": "€16,762.41"
+      },
+      "invested": {
+        "amount": "15990",
+        "text": "€15,990.00"
+      },
+      "growth": {
+        "amount": "772.41",
+        "text": "€772.41"
+      }
+    },
+    {
+      "date": "13 Jul 2025",
+      "value": {
+        "amount": "16762.41",
+        "text": "€16,762.41"
+      },
+      "invested": {
+        "amount": "15990",
+        "text": "€15,990.00"
+      },
+      "growth": {
+        "amount": "772.41",
+        "text": "€772.41"
+      }
+    },
+    {
+      "date": "16 Jul 2025",
+      "value": {
+        "amount": "16708.65",
+        "text": "€16,708.65"
+      },
+      "invested": {
+        "amount": "15990",
+        "text": "€15,990.00"
+      },
+      "growth": {
+        "amount": "718.65",
+        "text": "€718.65"
+      }
+    },
+    {
+      "date": "19 Jul 2025",
+      "value": {
+        "amount": "16634.88",
+        "text": "€16,634.88"
+      },
+      "invested": {
+        "amount": "15990",
+        "text": "€15,990.00"
+      },
+      "growth": {
+        "amount": "644.88",
+        "text": "€644.88"
+      }
+    },
+    {
+      "date": "21 Jul 2025",
+      "value": {
+        "amount": "16537.21",
+        "text": "€16,537.21"
+      },
+      "invested": {
+        "amount": "15990",
+        "text": "€15,990.00"
+      },
+      "growth": {
+        "amount": "547.21",
+        "text": "€547.21"
+      }
+    },
+    {
+      "date": "24 Jul 2025",
+      "value": {
+        "amount": "16515.45",
+        "text": "€16,515.45"
+      },
+      "invested": {
+        "amount": "15990",
+        "text": "€15,990.00"
+      },
+      "growth": {
+        "amount": "525.45",
+        "text": "€525.45"
+      }
+    },
+    {
+      "date": "27 Jul 2025",
+      "value": {
+        "amount": "16531.72",
+        "text": "€16,531.72"
+      },
+      "invested": {
+        "amount": "15990",
+        "text": "€15,990.00"
+      },
+      "growth": {
+        "amount": "541.72",
+        "text": "€541.72"
+      }
+    },
+    {
+      "date": "30 Jul 2025",
+      "value": {
+        "amount": "16747.8",
+        "text": "€16,747.80"
+      },
+      "invested": {
+        "amount": "15990",
+        "text": "€15,990.00"
+      },
+      "growth": {
+        "amount": "757.8",
+        "text": "€757.80"
+      }
+    },
+    {
+      "date": "1 Aug 2025",
+      "value": {
+        "amount": "17361.15",
+        "text": "€17,361.15"
+      },
+      "invested": {
+        "amount": "16500",
+        "text": "€16,500.00"
+      },
+      "growth": {
+        "amount": "861.15",
+        "text": "€861.15"
+      }
+    },
+    {
+      "date": "4 Aug 2025",
+      "value": {
+        "amount": "17469.68",
+        "text": "€17,469.68"
+      },
+      "invested": {
+        "amount": "16500",
+        "text": "€16,500.00"
+      },
+      "growth": {
+        "amount": "969.68",
+        "text": "€969.68"
+      }
+    },
+    {
+      "date": "7 Aug 2025",
+      "value": {
+        "amount": "17491.82",
+        "text": "€17,491.82"
+      },
+      "invested": {
+        "amount": "16500",
+        "text": "€16,500.00"
+      },
+      "growth": {
+        "amount": "991.82",
+        "text": "€991.82"
+      }
+    },
+    {
+      "date": "9 Aug 2025",
+      "value": {
+        "amount": "17481.06",
+        "text": "€17,481.06"
+      },
+      "invested": {
+        "amount": "16500",
+        "text": "€16,500.00"
+      },
+      "growth": {
+        "amount": "981.06",
+        "text": "€981.06"
+      }
+    },
+    {
+      "date": "12 Aug 2025",
+      "value": {
+        "amount": "17405.65",
+        "text": "€17,405.65"
+      },
+      "invested": {
+        "amount": "16500",
+        "text": "€16,500.00"
+      },
+      "growth": {
+        "amount": "905.65",
+        "text": "€905.65"
+      }
+    },
+    {
+      "date": "15 Aug 2025",
+      "value": {
+        "amount": "17379.9",
+        "text": "€17,379.90"
+      },
+      "invested": {
+        "amount": "16500",
+        "text": "€16,500.00"
+      },
+      "growth": {
+        "amount": "879.9",
+        "text": "€879.90"
+      }
+    },
+    {
+      "date": "18 Aug 2025",
+      "value": {
+        "amount": "17426.35",
+        "text": "€17,426.35"
+      },
+      "invested": {
+        "amount": "16500",
+        "text": "€16,500.00"
+      },
+      "growth": {
+        "amount": "926.35",
+        "text": "€926.35"
+      }
+    },
+    {
+      "date": "20 Aug 2025",
+      "value": {
+        "amount": "17492.15",
+        "text": "€17,492.15"
+      },
+      "invested": {
+        "amount": "16500",
+        "text": "€16,500.00"
+      },
+      "growth": {
+        "amount": "992.15",
+        "text": "€992.15"
+      }
+    },
+    {
+      "date": "23 Aug 2025",
+      "value": {
+        "amount": "17569.07",
+        "text": "€17,569.07"
+      },
+      "invested": {
+        "amount": "16500",
+        "text": "€16,500.00"
+      },
+      "growth": {
+        "amount": "1069.07",
+        "text": "€1,069.07"
+      }
+    },
+    {
+      "date": "26 Aug 2025",
+      "value": {
+        "amount": "17675.43",
+        "text": "€17,675.43"
+      },
+      "invested": {
+        "amount": "16500",
+        "text": "€16,500.00"
+      },
+      "growth": {
+        "amount": "1175.43",
+        "text": "€1,175.43"
+      }
+    },
+    {
+      "date": "28 Aug 2025",
+      "value": {
+        "amount": "17677.17",
+        "text": "€17,677.17"
+      },
+      "invested": {
+        "amount": "16500",
+        "text": "€16,500.00"
+      },
+      "growth": {
+        "amount": "1177.17",
+        "text": "€1,177.17"
+      }
+    },
+    {
+      "date": "31 Aug 2025",
+      "value": {
+        "amount": "17662.16",
+        "text": "€17,662.16"
+      },
+      "invested": {
+        "amount": "16500",
+        "text": "€16,500.00"
+      },
+      "growth": {
+        "amount": "1162.16",
+        "text": "€1,162.16"
+      }
+    },
+    {
+      "date": "3 Sept 2025",
+      "value": {
+        "amount": "18008.26",
+        "text": "€18,008.26"
+      },
+      "invested": {
+        "amount": "17010",
+        "text": "€17,010.00"
+      },
+      "growth": {
+        "amount": "998.26",
+        "text": "€998.26"
+      }
+    },
+    {
+      "date": "6 Sept 2025",
+      "value": {
+        "amount": "17938.1",
+        "text": "€17,938.10"
+      },
+      "invested": {
+        "amount": "17010",
+        "text": "€17,010.00"
+      },
+      "growth": {
+        "amount": "928.1",
+        "text": "€928.10"
+      }
+    },
+    {
+      "date": "8 Sept 2025",
+      "value": {
+        "amount": "17883.57",
+        "text": "€17,883.57"
+      },
+      "invested": {
+        "amount": "17010",
+        "text": "€17,010.00"
+      },
+      "growth": {
+        "amount": "873.57",
+        "text": "€873.57"
+      }
+    },
+    {
+      "date": "11 Sept 2025",
+      "value": {
+        "amount": "17895.73",
+        "text": "€17,895.73"
+      },
+      "invested": {
+        "amount": "17010",
+        "text": "€17,010.00"
+      },
+      "growth": {
+        "amount": "885.73",
+        "text": "€885.73"
+      }
+    },
+    {
+      "date": "14 Sept 2025",
+      "value": {
+        "amount": "17910.78",
+        "text": "€17,910.78"
+      },
+      "invested": {
+        "amount": "17010",
+        "text": "€17,010.00"
+      },
+      "growth": {
+        "amount": "900.78",
+        "text": "€900.78"
+      }
+    },
+    {
+      "date": "16 Sept 2025",
+      "value": {
+        "amount": "17996.46",
+        "text": "€17,996.46"
+      },
+      "invested": {
+        "amount": "17010",
+        "text": "€17,010.00"
+      },
+      "growth": {
+        "amount": "986.46",
+        "text": "€986.46"
+      }
+    },
+    {
+      "date": "19 Sept 2025",
+      "value": {
+        "amount": "17961.91",
+        "text": "€17,961.91"
+      },
+      "invested": {
+        "amount": "17010",
+        "text": "€17,010.00"
+      },
+      "growth": {
+        "amount": "951.91",
+        "text": "€951.91"
+      }
+    },
+    {
+      "date": "22 Sept 2025",
+      "value": {
+        "amount": "17848.25",
+        "text": "€17,848.25"
+      },
+      "invested": {
+        "amount": "17010",
+        "text": "€17,010.00"
+      },
+      "growth": {
+        "amount": "838.25",
+        "text": "€838.25"
+      }
+    },
+    {
+      "date": "24 Sept 2025",
+      "value": {
+        "amount": "17747.32",
+        "text": "€17,747.32"
+      },
+      "invested": {
+        "amount": "17010",
+        "text": "€17,010.00"
+      },
+      "growth": {
+        "amount": "737.32",
+        "text": "€737.32"
+      }
+    },
+    {
+      "date": "27 Sept 2025",
+      "value": {
+        "amount": "17650.34",
+        "text": "€17,650.34"
+      },
+      "invested": {
+        "amount": "17010",
+        "text": "€17,010.00"
+      },
+      "growth": {
+        "amount": "640.34",
+        "text": "€640.34"
+      }
+    },
+    {
+      "date": "30 Sept 2025",
+      "value": {
+        "amount": "17549.84",
+        "text": "€17,549.84"
+      },
+      "invested": {
+        "amount": "17010",
+        "text": "€17,010.00"
+      },
+      "growth": {
+        "amount": "539.84",
+        "text": "€539.84"
+      }
+    },
+    {
+      "date": "3 Oct 2025",
+      "value": {
+        "amount": "18994.03",
+        "text": "€18,994.03"
+      },
+      "invested": {
+        "amount": "18420",
+        "text": "€18,420.00"
+      },
+      "growth": {
+        "amount": "574.03",
+        "text": "€574.03"
+      }
+    },
+    {
+      "date": "5 Oct 2025",
+      "value": {
+        "amount": "18994.03",
+        "text": "€18,994.03"
+      },
+      "invested": {
+        "amount": "18420",
+        "text": "€18,420.00"
+      },
+      "growth": {
+        "amount": "574.03",
+        "text": "€574.03"
+      }
+    },
+    {
+      "date": "8 Oct 2025",
+      "value": {
+        "amount": "19146.92",
+        "text": "€19,146.92"
+      },
+      "invested": {
+        "amount": "18420",
+        "text": "€18,420.00"
+      },
+      "growth": {
+        "amount": "726.92",
+        "text": "€726.92"
+      }
+    },
+    {
+      "date": "11 Oct 2025",
+      "value": {
+        "amount": "19177.39",
+        "text": "€19,177.39"
+      },
+      "invested": {
+        "amount": "18420",
+        "text": "€18,420.00"
+      },
+      "growth": {
+        "amount": "757.39",
+        "text": "€757.39"
+      }
+    },
+    {
+      "date": "13 Oct 2025",
+      "value": {
+        "amount": "19137.01",
+        "text": "€19,137.01"
+      },
+      "invested": {
+        "amount": "18420",
+        "text": "€18,420.00"
+      },
+      "growth": {
+        "amount": "717.01",
+        "text": "€717.01"
+      }
+    },
+    {
+      "date": "16 Oct 2025",
+      "value": {
+        "amount": "19011.76",
+        "text": "€19,011.76"
+      },
+      "invested": {
+        "amount": "18420",
+        "text": "€18,420.00"
+      },
+      "growth": {
+        "amount": "591.76",
+        "text": "€591.76"
+      }
+    },
+    {
+      "date": "19 Oct 2025",
+      "value": {
+        "amount": "18963.07",
+        "text": "€18,963.07"
+      },
+      "invested": {
+        "amount": "18420",
+        "text": "€18,420.00"
+      },
+      "growth": {
+        "amount": "543.07",
+        "text": "€543.07"
+      }
+    },
+    {
+      "date": "22 Oct 2025",
+      "value": {
+        "amount": "18813.52",
+        "text": "€18,813.52"
+      },
+      "invested": {
+        "amount": "18420",
+        "text": "€18,420.00"
+      },
+      "growth": {
+        "amount": "393.52",
+        "text": "€393.52"
+      }
+    },
+    {
+      "date": "24 Oct 2025",
+      "value": {
+        "amount": "18849.1",
+        "text": "€18,849.10"
+      },
+      "invested": {
+        "amount": "18420",
+        "text": "€18,420.00"
+      },
+      "growth": {
+        "amount": "429.1",
+        "text": "€429.10"
+      }
+    },
+    {
+      "date": "27 Oct 2025",
+      "value": {
+        "amount": "19015.39",
+        "text": "€19,015.39"
+      },
+      "invested": {
+        "amount": "18420",
+        "text": "€18,420.00"
+      },
+      "growth": {
+        "amount": "595.39",
+        "text": "€595.39"
+      }
+    },
+    {
+      "date": "30 Oct 2025",
+      "value": {
+        "amount": "19253.79",
+        "text": "€19,253.79"
+      },
+      "invested": {
+        "amount": "18420",
+        "text": "€18,420.00"
+      },
+      "growth": {
+        "amount": "833.79",
+        "text": "€833.79"
+      }
+    },
+    {
+      "date": "1 Nov 2025",
+      "value": {
+        "amount": "19332.15",
+        "text": "€19,332.15"
+      },
+      "invested": {
+        "amount": "18420",
+        "text": "€18,420.00"
+      },
+      "growth": {
+        "amount": "912.15",
+        "text": "€912.15"
+      }
+    },
+    {
+      "date": "4 Nov 2025",
+      "value": {
+        "amount": "20057.66",
+        "text": "€20,057.66"
+      },
+      "invested": {
+        "amount": "18930",
+        "text": "€18,930.00"
+      },
+      "growth": {
+        "amount": "1127.66",
+        "text": "€1,127.66"
+      }
+    },
+    {
+      "date": "7 Nov 2025",
+      "value": {
+        "amount": "20072.63",
+        "text": "€20,072.63"
+      },
+      "invested": {
+        "amount": "18930",
+        "text": "€18,930.00"
+      },
+      "growth": {
+        "amount": "1142.63",
+        "text": "€1,142.63"
+      }
+    },
+    {
+      "date": "10 Nov 2025",
+      "value": {
+        "amount": "19991.93",
+        "text": "€19,991.93"
+      },
+      "invested": {
+        "amount": "18930",
+        "text": "€18,930.00"
+      },
+      "growth": {
+        "amount": "1061.93",
+        "text": "€1,061.93"
+      }
+    },
+    {
+      "date": "12 Nov 2025",
+      "value": {
+        "amount": "19928.9",
+        "text": "€19,928.90"
+      },
+      "invested": {
+        "amount": "18930",
+        "text": "€18,930.00"
+      },
+      "growth": {
+        "amount": "998.9",
+        "text": "€998.90"
+      }
+    },
+    {
+      "date": "15 Nov 2025",
+      "value": {
+        "amount": "19892.98",
+        "text": "€19,892.98"
+      },
+      "invested": {
+        "amount": "18930",
+        "text": "€18,930.00"
+      },
+      "growth": {
+        "amount": "962.98",
+        "text": "€962.98"
+      }
+    },
+    {
+      "date": "18 Nov 2025",
+      "value": {
+        "amount": "19964.71",
+        "text": "€19,964.71"
+      },
+      "invested": {
+        "amount": "18930",
+        "text": "€18,930.00"
+      },
+      "growth": {
+        "amount": "1034.71",
+        "text": "€1,034.71"
+      }
+    },
+    {
+      "date": "20 Nov 2025",
+      "value": {
+        "amount": "20071.41",
+        "text": "€20,071.41"
+      },
+      "invested": {
+        "amount": "18930",
+        "text": "€18,930.00"
+      },
+      "growth": {
+        "amount": "1141.41",
+        "text": "€1,141.41"
+      }
+    },
+    {
+      "date": "23 Nov 2025",
+      "value": {
+        "amount": "20135.42",
+        "text": "€20,135.42"
+      },
+      "invested": {
+        "amount": "18930",
+        "text": "€18,930.00"
+      },
+      "growth": {
+        "amount": "1205.42",
+        "text": "€1,205.42"
+      }
+    },
+    {
+      "date": "26 Nov 2025",
+      "value": {
+        "amount": "20421.05",
+        "text": "€20,421.05"
+      },
+      "invested": {
+        "amount": "18930",
+        "text": "€18,930.00"
+      },
+      "growth": {
+        "amount": "1491.05",
+        "text": "€1,491.05"
+      }
+    },
+    {
+      "date": "28 Nov 2025",
+      "value": {
+        "amount": "20467.09",
+        "text": "€20,467.09"
+      },
+      "invested": {
+        "amount": "18930",
+        "text": "€18,930.00"
+      },
+      "growth": {
+        "amount": "1537.09",
+        "text": "€1,537.09"
+      }
+    },
+    {
+      "date": "1 Dec 2025",
+      "value": {
+        "amount": "20952.71",
+        "text": "€20,952.71"
+      },
+      "invested": {
+        "amount": "19440",
+        "text": "€19,440.00"
+      },
+      "growth": {
+        "amount": "1512.71",
+        "text": "€1,512.71"
+      }
+    },
+    {
+      "date": "4 Dec 2025",
+      "value": {
+        "amount": "20857",
+        "text": "€20,857.00"
+      },
+      "invested": {
+        "amount": "19440",
+        "text": "€19,440.00"
+      },
+      "growth": {
+        "amount": "1417",
+        "text": "€1,417.00"
+      }
+    },
+    {
+      "date": "7 Dec 2025",
+      "value": {
+        "amount": "20818.75",
+        "text": "€20,818.75"
+      },
+      "invested": {
+        "amount": "19440",
+        "text": "€19,440.00"
+      },
+      "growth": {
+        "amount": "1378.75",
+        "text": "€1,378.75"
+      }
+    },
+    {
+      "date": "9 Dec 2025",
+      "value": {
+        "amount": "20726.41",
+        "text": "€20,726.41"
+      },
+      "invested": {
+        "amount": "19440",
+        "text": "€19,440.00"
+      },
+      "growth": {
+        "amount": "1286.41",
+        "text": "€1,286.41"
+      }
+    },
+    {
+      "date": "12 Dec 2025",
+      "value": {
+        "amount": "20743.32",
+        "text": "€20,743.32"
+      },
+      "invested": {
+        "amount": "19440",
+        "text": "€19,440.00"
+      },
+      "growth": {
+        "amount": "1303.32",
+        "text": "€1,303.32"
+      }
+    },
+    {
+      "date": "15 Dec 2025",
+      "value": {
+        "amount": "20851.38",
+        "text": "€20,851.38"
+      },
+      "invested": {
+        "amount": "19440",
+        "text": "€19,440.00"
+      },
+      "growth": {
+        "amount": "1411.38",
+        "text": "€1,411.38"
+      }
+    },
+    {
+      "date": "17 Dec 2025",
+      "value": {
+        "amount": "20877.53",
+        "text": "€20,877.53"
+      },
+      "invested": {
+        "amount": "19440",
+        "text": "€19,440.00"
+      },
+      "growth": {
+        "amount": "1437.53",
+        "text": "€1,437.53"
+      }
+    },
+    {
+      "date": "20 Dec 2025",
+      "value": {
+        "amount": "20871.44",
+        "text": "€20,871.44"
+      },
+      "invested": {
+        "amount": "19440",
+        "text": "€19,440.00"
+      },
+      "growth": {
+        "amount": "1431.44",
+        "text": "€1,431.44"
+      }
+    },
+    {
+      "date": "23 Dec 2025",
+      "value": {
+        "amount": "20732.19",
+        "text": "€20,732.19"
+      },
+      "invested": {
+        "amount": "19440",
+        "text": "€19,440.00"
+      },
+      "growth": {
+        "amount": "1292.19",
+        "text": "€1,292.19"
+      }
+    },
+    {
+      "date": "26 Dec 2025",
+      "value": {
+        "amount": "20553.72",
+        "text": "€20,553.72"
+      },
+      "invested": {
+        "amount": "19440",
+        "text": "€19,440.00"
+      },
+      "growth": {
+        "amount": "1113.72",
+        "text": "€1,113.72"
+      }
+    },
+    {
+      "date": "28 Dec 2025",
+      "value": {
+        "amount": "20553.72",
+        "text": "€20,553.72"
+      },
+      "invested": {
+        "amount": "19440",
+        "text": "€19,440.00"
+      },
+      "growth": {
+        "amount": "1113.72",
+        "text": "€1,113.72"
+      }
+    },
+    {
+      "date": "31 Dec 2025",
+      "value": {
+        "amount": "20328.01",
+        "text": "€20,328.01"
+      },
+      "invested": {
+        "amount": "19440",
+        "text": "€19,440.00"
+      },
+      "growth": {
+        "amount": "888.01",
+        "text": "€888.01"
+      }
+    },
+    {
+      "date": "3 Jan 2026",
+      "value": {
+        "amount": "21718.12",
+        "text": "€21,718.12"
+      },
+      "invested": {
+        "amount": "20850",
+        "text": "€20,850.00"
+      },
+      "growth": {
+        "amount": "868.12",
+        "text": "€868.12"
+      }
+    },
+    {
+      "date": "5 Jan 2026",
+      "value": {
+        "amount": "21755.65",
+        "text": "€21,755.65"
+      },
+      "invested": {
+        "amount": "20850",
+        "text": "€20,850.00"
+      },
+      "growth": {
+        "amount": "905.65",
+        "text": "€905.65"
+      }
+    },
+    {
+      "date": "8 Jan 2026",
+      "value": {
+        "amount": "21821.15",
+        "text": "€21,821.15"
+      },
+      "invested": {
+        "amount": "20850",
+        "text": "€20,850.00"
+      },
+      "growth": {
+        "amount": "971.15",
+        "text": "€971.15"
+      }
+    },
+    {
+      "date": "11 Jan 2026",
+      "value": {
+        "amount": "21833.97",
+        "text": "€21,833.97"
+      },
+      "invested": {
+        "amount": "20850",
+        "text": "€20,850.00"
+      },
+      "growth": {
+        "amount": "983.97",
+        "text": "€983.97"
+      }
+    },
+    {
+      "date": "14 Jan 2026",
+      "value": {
+        "amount": "21744.34",
+        "text": "€21,744.34"
+      },
+      "invested": {
+        "amount": "20850",
+        "text": "€20,850.00"
+      },
+      "growth": {
+        "amount": "894.34",
+        "text": "€894.34"
+      }
+    },
+    {
+      "date": "16 Jan 2026",
+      "value": {
+        "amount": "21646.94",
+        "text": "€21,646.94"
+      },
+      "invested": {
+        "amount": "20850",
+        "text": "€20,850.00"
+      },
+      "growth": {
+        "amount": "796.94",
+        "text": "€796.94"
+      }
+    },
+    {
+      "date": "19 Jan 2026",
+      "value": {
+        "amount": "21501.9",
+        "text": "€21,501.90"
+      },
+      "invested": {
+        "amount": "20850",
+        "text": "€20,850.00"
+      },
+      "growth": {
+        "amount": "651.9",
+        "text": "€651.90"
+      }
+    },
+    {
+      "date": "22 Jan 2026",
+      "value": {
+        "amount": "21433.88",
+        "text": "€21,433.88"
+      },
+      "invested": {
+        "amount": "20850",
+        "text": "€20,850.00"
+      },
+      "growth": {
+        "amount": "583.88",
+        "text": "€583.88"
+      }
+    },
+    {
+      "date": "24 Jan 2026",
+      "value": {
+        "amount": "21437.95",
+        "text": "€21,437.95"
+      },
+      "invested": {
+        "amount": "20850",
+        "text": "€20,850.00"
+      },
+      "growth": {
+        "amount": "587.95",
+        "text": "€587.95"
+      }
+    },
+    {
+      "date": "27 Jan 2026",
+      "value": {
+        "amount": "21601.4",
+        "text": "€21,601.40"
+      },
+      "invested": {
+        "amount": "20850",
+        "text": "€20,850.00"
+      },
+      "growth": {
+        "amount": "751.4",
+        "text": "€751.40"
+      }
+    },
+    {
+      "date": "30 Jan 2026",
+      "value": {
+        "amount": "21800.61",
+        "text": "€21,800.61"
+      },
+      "invested": {
+        "amount": "20850",
+        "text": "€20,850.00"
+      },
+      "growth": {
+        "amount": "950.61",
+        "text": "€950.61"
+      }
+    },
+    {
+      "date": "2 Feb 2026",
+      "value": {
+        "amount": "22467.02",
+        "text": "€22,467.02"
+      },
+      "invested": {
+        "amount": "21360",
+        "text": "€21,360.00"
+      },
+      "growth": {
+        "amount": "1107.02",
+        "text": "€1,107.02"
+      }
+    },
+    {
+      "date": "4 Feb 2026",
+      "value": {
+        "amount": "22510.91",
+        "text": "€22,510.91"
+      },
+      "invested": {
+        "amount": "21360",
+        "text": "€21,360.00"
+      },
+      "growth": {
+        "amount": "1150.91",
+        "text": "€1,150.91"
+      }
+    },
+    {
+      "date": "7 Feb 2026",
+      "value": {
+        "amount": "22497.91",
+        "text": "€22,497.91"
+      },
+      "invested": {
+        "amount": "21360",
+        "text": "€21,360.00"
+      },
+      "growth": {
+        "amount": "1137.91",
+        "text": "€1,137.91"
+      }
+    },
+    {
+      "date": "10 Feb 2026",
+      "value": {
+        "amount": "22378.66",
+        "text": "€22,378.66"
+      },
+      "invested": {
+        "amount": "21360",
+        "text": "€21,360.00"
+      },
+      "growth": {
+        "amount": "1018.66",
+        "text": "€1,018.66"
+      }
+    },
+    {
+      "date": "12 Feb 2026",
+      "value": {
+        "amount": "22331.27",
+        "text": "€22,331.27"
+      },
+      "invested": {
+        "amount": "21360",
+        "text": "€21,360.00"
+      },
+      "growth": {
+        "amount": "971.27",
+        "text": "€971.27"
+      }
+    },
+    {
+      "date": "15 Feb 2026",
+      "value": {
+        "amount": "22325.08",
+        "text": "€22,325.08"
+      },
+      "invested": {
+        "amount": "21360",
+        "text": "€21,360.00"
+      },
+      "growth": {
+        "amount": "965.08",
+        "text": "€965.08"
+      }
+    },
+    {
+      "date": "18 Feb 2026",
+      "value": {
+        "amount": "22542.3",
+        "text": "€22,542.30"
+      },
+      "invested": {
+        "amount": "21360",
+        "text": "€21,360.00"
+      },
+      "growth": {
+        "amount": "1182.3",
+        "text": "€1,182.30"
+      }
+    },
+    {
+      "date": "20 Feb 2026",
+      "value": {
+        "amount": "22727.98",
+        "text": "€22,727.98"
+      },
+      "invested": {
+        "amount": "21360",
+        "text": "€21,360.00"
+      },
+      "growth": {
+        "amount": "1367.98",
+        "text": "€1,367.98"
+      }
+    },
+    {
+      "date": "23 Feb 2026",
+      "value": {
+        "amount": "23028.05",
+        "text": "€23,028.05"
+      },
+      "invested": {
+        "amount": "21360",
+        "text": "€21,360.00"
+      },
+      "growth": {
+        "amount": "1668.05",
+        "text": "€1,668.05"
+      }
+    },
+    {
+      "date": "26 Feb 2026",
+      "value": {
+        "amount": "23241.12",
+        "text": "€23,241.12"
+      },
+      "invested": {
+        "amount": "21360",
+        "text": "€21,360.00"
+      },
+      "growth": {
+        "amount": "1881.12",
+        "text": "€1,881.12"
+      }
+    },
+    {
+      "date": "1 Mar 2026",
+      "value": {
+        "amount": "23279.13",
+        "text": "€23,279.13"
+      },
+      "invested": {
+        "amount": "21360",
+        "text": "€21,360.00"
+      },
+      "growth": {
+        "amount": "1919.13",
+        "text": "€1,919.13"
+      }
+    },
+    {
+      "date": "3 Mar 2026",
+      "value": {
+        "amount": "23755.92",
+        "text": "€23,755.92"
+      },
+      "invested": {
+        "amount": "21870",
+        "text": "€21,870.00"
+      },
+      "growth": {
+        "amount": "1885.92",
+        "text": "€1,885.92"
+      }
+    },
+    {
+      "date": "6 Mar 2026",
+      "value": {
+        "amount": "23605.93",
+        "text": "€23,605.93"
+      },
+      "invested": {
+        "amount": "21870",
+        "text": "€21,870.00"
+      },
+      "growth": {
+        "amount": "1735.93",
+        "text": "€1,735.93"
+      }
+    },
+    {
+      "date": "9 Mar 2026",
+      "value": {
+        "amount": "23474.72",
+        "text": "€23,474.72"
+      },
+      "invested": {
+        "amount": "21870",
+        "text": "€21,870.00"
+      },
+      "growth": {
+        "amount": "1604.72",
+        "text": "€1,604.72"
+      }
+    },
+    {
+      "date": "11 Mar 2026",
+      "value": {
+        "amount": "23442.7",
+        "text": "€23,442.70"
+      },
+      "invested": {
+        "amount": "21870",
+        "text": "€21,870.00"
+      },
+      "growth": {
+        "amount": "1572.7",
+        "text": "€1,572.70"
+      }
+    },
+    {
+      "date": "14 Mar 2026",
+      "value": {
+        "amount": "23473.68",
+        "text": "€23,473.68"
+      },
+      "invested": {
+        "amount": "21870",
+        "text": "€21,870.00"
+      },
+      "growth": {
+        "amount": "1603.68",
+        "text": "€1,603.68"
+      }
+    },
+    {
+      "date": "17 Mar 2026",
+      "value": {
+        "amount": "23707.73",
+        "text": "€23,707.73"
+      },
+      "invested": {
+        "amount": "21870",
+        "text": "€21,870.00"
+      },
+      "growth": {
+        "amount": "1837.73",
+        "text": "€1,837.73"
+      }
+    },
+    {
+      "date": "20 Mar 2026",
+      "value": {
+        "amount": "23840.73",
+        "text": "€23,840.73"
+      },
+      "invested": {
+        "amount": "21870",
+        "text": "€21,870.00"
+      },
+      "growth": {
+        "amount": "1970.73",
+        "text": "€1,970.73"
+      }
+    },
+    {
+      "date": "22 Mar 2026",
+      "value": {
+        "amount": "23840.73",
+        "text": "€23,840.73"
+      },
+      "invested": {
+        "amount": "21870",
+        "text": "€21,870.00"
+      },
+      "growth": {
+        "amount": "1970.73",
+        "text": "€1,970.73"
+      }
+    },
+    {
+      "date": "25 Mar 2026",
+      "value": {
+        "amount": "23814.31",
+        "text": "€23,814.31"
+      },
+      "invested": {
+        "amount": "21870",
+        "text": "€21,870.00"
+      },
+      "growth": {
+        "amount": "1944.31",
+        "text": "€1,944.31"
+      }
+    },
+    {
+      "date": "28 Mar 2026",
+      "value": {
+        "amount": "23709.13",
+        "text": "€23,709.13"
+      },
+      "invested": {
+        "amount": "21870",
+        "text": "€21,870.00"
+      },
+      "growth": {
+        "amount": "1839.13",
+        "text": "€1,839.13"
+      }
+    },
+    {
+      "date": "30 Mar 2026",
+      "value": {
+        "amount": "23518.33",
+        "text": "€23,518.33"
+      },
+      "invested": {
+        "amount": "21870",
+        "text": "€21,870.00"
+      },
+      "growth": {
+        "amount": "1648.33",
+        "text": "€1,648.33"
+      }
+    },
+    {
+      "date": "2 Apr 2026",
+      "value": {
+        "amount": "24771.55",
+        "text": "€24,771.55"
+      },
+      "invested": {
+        "amount": "23280",
+        "text": "€23,280.00"
+      },
+      "growth": {
+        "amount": "1491.55",
+        "text": "€1,491.55"
+      }
+    },
+    {
+      "date": "5 Apr 2026",
+      "value": {
+        "amount": "24737.82",
+        "text": "€24,737.82"
+      },
+      "invested": {
+        "amount": "23280",
+        "text": "€23,280.00"
+      },
+      "growth": {
+        "amount": "1457.82",
+        "text": "€1,457.82"
+      }
+    },
+    {
+      "date": "8 Apr 2026",
+      "value": {
+        "amount": "24707.75",
+        "text": "€24,707.75"
+      },
+      "invested": {
+        "amount": "23280",
+        "text": "€23,280.00"
+      },
+      "growth": {
+        "amount": "1427.75",
+        "text": "€1,427.75"
+      }
+    },
+    {
+      "date": "10 Apr 2026",
+      "value": {
+        "amount": "24720.88",
+        "text": "€24,720.88"
+      },
+      "invested": {
+        "amount": "23280",
+        "text": "€23,280.00"
+      },
+      "growth": {
+        "amount": "1440.88",
+        "text": "€1,440.88"
+      }
+    },
+    {
+      "date": "13 Apr 2026",
+      "value": {
+        "amount": "24692.45",
+        "text": "€24,692.45"
+      },
+      "invested": {
+        "amount": "23280",
+        "text": "€23,280.00"
+      },
+      "growth": {
+        "amount": "1412.45",
+        "text": "€1,412.45"
+      }
+    },
+    {
+      "date": "16 Apr 2026",
+      "value": {
+        "amount": "24571.39",
+        "text": "€24,571.39"
+      },
+      "invested": {
+        "amount": "23280",
+        "text": "€23,280.00"
+      },
+      "growth": {
+        "amount": "1291.39",
+        "text": "€1,291.39"
+      }
+    },
+    {
+      "date": "18 Apr 2026",
+      "value": {
+        "amount": "24512.34",
+        "text": "€24,512.34"
+      },
+      "invested": {
+        "amount": "23280",
+        "text": "€23,280.00"
+      },
+      "growth": {
+        "amount": "1232.34",
+        "text": "€1,232.34"
+      }
+    },
+    {
+      "date": "21 Apr 2026",
+      "value": {
+        "amount": "24258.43",
+        "text": "€24,258.43"
+      },
+      "invested": {
+        "amount": "23280",
+        "text": "€23,280.00"
+      },
+      "growth": {
+        "amount": "978.43",
+        "text": "€978.43"
+      }
+    },
+    {
+      "date": "24 Apr 2026",
+      "value": {
+        "amount": "24143.73",
+        "text": "€24,143.73"
+      },
+      "invested": {
+        "amount": "23280",
+        "text": "€23,280.00"
+      },
+      "growth": {
+        "amount": "863.73",
+        "text": "€863.73"
+      }
+    },
+    {
+      "date": "27 Apr 2026",
+      "value": {
+        "amount": "24159.73",
+        "text": "€24,159.73"
+      },
+      "invested": {
+        "amount": "23280",
+        "text": "€23,280.00"
+      },
+      "growth": {
+        "amount": "879.73",
+        "text": "€879.73"
+      }
+    },
+    {
+      "date": "29 Apr 2026",
+      "value": {
+        "amount": "24234.63",
+        "text": "€24,234.63"
+      },
+      "invested": {
+        "amount": "23280",
+        "text": "€23,280.00"
+      },
+      "growth": {
+        "amount": "954.63",
+        "text": "€954.63"
+      }
+    },
+    {
+      "date": "2 May 2026",
+      "value": {
+        "amount": "24845.06",
+        "text": "€24,845.06"
+      },
+      "invested": {
+        "amount": "23790",
+        "text": "€23,790.00"
+      },
+      "growth": {
+        "amount": "1055.06",
+        "text": "€1,055.06"
+      }
+    },
+    {
+      "date": "5 May 2026",
+      "value": {
+        "amount": "25007.41",
+        "text": "€25,007.41"
+      },
+      "invested": {
+        "amount": "23790",
+        "text": "€23,790.00"
+      },
+      "growth": {
+        "amount": "1217.41",
+        "text": "€1,217.41"
+      }
+    },
+    {
+      "date": "7 May 2026",
+      "value": {
+        "amount": "25022.3",
+        "text": "€25,022.30"
+      },
+      "invested": {
+        "amount": "23790",
+        "text": "€23,790.00"
+      },
+      "growth": {
+        "amount": "1232.3",
+        "text": "€1,232.30"
+      }
+    },
+    {
+      "date": "10 May 2026",
+      "value": {
+        "amount": "25006.31",
+        "text": "€25,006.31"
+      },
+      "invested": {
+        "amount": "23790",
+        "text": "€23,790.00"
+      },
+      "growth": {
+        "amount": "1216.31",
+        "text": "€1,216.31"
+      }
+    },
+    {
+      "date": "13 May 2026",
+      "value": {
+        "amount": "24811.11",
+        "text": "€24,811.11"
+      },
+      "invested": {
+        "amount": "23790",
+        "text": "€23,790.00"
+      },
+      "growth": {
+        "amount": "1021.11",
+        "text": "€1,021.11"
+      }
+    },
+    {
+      "date": "15 May 2026",
+      "value": {
+        "amount": "24746.09",
+        "text": "€24,746.09"
+      },
+      "invested": {
+        "amount": "23790",
+        "text": "€23,790.00"
+      },
+      "growth": {
+        "amount": "956.09",
+        "text": "€956.09"
+      }
+    },
+    {
+      "date": "18 May 2026",
+      "value": {
+        "amount": "24757.3",
+        "text": "€24,757.30"
+      },
+      "invested": {
+        "amount": "23790",
+        "text": "€23,790.00"
+      },
+      "growth": {
+        "amount": "967.3",
+        "text": "€967.30"
+      }
+    },
+    {
+      "date": "21 May 2026",
+      "value": {
+        "amount": "24926.44",
+        "text": "€24,926.44"
+      },
+      "invested": {
+        "amount": "23790",
+        "text": "€23,790.00"
+      },
+      "growth": {
+        "amount": "1136.44",
+        "text": "€1,136.44"
+      }
+    },
+    {
+      "date": "24 May 2026",
+      "value": {
+        "amount": "25010.76",
+        "text": "€25,010.76"
+      },
+      "invested": {
+        "amount": "23790",
+        "text": "€23,790.00"
+      },
+      "growth": {
+        "amount": "1220.76",
+        "text": "€1,220.76"
+      }
+    },
+    {
+      "date": "26 May 2026",
+      "value": {
+        "amount": "25377.82",
+        "text": "€25,377.82"
+      },
+      "invested": {
+        "amount": "23790",
+        "text": "€23,790.00"
+      },
+      "growth": {
+        "amount": "1587.82",
+        "text": "€1,587.82"
+      }
+    },
+    {
+      "date": "29 May 2026",
+      "value": {
+        "amount": "25560.67",
+        "text": "€25,560.67"
+      },
+      "invested": {
+        "amount": "23790",
+        "text": "€23,790.00"
+      },
+      "growth": {
+        "amount": "1770.67",
+        "text": "€1,770.67"
+      }
+    },
+    {
+      "date": "1 Jun 2026",
+      "value": {
+        "amount": "26092.39",
+        "text": "€26,092.39"
+      },
+      "invested": {
+        "amount": "24300",
+        "text": "€24,300.00"
+      },
+      "growth": {
+        "amount": "1792.39",
+        "text": "€1,792.39"
+      }
+    },
+    {
+      "date": "3 Jun 2026",
+      "value": {
+        "amount": "26031.89",
+        "text": "€26,031.89"
+      },
+      "invested": {
+        "amount": "24300",
+        "text": "€24,300.00"
+      },
+      "growth": {
+        "amount": "1731.89",
+        "text": "€1,731.89"
+      }
+    },
+    {
+      "date": "6 Jun 2026",
+      "value": {
+        "amount": "25943.4",
+        "text": "€25,943.40"
+      },
+      "invested": {
+        "amount": "24300",
+        "text": "€24,300.00"
+      },
+      "growth": {
+        "amount": "1643.4",
+        "text": "€1,643.40"
+      }
+    },
+    {
+      "date": "9 Jun 2026",
+      "value": {
+        "amount": "25828.7",
+        "text": "€25,828.70"
+      },
+      "invested": {
+        "amount": "24300",
+        "text": "€24,300.00"
+      },
+      "growth": {
+        "amount": "1528.7",
+        "text": "€1,528.70"
+      }
+    },
+    {
+      "date": "12 Jun 2026",
+      "value": {
+        "amount": "25910.2",
+        "text": "€25,910.20"
+      },
+      "invested": {
+        "amount": "24300",
+        "text": "€24,300.00"
+      },
+      "growth": {
+        "amount": "1610.2",
+        "text": "€1,610.20"
+      }
+    },
+    {
+      "date": "14 Jun 2026",
+      "value": {
+        "amount": "25910.2",
+        "text": "€25,910.20"
+      },
+      "invested": {
+        "amount": "24300",
+        "text": "€24,300.00"
+      },
+      "growth": {
+        "amount": "1610.2",
+        "text": "€1,610.20"
+      }
+    },
+    {
+      "date": "17 Jun 2026",
+      "value": {
+        "amount": "26366.8",
+        "text": "€26,366.80"
+      },
+      "invested": {
+        "amount": "24300",
+        "text": "€24,300.00"
+      },
+      "growth": {
+        "amount": "2066.8",
+        "text": "€2,066.80"
+      }
+    },
+    {
+      "date": "20 Jun 2026",
+      "value": {
+        "amount": "26519",
+        "text": "€26,519.00"
+      },
+      "invested": {
+        "amount": "24300",
+        "text": "€24,300.00"
+      },
+      "growth": {
+        "amount": "2219",
+        "text": "€2,219.00"
+      }
+    },
+    {
+      "date": "22 Jun 2026",
+      "value": {
+        "amount": "26623.7",
+        "text": "€26,623.70"
+      },
+      "invested": {
+        "amount": "24300",
+        "text": "€24,300.00"
+      },
+      "growth": {
+        "amount": "2323.7",
+        "text": "€2,323.70"
+      }
+    },
+    {
+      "date": "25 Jun 2026",
+      "value": {
+        "amount": "26539.7",
+        "text": "€26,539.70"
+      },
+      "invested": {
+        "amount": "24300",
+        "text": "€24,300.00"
+      },
+      "growth": {
+        "amount": "2239.7",
+        "text": "€2,239.70"
+      }
+    },
+    {
+      "date": "28 Jun 2026",
+      "value": {
+        "amount": "26477.2",
+        "text": "€26,477.20"
+      },
+      "invested": {
+        "amount": "24300",
+        "text": "€24,300.00"
+      },
+      "growth": {
+        "amount": "2177.2",
+        "text": "€2,177.20"
+      }
+    },
+    {
+      "date": "1 Jul 2026",
+      "value": {
+        "amount": "27491.9",
+        "text": "€27,491.90"
+      },
+      "invested": {
+        "amount": "25710",
+        "text": "€25,710.00"
+      },
+      "growth": {
+        "amount": "1781.9",
+        "text": "€1,781.90"
+      }
+    },
+    {
+      "date": "3 Jul 2026",
+      "value": {
+        "amount": "27388",
+        "text": "€27,388.00"
+      },
+      "invested": {
+        "amount": "25710",
+        "text": "€25,710.00"
+      },
+      "growth": {
+        "amount": "1678",
+        "text": "€1,678.00"
+      }
+    },
+    {
+      "date": "6 Jul 2026",
+      "value": {
+        "amount": "27359.4",
+        "text": "€27,359.40"
+      },
+      "invested": {
+        "amount": "25710",
+        "text": "€25,710.00"
+      },
+      "growth": {
+        "amount": "1649.4",
+        "text": "€1,649.40"
+      }
+    },
+    {
+      "date": "9 Jul 2026",
+      "value": {
+        "amount": "27466.14",
+        "text": "€27,466.14"
+      },
+      "invested": {
+        "amount": "25710",
+        "text": "€25,710.00"
+      },
+      "growth": {
+        "amount": "1756.14",
+        "text": "€1,756.14"
+      }
+    },
+    {
+      "date": "11 Jul 2026",
+      "value": {
+        "amount": "27518.92",
+        "text": "€27,518.92"
+      },
+      "invested": {
+        "amount": "25710",
+        "text": "€25,710.00"
+      },
+      "growth": {
+        "amount": "1808.92",
+        "text": "€1,808.92"
+      }
+    },
+    {
+      "date": "14 Jul 2026",
+      "value": {
+        "amount": "27676.45",
+        "text": "€27,676.45"
+      },
+      "invested": {
+        "amount": "25710",
+        "text": "€25,710.00"
+      },
+      "growth": {
+        "amount": "1966.45",
+        "text": "€1,966.45"
+      }
+    },
+    {
+      "date": "17 Jul 2026",
+      "value": {
+        "amount": "27660.16",
+        "text": "€27,660.16"
+      },
+      "invested": {
+        "amount": "25710",
+        "text": "€25,710.00"
+      },
+      "growth": {
+        "amount": "1950.16",
+        "text": "€1,950.16"
+      }
+    },
+    {
+      "date": "19 Jul 2026",
+      "value": {
+        "amount": "27660.16",
+        "text": "€27,660.16"
+      },
+      "invested": {
+        "amount": "25710",
+        "text": "€25,710.00"
+      },
+      "growth": {
+        "amount": "1950.16",
+        "text": "€1,950.16"
+      }
+    },
+    {
+      "date": "22 Jul 2026",
+      "value": {
+        "amount": "27398.92",
+        "text": "€27,398.92"
+      },
+      "invested": {
+        "amount": "25710",
+        "text": "€25,710.00"
+      },
+      "growth": {
+        "amount": "1688.92",
+        "text": "€1,688.92"
+      }
+    },
+    {
+      "date": "25 Jul 2026",
+      "value": {
+        "amount": "27288.47",
+        "text": "€27,288.47"
+      },
+      "invested": {
+        "amount": "25710",
+        "text": "€25,710.00"
+      },
+      "growth": {
+        "amount": "1578.47",
+        "text": "€1,578.47"
+      }
+    },
+    {
+      "date": "28 Jul 2026",
+      "value": {
+        "amount": "27205.76",
+        "text": "€27,205.76"
+      },
+      "invested": {
+        "amount": "25710",
+        "text": "€25,710.00"
+      },
+      "growth": {
+        "amount": "1495.76",
+        "text": "€1,495.76"
+      }
+    },
+    {
+      "date": "30 Jul 2026",
+      "value": {
+        "amount": "27243.24",
+        "text": "€27,243.24"
+      },
+      "invested": {
+        "amount": "25710",
+        "text": "€25,710.00"
+      },
+      "growth": {
+        "amount": "1533.24",
+        "text": "€1,533.24"
+      }
+    },
+    {
+      "date": "2 Aug 2026",
+      "value": {
+        "amount": "27278.71",
+        "text": "€27,278.71"
+      },
+      "invested": {
+        "amount": "25710",
+        "text": "€25,710.00"
+      },
+      "growth": {
+        "amount": "1568.71",
+        "text": "€1,568.71"
+      }
+    },
+    {
+      "date": "5 Aug 2026",
+      "value": {
+        "amount": "27964.86",
+        "text": "€27,964.86"
+      },
+      "invested": {
+        "amount": "26220",
+        "text": "€26,220.00"
+      },
+      "growth": {
+        "amount": "1744.86",
+        "text": "€1,744.86"
+      }
+    },
+    {
+      "date": "7 Aug 2026",
+      "value": {
+        "amount": "27986.44",
+        "text": "€27,986.44"
+      },
+      "invested": {
+        "amount": "26220",
+        "text": "€26,220.00"
+      },
+      "growth": {
+        "amount": "1766.44",
+        "text": "€1,766.44"
+      }
+    },
+    {
+      "date": "10 Aug 2026",
+      "value": {
+        "amount": "27935.14",
+        "text": "€27,935.14"
+      },
+      "invested": {
+        "amount": "26220",
+        "text": "€26,220.00"
+      },
+      "growth": {
+        "amount": "1715.14",
+        "text": "€1,715.14"
+      }
+    },
+    {
+      "date": "13 Aug 2026",
+      "value": {
+        "amount": "27839.16",
+        "text": "€27,839.16"
+      },
+      "invested": {
+        "amount": "26220",
+        "text": "€26,220.00"
+      },
+      "growth": {
+        "amount": "1619.16",
+        "text": "€1,619.16"
+      }
+    },
+    {
+      "date": "16 Aug 2026",
+      "value": {
+        "amount": "27815.53",
+        "text": "€27,815.53"
+      },
+      "invested": {
+        "amount": "26220",
+        "text": "€26,220.00"
+      },
+      "growth": {
+        "amount": "1595.53",
+        "text": "€1,595.53"
+      }
+    },
+    {
+      "date": "18 Aug 2026",
+      "value": {
+        "amount": "27847.22",
+        "text": "€27,847.22"
+      },
+      "invested": {
+        "amount": "26220",
+        "text": "€26,220.00"
+      },
+      "growth": {
+        "amount": "1627.22",
+        "text": "€1,627.22"
+      }
+    },
+    {
+      "date": "21 Aug 2026",
+      "value": {
+        "amount": "28035.07",
+        "text": "€28,035.07"
+      },
+      "invested": {
+        "amount": "26220",
+        "text": "€26,220.00"
+      },
+      "growth": {
+        "amount": "1815.07",
+        "text": "€1,815.07"
+      }
+    },
+    {
+      "date": "24 Aug 2026",
+      "value": {
+        "amount": "28307.38",
+        "text": "€28,307.38"
+      },
+      "invested": {
+        "amount": "26220",
+        "text": "€26,220.00"
+      },
+      "growth": {
+        "amount": "2087.38",
+        "text": "€2,087.38"
+      }
+    },
+    {
+      "date": "26 Aug 2026",
+      "value": {
+        "amount": "28473.97",
+        "text": "€28,473.97"
+      },
+      "invested": {
+        "amount": "26220",
+        "text": "€26,220.00"
+      },
+      "growth": {
+        "amount": "2253.97",
+        "text": "€2,253.97"
+      }
+    },
+    {
+      "date": "29 Aug 2026",
+      "value": {
+        "amount": "28589.51",
+        "text": "€28,589.51"
+      },
+      "invested": {
+        "amount": "26220",
+        "text": "€26,220.00"
+      },
+      "growth": {
+        "amount": "2369.51",
+        "text": "€2,369.51"
+      }
+    },
+    {
+      "date": "1 Sept 2026",
+      "value": {
+        "amount": "29107.62",
+        "text": "€29,107.62"
+      },
+      "invested": {
+        "amount": "26730",
+        "text": "€26,730.00"
+      },
+      "growth": {
+        "amount": "2377.62",
+        "text": "€2,377.62"
+      }
+    },
+    {
+      "date": "4 Sept 2026",
+      "value": {
+        "amount": "28956.72",
+        "text": "€28,956.72"
+      },
+      "invested": {
+        "amount": "26730",
+        "text": "€26,730.00"
+      },
+      "growth": {
+        "amount": "2226.72",
+        "text": "€2,226.72"
+      }
+    },
+    {
+      "date": "6 Sept 2026",
+      "value": {
+        "amount": "28956.72",
+        "text": "€28,956.72"
+      },
+      "invested": {
+        "amount": "26730",
+        "text": "€26,730.00"
+      },
+      "growth": {
+        "amount": "2226.72",
+        "text": "€2,226.72"
+      }
+    },
+    {
+      "date": "9 Sept 2026",
+      "value": {
+        "amount": "28762.18",
+        "text": "€28,762.18"
+      },
+      "invested": {
+        "amount": "26730",
+        "text": "€26,730.00"
+      },
+      "growth": {
+        "amount": "2032.18",
+        "text": "€2,032.18"
+      }
+    },
+    {
+      "date": "12 Sept 2026",
+      "value": {
+        "amount": "28799.74",
+        "text": "€28,799.74"
+      },
+      "invested": {
+        "amount": "26730",
+        "text": "€26,730.00"
+      },
+      "growth": {
+        "amount": "2069.74",
+        "text": "€2,069.74"
+      }
+    },
+    {
+      "date": "14 Sept 2026",
+      "value": {
+        "amount": "28986.37",
+        "text": "€28,986.37"
+      },
+      "invested": {
+        "amount": "26730",
+        "text": "€26,730.00"
+      },
+      "growth": {
+        "amount": "2256.37",
+        "text": "€2,256.37"
+      }
+    },
+    {
+      "date": "17 Sept 2026",
+      "value": {
+        "amount": "29308.71",
+        "text": "€29,308.71"
+      },
+      "invested": {
+        "amount": "26730",
+        "text": "€26,730.00"
+      },
+      "growth": {
+        "amount": "2578.71",
+        "text": "€2,578.71"
+      }
+    },
+    {
+      "date": "20 Sept 2026",
+      "value": {
+        "amount": "29384.24",
+        "text": "€29,384.24"
+      },
+      "invested": {
+        "amount": "26730",
+        "text": "€26,730.00"
+      },
+      "growth": {
+        "amount": "2654.24",
+        "text": "€2,654.24"
+      }
+    },
+    {
+      "date": "23 Sept 2026",
+      "value": {
+        "amount": "29476",
+        "text": "€29,476.00"
+      },
+      "invested": {
+        "amount": "26730",
+        "text": "€26,730.00"
+      },
+      "growth": {
+        "amount": "2746",
+        "text": "€2,746.00"
+      }
+    },
+    {
+      "date": "25 Sept 2026",
+      "value": {
+        "amount": "29357.66",
+        "text": "€29,357.66"
+      },
+      "invested": {
+        "amount": "26730",
+        "text": "€26,730.00"
+      },
+      "growth": {
+        "amount": "2627.66",
+        "text": "€2,627.66"
+      }
+    },
+    {
+      "date": "28 Sept 2026",
+      "value": {
+        "amount": "29076.23",
+        "text": "€29,076.23"
+      },
+      "invested": {
+        "amount": "26730",
+        "text": "€26,730.00"
+      },
+      "growth": {
+        "amount": "2346.23",
+        "text": "€2,346.23"
+      }
+    },
+    {
+      "date": "1 Oct 2026",
+      "value": {
+        "amount": "30211.11",
+        "text": "€30,211.11"
+      },
+      "invested": {
+        "amount": "28140",
+        "text": "€28,140.00"
+      },
+      "growth": {
+        "amount": "2071.11",
+        "text": "€2,071.11"
+      }
+    },
+    {
+      "date": "3 Oct 2026",
+      "value": {
+        "amount": "30146.29",
+        "text": "€30,146.29"
+      },
+      "invested": {
+        "amount": "28140",
+        "text": "€28,140.00"
+      },
+      "growth": {
+        "amount": "2006.29",
+        "text": "€2,006.29"
+      }
+    },
+    {
+      "date": "6 Oct 2026",
+      "value": {
+        "amount": "30082.36",
+        "text": "€30,082.36"
+      },
+      "invested": {
+        "amount": "28140",
+        "text": "€28,140.00"
+      },
+      "growth": {
+        "amount": "1942.36",
+        "text": "€1,942.36"
+      }
+    },
+    {
+      "date": "9 Oct 2026",
+      "value": {
+        "amount": "30204.1",
+        "text": "€30,204.10"
+      },
+      "invested": {
+        "amount": "28140",
+        "text": "€28,140.00"
+      },
+      "growth": {
+        "amount": "2064.1",
+        "text": "€2,064.10"
+      }
+    },
+    {
+      "date": "11 Oct 2026",
+      "value": {
+        "amount": "30204.1",
+        "text": "€30,204.10"
+      },
+      "invested": {
+        "amount": "28140",
+        "text": "€28,140.00"
+      },
+      "growth": {
+        "amount": "2064.1",
+        "text": "€2,064.10"
+      }
+    },
+    {
+      "date": "14 Oct 2026",
+      "value": {
+        "amount": "30362.74",
+        "text": "€30,362.74"
+      },
+      "invested": {
+        "amount": "28140",
+        "text": "€28,140.00"
+      },
+      "growth": {
+        "amount": "2222.74",
+        "text": "€2,222.74"
+      }
+    },
+    {
+      "date": "17 Oct 2026",
+      "value": {
+        "amount": "30307.4",
+        "text": "€30,307.40"
+      },
+      "invested": {
+        "amount": "28140",
+        "text": "€28,140.00"
+      },
+      "growth": {
+        "amount": "2167.4",
+        "text": "€2,167.40"
+      }
+    },
+    {
+      "date": "20 Oct 2026",
+      "value": {
+        "amount": "29971.92",
+        "text": "€29,971.92"
+      },
+      "invested": {
+        "amount": "28140",
+        "text": "€28,140.00"
+      },
+      "growth": {
+        "amount": "1831.92",
+        "text": "€1,831.92"
+      }
+    },
+    {
+      "date": "22 Oct 2026",
+      "value": {
+        "amount": "29755.96",
+        "text": "€29,755.96"
+      },
+      "invested": {
+        "amount": "28140",
+        "text": "€28,140.00"
+      },
+      "growth": {
+        "amount": "1615.96",
+        "text": "€1,615.96"
+      }
+    },
+    {
+      "date": "25 Oct 2026",
+      "value": {
+        "amount": "29656.06",
+        "text": "€29,656.06"
+      },
+      "invested": {
+        "amount": "28140",
+        "text": "€28,140.00"
+      },
+      "growth": {
+        "amount": "1516.06",
+        "text": "€1,516.06"
+      }
+    },
+    {
+      "date": "28 Oct 2026",
+      "value": {
+        "amount": "29405.62",
+        "text": "€29,405.62"
+      },
+      "invested": {
+        "amount": "28140",
+        "text": "€28,140.00"
+      },
+      "growth": {
+        "amount": "1265.62",
+        "text": "€1,265.62"
+      }
+    },
+    {
+      "date": "30 Oct 2026",
+      "value": {
+        "amount": "29453.6",
+        "text": "€29,453.60"
+      },
+      "invested": {
+        "amount": "28140",
+        "text": "€28,140.00"
+      },
+      "growth": {
+        "amount": "1313.6",
+        "text": "€1,313.60"
+      }
+    },
+    {
+      "date": "2 Nov 2026",
+      "value": {
+        "amount": "30141.8",
+        "text": "€30,141.80"
+      },
+      "invested": {
+        "amount": "28650",
+        "text": "€28,650.00"
+      },
+      "growth": {
+        "amount": "1491.8",
+        "text": "€1,491.80"
+      }
+    },
+    {
+      "date": "5 Nov 2026",
+      "value": {
+        "amount": "30330.4",
+        "text": "€30,330.40"
+      },
+      "invested": {
+        "amount": "28650",
+        "text": "€28,650.00"
+      },
+      "growth": {
+        "amount": "1680.4",
+        "text": "€1,680.40"
+      }
+    },
+    {
+      "date": "8 Nov 2026",
+      "value": {
+        "amount": "30376.58",
+        "text": "€30,376.58"
+      },
+      "invested": {
+        "amount": "28650",
+        "text": "€28,650.00"
+      },
+      "growth": {
+        "amount": "1726.58",
+        "text": "€1,726.58"
+      }
+    },
+    {
+      "date": "10 Nov 2026",
+      "value": {
+        "amount": "30412.28",
+        "text": "€30,412.28"
+      },
+      "invested": {
+        "amount": "28650",
+        "text": "€28,650.00"
+      },
+      "growth": {
+        "amount": "1762.28",
+        "text": "€1,762.28"
+      }
+    },
+    {
+      "date": "13 Nov 2026",
+      "value": {
+        "amount": "30321.78",
+        "text": "€30,321.78"
+      },
+      "invested": {
+        "amount": "28650",
+        "text": "€28,650.00"
+      },
+      "growth": {
+        "amount": "1671.78",
+        "text": "€1,671.78"
+      }
+    },
+    {
+      "date": "16 Nov 2026",
+      "value": {
+        "amount": "30236.86",
+        "text": "€30,236.86"
+      },
+      "invested": {
+        "amount": "28650",
+        "text": "€28,650.00"
+      },
+      "growth": {
+        "amount": "1586.86",
+        "text": "€1,586.86"
+      }
+    },
+    {
+      "date": "18 Nov 2026",
+      "value": {
+        "amount": "30241.69",
+        "text": "€30,241.69"
+      },
+      "invested": {
+        "amount": "28650",
+        "text": "€28,650.00"
+      },
+      "growth": {
+        "amount": "1591.69",
+        "text": "€1,591.69"
+      }
+    },
+    {
+      "date": "21 Nov 2026",
+      "value": {
+        "amount": "30313.61",
+        "text": "€30,313.61"
+      },
+      "invested": {
+        "amount": "28650",
+        "text": "€28,650.00"
+      },
+      "growth": {
+        "amount": "1663.61",
+        "text": "€1,663.61"
+      }
+    },
+    {
+      "date": "24 Nov 2026",
+      "value": {
+        "amount": "30622.21",
+        "text": "€30,622.21"
+      },
+      "invested": {
+        "amount": "28650",
+        "text": "€28,650.00"
+      },
+      "growth": {
+        "amount": "1972.21",
+        "text": "€1,972.21"
+      }
+    },
+    {
+      "date": "27 Nov 2026",
+      "value": {
+        "amount": "30880.35",
+        "text": "€30,880.35"
+      },
+      "invested": {
+        "amount": "28650",
+        "text": "€28,650.00"
+      },
+      "growth": {
+        "amount": "2230.35",
+        "text": "€2,230.35"
+      }
+    },
+    {
+      "date": "29 Nov 2026",
+      "value": {
+        "amount": "30880.35",
+        "text": "€30,880.35"
+      },
+      "invested": {
+        "amount": "28650",
+        "text": "€28,650.00"
+      },
+      "growth": {
+        "amount": "2230.35",
+        "text": "€2,230.35"
+      }
+    },
+    {
+      "date": "2 Dec 2026",
+      "value": {
+        "amount": "31603",
+        "text": "€31,603.00"
+      },
+      "invested": {
+        "amount": "29160",
+        "text": "€29,160.00"
+      },
+      "growth": {
+        "amount": "2443",
+        "text": "€2,443.00"
+      }
+    },
+    {
+      "date": "5 Dec 2026",
+      "value": {
+        "amount": "31601.33",
+        "text": "€31,601.33"
+      },
+      "invested": {
+        "amount": "29160",
+        "text": "€29,160.00"
+      },
+      "growth": {
+        "amount": "2441.33",
+        "text": "€2,441.33"
+      }
+    },
+    {
+      "date": "7 Dec 2026",
+      "value": {
+        "amount": "31587.38",
+        "text": "€31,587.38"
+      },
+      "invested": {
+        "amount": "29160",
+        "text": "€29,160.00"
+      },
+      "growth": {
+        "amount": "2427.38",
+        "text": "€2,427.38"
+      }
+    },
+    {
+      "date": "10 Dec 2026",
+      "value": {
+        "amount": "31651.49",
+        "text": "€31,651.49"
+      },
+      "invested": {
+        "amount": "29160",
+        "text": "€29,160.00"
+      },
+      "growth": {
+        "amount": "2491.49",
+        "text": "€2,491.49"
+      }
+    },
+    {
+      "date": "13 Dec 2026",
+      "value": {
+        "amount": "31703.14",
+        "text": "€31,703.14"
+      },
+      "invested": {
+        "amount": "29160",
+        "text": "€29,160.00"
+      },
+      "growth": {
+        "amount": "2543.14",
+        "text": "€2,543.14"
+      }
+    },
+    {
+      "date": "16 Dec 2026",
+      "value": {
+        "amount": "32236.56",
+        "text": "€32,236.56"
+      },
+      "invested": {
+        "amount": "29160",
+        "text": "€29,160.00"
+      },
+      "growth": {
+        "amount": "3076.56",
+        "text": "€3,076.56"
+      }
+    }
+  ],
+  "years": [
+    {
+      "year": "2024",
+      "invested": {
+        "amount": "9720",
+        "text": "€9,720.00"
+      },
+      "growth": {
+        "amount": "-272.09",
+        "text": "-€272.09"
+      }
+    },
+    {
+      "year": "2025",
+      "invested": {
+        "amount": "9720",
+        "text": "€9,720.00"
+      },
+      "growth": {
+        "amount": "1160.1",
+        "text": "€1,160.10"
+      }
+    },
+    {
+      "year": "2026",
+      "invested": {
+        "amount": "9720",
+        "text": "€9,720.00"
+      },
+      "growth": {
+        "amount": "2188.55",
+        "text": "€2,188.55"
+      }
+    }
+  ],
+  "month": {
+    "name": "December",
+    "hasPlan": true,
+    "lines": [
+      {
+        "id": "01a2d740-0cbd-7f3c-a381-71b5cd4bbdc8",
+        "portfolioId": "01a2d740-0cbd-7c9a-848a-adafb785e374",
+        "portfolio": "Retirement",
+        "icon": null,
+        "target": "€500.00",
+        "period": "monthly",
+        "done": false,
+        "soFar": 0
+      }
+    ]
+  }
+}

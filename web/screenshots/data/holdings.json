@@ -1,0 +1,70 @@
+{
+  "holdings": [
+    {
+      "id": "01a2d740-0cbe-70bc-9500-a1a392dfe1e8",
+      "name": "Demo Emerging Markets",
+      "detail": "93 × DEMG",
+      "value": "€3,512.61",
+      "gain": {
+        "text": "+€540.16",
+        "direction": "up"
+      },
+      "stale": false,
+      "partial": false,
+      "checkSplit": false
+    },
+    {
+      "id": "01a2d740-0cbe-70f0-b719-56d2dd255355",
+      "name": "Demo Global Bonds",
+      "detail": "204 × DBND",
+      "value": "€10,832.40",
+      "gain": {
+        "text": "+€346.12",
+        "direction": "up"
+      },
+      "stale": false,
+      "partial": false,
+      "checkSplit": false
+    },
+    {
+      "id": "01a2d740-0cbe-7079-8252-1ff8108d5462",
+      "name": "Demo World Stocks",
+      "detail": "140 × DWLD",
+      "value": "€14,015.40",
+      "gain": {
+        "text": "+€1,726.18",
+        "direction": "up"
+      },
+      "stale": false,
+      "partial": false,
+      "checkSplit": false
+    }
+  ],
+  "scopeName": null,
+  "incomplete": null,
+  "byValue": [
+    "01a2d740-0cbe-7079-8252-1ff8108d5462",
+    "01a2d740-0cbe-70f0-b719-56d2dd255355",
+    "01a2d740-0cbe-70bc-9500-a1a392dfe1e8"
+  ],
+  "byGain": [
+    "01a2d740-0cbe-7079-8252-1ff8108d5462",
+    "01a2d740-0cbe-70bc-9500-a1a392dfe1e8",
+    "01a2d740-0cbe-70f0-b719-56d2dd255355"
+  ],
+  "assetClasses": [
+    {
+      "class": "stocks",
+      "ids": [
+        "01a2d740-0cbe-70bc-9500-a1a392dfe1e8",
+        "01a2d740-0cbe-7079-8252-1ff8108d5462"
+      ]
+    },
+    {
+      "class": "bonds",
+      "ids": [
+        "01a2d740-0cbe-70f0-b719-56d2dd255355"
+      ]
+    }
+  ]
+}

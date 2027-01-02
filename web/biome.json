@@ -1,5 +1,6 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+  "files": { "includes": ["**", "!screenshots/data"] },
   "vcs": {
     "enabled": true,
     "clientKind": "git",
