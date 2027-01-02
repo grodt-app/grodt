@@ -116,6 +116,7 @@ type prelim struct {
 	feeOK           bool
 	amount          string
 	amountOK        bool
+	amountCellEmpty bool
 }
 
 // Plan plans each row of t with mapping m for an account as ctx says.
@@ -162,6 +163,7 @@ func Plan(t Table, m Mapping, ctx PlanContext) Planned {
 				p.fee, p.feeOK = NormalizeDecimal(raw, t.DecimalComma)
 			}
 		}
+		p.amountCellEmpty = strings.TrimSpace(cell(cells, amountCol)) == ""
 		rawAmount := ""
 		if amountCol >= 0 && strings.TrimSpace(cell(cells, amountCol)) != "" {
 			rawAmount = cell(cells, amountCol)
@@ -294,6 +296,12 @@ func Plan(t Table, m Mapping, ctx PlanContext) Planned {
 			}
 			amount, _ := decimal.NewFromString(p.amount)
 			amount = amount.Abs()
+			if p.amountCellEmpty && p.qtyOK && p.priceOK {
+				qty, _ := decimal.NewFromString(p.qty)
+				price, _ := decimal.NewFromString(p.price)
+				amount = qty.Abs().Mul(price.Abs())
+				row.Amount = amount.String()
+			}
 			fee := decimal.Zero
 			if p.feePresent && p.feeOK {
 				fee, _ = decimal.NewFromString(p.fee)

@@ -314,6 +314,7 @@ func TestPlanIncome(t *testing.T) {
 		existing         []Existing
 		wantStatus       string
 		wantInstrumentID string
+		wantAmount       string
 		wantItems        []Item
 	}{
 		{
@@ -336,6 +337,38 @@ func TestPlanIncome(t *testing.T) {
 			wantStatus:       StatusReady,
 			wantInstrumentID: "vwce",
 			wantItems:        []Item{income("vwce", "12.34", "EUR")},
+		},
+		{
+			name:             "amount from quantity times price",
+			row:              []string{"2026-01-29", "Dividend", "VWCE", "100", "0.35", "", "", "EUR"},
+			wantStatus:       StatusReady,
+			wantInstrumentID: "vwce",
+			wantAmount:       "35",
+			wantItems:        []Item{{Line: 2, Kind: "income", Date: "2026-01-29", InstrumentID: "vwce", Amount: "35", Currency: "EUR"}},
+		},
+		{
+			name:             "fee is subtracted from quantity times price",
+			row:              []string{"2026-01-29", "Dividend", "VWCE", "100", "0.35", "", "5.25", "EUR"},
+			wantStatus:       StatusReady,
+			wantInstrumentID: "vwce",
+			wantAmount:       "35",
+			wantItems:        []Item{{Line: 2, Kind: "income", Date: "2026-01-29", InstrumentID: "vwce", Amount: "29.75", Currency: "EUR"}},
+		},
+		{
+			name:             "price only falls back to price",
+			row:              []string{"2026-01-29", "Dividend", "VWCE", "", "0.35", "", "", "EUR"},
+			wantStatus:       StatusReady,
+			wantInstrumentID: "vwce",
+			wantAmount:       "0.35",
+			wantItems:        []Item{{Line: 2, Kind: "income", Date: "2026-01-29", InstrumentID: "vwce", Amount: "0.35", Currency: "EUR"}},
+		},
+		{
+			name:             "amount cell wins over quantity times price",
+			row:              []string{"2026-01-29", "Dividend", "VWCE", "100", "0.35", "40", "", "EUR"},
+			wantStatus:       StatusReady,
+			wantInstrumentID: "vwce",
+			wantAmount:       "40",
+			wantItems:        []Item{{Line: 2, Kind: "income", Date: "2026-01-29", InstrumentID: "vwce", Amount: "40", Currency: "EUR"}},
 		},
 		{
 			name:       "empty symbol has no instrument",
@@ -436,6 +469,9 @@ func TestPlanIncome(t *testing.T) {
 			}
 			if row.InstrumentID != tc.wantInstrumentID {
 				t.Errorf("instrument = %q, want %q", row.InstrumentID, tc.wantInstrumentID)
+			}
+			if tc.wantAmount != "" && row.Amount != tc.wantAmount {
+				t.Errorf("row amount = %q, want %q", row.Amount, tc.wantAmount)
 			}
 			if len(plan.Items) != len(tc.wantItems) {
 				t.Fatalf("items = %+v, want %+v", plan.Items, tc.wantItems)

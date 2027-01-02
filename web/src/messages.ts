@@ -1101,7 +1101,7 @@ Open a backup without Grodt, with age (https://age-encryption.org):
   "import.reason.noDate": "No date",
   "import.reason.noType": "Choose a type",
   "import.reason.noNumber": "A number is missing",
-  "import.reason.zero": "Quantity is 0",
+  "import.reason.zero": "Quantity or amount is 0",
   "import.reason.unknownInstrument": "Instrument not found",
   "import.reason.wrongCurrency": "Not in the instrument's currency",
   "import.reason.unpairedExchange": "An exchange without its other half",
