@@ -2,26 +2,23 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 
-const answers: Record<string, unknown> = {
-  "GET /api/v1/me": JSON.parse(
-    readFileSync(join(import.meta.dirname, "data", "me.json"), "utf8"),
-  ),
-  "GET /api/v1/accounts": JSON.parse(
-    readFileSync(join(import.meta.dirname, "data", "accounts.json"), "utf8"),
-  ),
-  "GET /api/v1/ui": JSON.parse(
-    readFileSync(join(import.meta.dirname, "data", "ui.json"), "utf8"),
-  ),
-  "GET /api/v1/screens/home": JSON.parse(
-    readFileSync(join(import.meta.dirname, "data", "home.json"), "utf8"),
-  ),
-  "GET /api/v1/screens/wealth": JSON.parse(
-    readFileSync(join(import.meta.dirname, "data", "wealth.json"), "utf8"),
-  ),
-  "GET /api/v1/screens/holdings": JSON.parse(
-    readFileSync(join(import.meta.dirname, "data", "holdings.json"), "utf8"),
-  ),
+const files = {
+  "GET /api/v1/me": "me",
+  "GET /api/v1/accounts": "accounts",
+  "GET /api/v1/ui": "ui",
+  "GET /api/v1/screens/home": "home",
+  "GET /api/v1/screens/wealth": "wealth",
+  "GET /api/v1/screens/holdings": "holdings",
 };
+
+const answers: Record<string, unknown> = Object.fromEntries(
+  Object.entries(files).map(([route, file]) => [
+    route,
+    JSON.parse(
+      readFileSync(join(import.meta.dirname, "data", `${file}.json`), "utf8"),
+    ),
+  ]),
+);
 
 const out = join(import.meta.dirname, "..", "..", "docs", "screenshots");
 mkdirSync(out, { recursive: true });
