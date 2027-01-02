@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "id": "01a2d740-0cbd-7b2a-a0fa-883be1e4eed7",
+      "name": "Investing",
+      "brokerageId": "01a2d740-0cbd-79c9-ac94-b989120bebc8",
+      "currency": "EUR",
+      "transactionCount": 104,
+      "createdAt": "2027-01-02T16:33:48.733Z",
+      "updatedAt": "2027-01-02T16:33:48.733Z"
+    },
+    {
+      "id": "01a2d740-0cbd-7bb9-a78f-9dc04fbd8ecc",
+      "name": "Pension",
+      "brokerageId": "01a2d740-0cbd-7ab8-9ea7-15a6e4801614",
+      "currency": "EUR",
+      "transactionCount": 36,
+      "createdAt": "2027-01-02T16:33:48.733Z",
+      "updatedAt": "2027-01-02T16:33:48.733Z"
+    },
+    {
+      "id": "01a2d740-0cbd-7c34-a593-4447b5bd3365",
+      "name": "Savings",
+      "brokerageId": "01a2d740-0cbd-7ab8-9ea7-15a6e4801614",
+      "currency": "EUR",
+      "transactionCount": 35,
+      "createdAt": "2027-01-02T16:33:48.733Z",
+      "updatedAt": "2027-01-02T16:33:48.733Z"
+    }
+  ],
+  "nextCursor": null
+}
