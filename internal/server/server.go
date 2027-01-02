@@ -63,6 +63,7 @@ type Server struct {
 	hosts     []string
 	hasher    *auth.Hasher     // the turns password hashes take; see auth.Hasher
 	version   string           // this Grodt's, which a plugin's minGrodtVersion must not be above
+	demo      bool             // the server of grodt demo, whose prices the demo wrote
 	now       func() time.Time // the clock every handler and job reads; time.Now unless Config.Now set another
 	db        *db.DB
 	ledger    *ledger.Ledger
@@ -98,6 +99,7 @@ type Config struct {
 	InstallTimes   InstallTimes     // the install loop's times; the zero value means installs.DefaultTimes
 	Now            func() time.Time // the clock every handler and job of the server reads; nil means time.Now
 	UpdaterSocket  string           // the updater's socket; "" means "/updater/updater.sock"
+	Demo           bool             // the server of grodt demo, whose prices the demo wrote: Home and Wealth ask for no market-data provider
 }
 
 // New returns the server.
@@ -108,7 +110,7 @@ func New(c Config) (*Server, error) {
 		socket = "/updater/updater.sock"
 	}
 	s := &Server{mux: http.NewServeMux(), origins: http.NewCrossOriginProtection(), trustedProxies: c.TrustedProxies,
-		hasher: auth.NewHasher(auth.MaxHashes), version: version, db: c.DB, ledger: ledger.New(c.DB),
+		hasher: auth.NewHasher(auth.MaxHashes), version: version, demo: c.Demo, db: c.DB, ledger: ledger.New(c.DB),
 		backupDir: c.BackupDir, fx: c.FX, updater: updater.Client{Socket: socket}}
 	if c.Now != nil {
 		s.now = c.Now

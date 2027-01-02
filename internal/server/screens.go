@@ -109,7 +109,7 @@ func (s *Server) getWealthScreen(w http.ResponseWriter, r *http.Request) error {
 		Portfolios: portfolios,
 		Brokerages: brokerages,
 		Chart:      screens.ChartData{Dates: dates, Series: book.Series(worth, home, dates)},
-		Stale:      status.Stale, FailedJobs: status.FailedJobs, NoProvider: providers == 0,
+		Stale:      status.Stale, FailedJobs: status.FailedJobs, NoProvider: providers == 0 && !s.demo,
 	})
 	if missing {
 		s.queueFX(r.Context()) // the backfill of a missing rate
@@ -160,7 +160,7 @@ func (s *Server) getHomeScreen(w http.ResponseWriter, r *http.Request) error {
 		Lines:      planLines,
 		Month:      book.PlanMonth(lines),
 		Today:      sc.today,
-		Stale:      status.Stale, FailedJobs: status.FailedJobs, NoProvider: providers == 0,
+		Stale:      status.Stale, FailedJobs: status.FailedJobs, NoProvider: providers == 0 && !s.demo,
 	})
 	if missing {
 		s.queueFX(r.Context()) // the backfill of a missing rate

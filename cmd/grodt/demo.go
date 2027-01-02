@@ -52,5 +52,5 @@ func demo() error {
 	}
 	fmt.Println("Grodt demo: a made-up household's data, thrown away when this stops.")
 	fmt.Println("Sign in as demo with the password demo-grodt.")
-	return serve()
+	return serve(true)
 }

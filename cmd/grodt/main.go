@@ -54,7 +54,7 @@ var commands []command
 
 func init() {
 	commands = []command{
-		{name: "serve", run: func(args []string) error { wantArgs(0, args); return serve() }},
+		{name: "serve", run: func(args []string) error { wantArgs(0, args); return serve(false) }},
 		{name: "demo", run: func(args []string) error { wantArgs(0, args); return demo() }},
 		{name: "migrate", run: func(args []string) error { wantArgs(0, args); return migrate() }},
 		{name: "routes", run: func(args []string) error { wantArgs(0, args); return routes() }},
@@ -144,7 +144,7 @@ func main() {
 // serve runs the server on DATA_DIR. It holds the folder's lock for as long as it runs, applies the migrations the
 // folder's database is missing, and backs the database up first when some are missing, so that an update leaves a way
 // back.
-func serve() error {
+func serve(demo bool) error {
 	webApp, err := fs.Sub(web.Dist, "dist")
 	if err != nil {
 		return err
@@ -205,7 +205,7 @@ func serve() error {
 		PluginsDir: pluginsDir, CacheDir: cacheDir, BackupDir: backupFolder(), WebApp: webApp, DB: d,
 		TestJobs: os.Getenv("GRODT_TEST_JOBS"), FX: fxJob, Now: testNow,
 		GitHubURL: env("GRODT_TEST_GITHUB_URL", installs.GitHubAPI), InstallTimes: installTimes,
-		UpdaterSocket: filepath.Join(env("UPDATER_DIR", "/updater"), "updater.sock")})
+		UpdaterSocket: filepath.Join(env("UPDATER_DIR", "/updater"), "updater.sock"), Demo: demo})
 	if err != nil {
 		return fmt.Errorf("ORIGINS: %w", err)
 	}
