@@ -24,6 +24,7 @@ The detail behind `AGENTS.md`'s Layout. Read it before changing what a package i
 | `backup` | The core's backup and restore, the locations and the backup job. | `backup_results`, `backup_settings`, `backup_locations`, `backup_location_settings` | `backup.Make`, `backup.Restore`, `backup.Job`, `backup.Transient` |
 | `batch` | A plugin's atomic batch of ledger and document writes. | `plugin_batch_operations` | `batch.Run`, `batch.Transaction` |
 | `prices` | The quotes store, the prices job, the provider codes and the market-data provider order. | `quotes`, `instrument_prices`, `provider_codes`, `market_data_provider_order` | `prices.Job`, `prices.Quotes`, `prices.SetCode`, `prices.ProviderOrder` |
+| `demo` | A made-up household's data for grodt demo. | — | `Seed` |
 | `figures` | Computes the figures of every screen on each request; stores nothing. | — | `figures.Book`, `figures.Dates`, `figures.Memo` |
 | `screens` | Builds the answers of the screen endpoints from the values a handler loaded: the formatter, the names, the figures. Reads nothing, calls nothing. | — | `screens.Home`, `screens.Account`, `screens.CheckChart` |
 | `server` | The core's HTTP API and the web app's file server. | — | `server.New`, `server.Server`, `server.Access` |
@@ -62,7 +63,7 @@ A package may import ours only from a lower layer, never one of its own:
 | 1 | `splits` | layer 0 |
 | 2 | `auth`, `format`, `storage`, `ledger`, `places`, `imports`, `jobs`, `limits`, `plugins`, `dbtest` | layers 0–1 |
 | 3 | `fx`, `installs`, `backup`, `batch`, `prices` | layers 0–2 |
-| 4 | `figures` | layers 0–3 |
+| 4 | `figures`, `demo` | layers 0–3 |
 | 5 | `screens` | layers 0–4 |
 | 6 | `server` | layers 0–5 |
 | 7 | `apitest` | layers 0–6 |

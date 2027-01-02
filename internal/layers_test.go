@@ -41,6 +41,7 @@ var layers = map[string]int{
 	"internal/backup":       3,
 	"internal/batch":        3,
 	"internal/prices":       3,
+	"internal/demo":         4,
 	"internal/figures":      4,
 	"internal/screens":      5,
 	"internal/server":       6,
