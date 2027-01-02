@@ -113,7 +113,7 @@ _Avoid_: Bulk write, unit of work
 The key of the batch operation that created a transaction. The transaction keeps it, and so does each lot it opened, wherever a transfer moves it; only the plugin that wrote it sees it. A plugin keeps what it knows about a purchase under its buy's creation key.
 
 **Import**:
-reading a file of a broker's transactions into one account, with a mapping of its columns.
+reading a file of a broker's transactions into one account, with a mapping of its columns. A row of a dividend or interest becomes an income of its instrument, or of none.
 
 **Mapping** (import):
 which column and value means which Grodt field and type; kept per account.

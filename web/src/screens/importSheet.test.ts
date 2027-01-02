@@ -134,13 +134,14 @@ describe("mapping choices", () => {
   });
 });
 
-test("the Grodt types are the six the API accepts", () => {
+test("the Grodt types are the seven the API accepts", () => {
   expect(grodtTypes).toEqual([
     "buy",
     "sell",
     "deposit",
     "withdrawal",
     "exchange",
+    "income",
     "ignore",
   ]);
 });

@@ -1084,6 +1084,7 @@ Open a backup without Grodt, with age (https://age-encryption.org):
   "import.type.deposit": "Deposit",
   "import.type.withdrawal": "Withdrawal",
   "import.type.exchange": "Exchange",
+  "import.type.income": "Income",
   "import.type.ignore": "Ignore",
   "import.type.choose": "Choose a type",
   "import.instrument.rows": "{count} rows",
