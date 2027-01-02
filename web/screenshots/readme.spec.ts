@@ -10,7 +10,6 @@ const screens = [
   { name: "home", path: "/" },
   { name: "wealth", path: "/wealth" },
   { name: "holdings", path: "/holdings" },
-  { name: "plan", path: "/plan" },
 ];
 const schemes = ["light", "dark"] as const;
 

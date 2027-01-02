@@ -54,12 +54,6 @@ From `grodt demo`'s made-up household.
   <img alt="Grodt's Holdings screen" src="docs/screenshots/holdings-light.png">
 </picture>
 
-**Plan**: how much you mean to invest, in which portfolio and how often.
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/plan-dark.png">
-  <img alt="Grodt's Plan screen" src="docs/screenshots/plan-light.png">
-</picture>
-
 ## Plugins
 
 Official plugins are published by the grodt-app organisation; install them on the Plugins page by their repository name.
