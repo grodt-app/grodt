@@ -23,6 +23,7 @@ Run these from the repository root. Every Go target builds `web/dist` first, bec
 - `make acceptance`: the black-box tests; see the rule below for when, and `acceptance/README.md` to write or run one.
 - `make image`: the container image `localhost/grodt-app/grodt:dev` for this machine's platform, which `install.sh` runs; `docs/running.md` has every step.
 - `make acceptance-image`: the acceptance tests against the image instead of `bin/grodt`; only on Linux, such as in the dev container, because elsewhere the tests refuse to start (`acceptance/README.md`).
+- `make screenshots`: retakes the README's screenshots in `docs/screenshots` from `grodt demo` on a fixed day; commit them after a change the README's screens show.
 - `.github/workflows/release.yml`: a pushed tag `vX.Y.Z` (or `vX.Y.Z-rc.N`) tests the amd64 image, pushes `ghcr.io/grodt-app/grodt` for amd64 and arm64 and creates the GitHub release; run on demand, it pushes only `sha-<short commit>`. Only the maintainer pushes tags.
 - `make types`: writes `web/src/api.gen.ts` from the Go types in `internal/api`; `make test` fails when it is out of date.
 - `make tokens`: writes PiggyBank's tokens (`web/piggybank/src/tokens/tokens.css` and `tokens.ts`) from `DESIGN.md`'s frontmatter; `make test` fails when they are out of date.

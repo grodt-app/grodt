@@ -6,12 +6,25 @@ throughout. It runs on a small server at home, such as a Raspberry Pi, as one co
 serves its web app to every device on your network. Each member of the household has their own login and their own
 data.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/home-dark.png">
+  <img alt="Grodt's Home: the long-term total and its chart, this month's plan and each year so far" src="docs/screenshots/home-light.png">
+</picture>
+
 Grodt's core keeps the ledger. Everything else comes from plugins, which anyone can write and a user installs from
 their GitHub releases on the Plugins page: equity prices from a market-data provider, Hungarian government bonds, TBSZ
 accounts, backup destinations. Grodt backs itself up every night to a folder on the server, encrypted with a passphrase
 if you set one. The plugin `plugin-s3` copies them to Cloudflare R2 or any S3-compatible storage.
 
 ## Quick start
+
+To try it first, with a made-up household's data that is thrown away when it stops:
+
+```sh
+docker run --rm -p 8080:8080 ghcr.io/grodt-app/grodt demo
+```
+
+Open http://localhost:8080 and sign in as `demo` with the password `demo-grodt`. To install it for real:
 
 On a 64-bit Linux machine with Docker 23 or later:
 
@@ -24,6 +37,28 @@ data is in the Docker volume `grodt`; the run guide says how to run it on anothe
 setting.
 
 Then install plugins, check the backups and, if you want HTTPS, put a proxy in front: the run guide says how.
+
+## Screenshots
+
+From `grodt demo`'s made-up household.
+
+**Wealth**: every portfolio and brokerage, and how the total has done.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/wealth-dark.png">
+  <img alt="Grodt's Wealth screen" src="docs/screenshots/wealth-light.png">
+</picture>
+
+**Holdings**: what you hold, what it is worth and how it has done.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/holdings-dark.png">
+  <img alt="Grodt's Holdings screen" src="docs/screenshots/holdings-light.png">
+</picture>
+
+**Plan**: how much you mean to invest, in which portfolio and how often.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/plan-dark.png">
+  <img alt="Grodt's Plan screen" src="docs/screenshots/plan-light.png">
+</picture>
 
 ## Plugins
 
