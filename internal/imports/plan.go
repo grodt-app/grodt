@@ -294,12 +294,17 @@ func Plan(t Table, m Mapping, ctx PlanContext) Planned {
 			}
 			amount, _ := decimal.NewFromString(p.amount)
 			amount = amount.Abs()
-			if amount.IsZero() {
+			fee := decimal.Zero
+			if p.feePresent && p.feeOK {
+				fee, _ = decimal.NewFromString(p.fee)
+				fee = fee.Abs()
+			}
+			net := amount.Sub(fee)
+			if !net.IsPositive() {
 				row.Status = StatusZero
 				plan.Rows = append(plan.Rows, row)
 				continue
 			}
-			row.Amount = amount.String()
 			instrumentID := ""
 			if p.instrumentValue != "" {
 				ins, ok := matchInstrument(m, ctx, p)
@@ -311,7 +316,7 @@ func Plan(t Table, m Mapping, ctx PlanContext) Planned {
 				row.InstrumentID, row.InstrumentSymbol = ins.ID, ins.Symbol
 				instrumentID = ins.ID
 			}
-			if duplicateExisting(ctx.Existing, used, p.date, "income", instrumentID, "", amount.String(), p.currency) {
+			if duplicateExisting(ctx.Existing, used, p.date, "income", instrumentID, "", net.String(), p.currency) {
 				row.Status = StatusDuplicate
 				plan.Rows = append(plan.Rows, row)
 				continue
@@ -319,17 +324,9 @@ func Plan(t Table, m Mapping, ctx PlanContext) Planned {
 			row.Status = StatusReady
 			plan.Rows = append(plan.Rows, row)
 			plan.Items = append(plan.Items, Item{
-				Line: row.Line, Kind: "income", Date: p.date, InstrumentID: instrumentID, Amount: amount.String(),
+				Line: row.Line, Kind: "income", Date: p.date, InstrumentID: instrumentID, Amount: net.String(),
 				Currency: p.currency,
 			})
-			if p.feePresent && p.feeOK {
-				fee, _ := decimal.NewFromString(p.fee)
-				fee = fee.Abs()
-				if !fee.IsZero() {
-					plan.Items = append(plan.Items, Item{Line: row.Line, Kind: "fee", Date: p.date,
-						Amount: fee.String(), Currency: p.currency})
-				}
-			}
 		case "exchange":
 			if !p.amountOK || feeBad {
 				row.Status = StatusNoNumber

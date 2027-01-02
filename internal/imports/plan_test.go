@@ -308,9 +308,6 @@ func TestPlanIncome(t *testing.T) {
 	income := func(instrumentID, amount, currency string) Item {
 		return Item{Line: 2, Kind: "income", Date: "2024-03-01", InstrumentID: instrumentID, Amount: amount, Currency: currency}
 	}
-	fee := func(amount string) Item {
-		return Item{Line: 2, Kind: "fee", Date: "2024-03-01", Amount: amount, Currency: "EUR"}
-	}
 	for _, tc := range []struct {
 		name             string
 		row              []string
@@ -362,25 +359,35 @@ func TestPlanIncome(t *testing.T) {
 			wantStatus: StatusZero,
 		},
 		{
-			name:             "a fee adds a fee item after the income",
+			name:             "a fee is subtracted from the income",
 			row:              []string{"2024-03-01", "Dividend", "VWCE", "", "", "12.34", "1.85", "EUR"},
 			wantStatus:       StatusReady,
 			wantInstrumentID: "vwce",
-			wantItems:        []Item{income("vwce", "12.34", "EUR"), fee("1.85")},
+			wantItems:        []Item{income("vwce", "10.49", "EUR")},
 		},
 		{
 			name:             "a negative fee is taken absolute",
 			row:              []string{"2024-03-01", "Dividend", "VWCE", "", "", "12.34", "-1.85", "EUR"},
 			wantStatus:       StatusReady,
 			wantInstrumentID: "vwce",
-			wantItems:        []Item{income("vwce", "12.34", "EUR"), fee("1.85")},
+			wantItems:        []Item{income("vwce", "10.49", "EUR")},
 		},
 		{
-			name:             "a zero fee adds no fee item",
+			name:             "a zero fee leaves the income unchanged",
 			row:              []string{"2024-03-01", "Dividend", "VWCE", "", "", "12.34", "0", "EUR"},
 			wantStatus:       StatusReady,
 			wantInstrumentID: "vwce",
 			wantItems:        []Item{income("vwce", "12.34", "EUR")},
+		},
+		{
+			name:       "a fee equal to the income is zero",
+			row:        []string{"2024-03-01", "Dividend", "VWCE", "", "", "12.34", "12.34", "EUR"},
+			wantStatus: StatusZero,
+		},
+		{
+			name:       "a fee above the income is zero",
+			row:        []string{"2024-03-01", "Dividend", "VWCE", "", "", "12.34", "20", "EUR"},
+			wantStatus: StatusZero,
 		},
 		{
 			name:             "foreign currency dividend is ready",
@@ -403,6 +410,13 @@ func TestPlanIncome(t *testing.T) {
 			wantStatus:       StatusReady,
 			wantInstrumentID: "vwce",
 			wantItems:        []Item{income("vwce", "12.34", "EUR")},
+		},
+		{
+			name:             "a duplicate matches the net amount",
+			row:              []string{"2024-03-01", "Dividend", "VWCE", "", "", "12.34", "1.85", "EUR"},
+			existing:         []Existing{{Date: "2024-03-01", Type: "income", InstrumentID: "vwce", Amount: "10.49", Currency: "EUR"}},
+			wantStatus:       StatusDuplicate,
+			wantInstrumentID: "vwce",
 		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
