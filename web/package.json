@@ -12,6 +12,7 @@
     "build": "vite build",
     "catalogue": "vite --config piggybank/catalogue/vite.config.ts",
     "lint": "tsc --noEmit && biome check",
+    "screenshots": "playwright test --config screenshots.config.ts",
     "test": "vitest run"
   },
   "dependencies": {

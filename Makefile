@@ -32,7 +32,7 @@ DEV_RUN = --network host --pid host \
 	--volume /var/run/docker.sock:/var/run/docker.sock --volume /var/tmp:/var/tmp \
 	--volume grodt-dev-cache:/home/dev/.cache --volume '$(DEV_WEB_VOLUME):$(CURDIR)/web/node_modules'
 
-.PHONY: build dev catalogue lint test acceptance image acceptance-image secrets hooks types tokens components sqlc dev-image shell
+.PHONY: build dev catalogue lint test acceptance image acceptance-image screenshots secrets hooks types tokens components sqlc dev-image shell
 
 build: web/dist/index.html
 	go build $(LDFLAGS) -o bin/grodt ./cmd/grodt
@@ -79,6 +79,11 @@ image:
 acceptance-image: image web/dist/index.html
 	cd web && npx playwright install chromium
 	GRODT_IMAGE='$(IMAGE)' go test -count=1 -timeout 30m -parallel 4 ./acceptance/...
+
+# Retakes the README's screenshots (docs/screenshots) from grodt demo on a fixed day; in the dev container.
+screenshots: build
+	cd web && npx playwright install chromium
+	scripts/screenshots.sh
 
 # Builds the dev container's image for this machine's user (see .devcontainer/Dockerfile).
 dev-image:
